@@ -1,18 +1,18 @@
-# Project status
-Date: 2026-12-01
-
-Historical accepted Lean baseline: 0.2.0 (.governance-version). This fresh governance correction candidate starts from current main bff5c97faf2f6dc6d964afaa39c86093a847a104, including merged PR #4 and #5, their search-indexing content, robots.txt and sitemap.xml. All public Git content and the current 37-path manifest are preserved relative to that base. No blanket ìwebsite unchanged since November 26î claim is made.
-
-The selected shared skills now use corrected central 0.2.10 candidate source 2385e66afc20df85335892e1e6cc13f4e5290771; exact hashes and both tool-convention copies are recorded in docs/GOVERNANCE_SKILL_PROVENANCE.md. Configuration is not proof of native skill execution. This branch is prepared and unmerged, not a production 0.2.10 release.
-
-Decision on PR #4 interim gate: replace its permanent live-versus-PR-base comparison with the final three phases. Regular PR CI validates the staged candidate and compares browser regressions against the actual PR base, permitting intended content edits without a live-site dependency. Explicit manual migration checks unchanged approved public paths and live bytes. Deployment validates the exact staged artifact before upload and checks the same approved inventory after deployment with bounded propagation retries. The old fixed historical browser baseline and duplicate production-source/live PR gate are not retained.
-
-Unlisted root public files still warn, excluding the publication manifest itself; missing referenced resources/navigation fail. Browser checks also open the existing JavaScript water gallery so its deferred image resources are checked. Actual verification and PR/head/run evidence are maintained centrally under docs/audits/evidence/2026-12-01-final-integration/tomic. No actual contact submission, merge, deployment, DNS or authentication change is part of this package. Physical-device acceptance and first productive postdeployment check remain open.
-
-## SEO-Freigabe vom 27.11.2026
-
-Die ƒnderung zur Pr¸fung aktiviert die Indexierung der Startseite sowie der Leistungsseiten f¸r Asphalt- und Kabelbau. Die Sitemap enth‰lt ihre drei kanonischen HTTPS-Adressen. Die Rechtstexte behalten ihre bisherigen Robots-Anweisungen. Die ˆffentliche Auslieferung und die Aufnahme in den Google-Index sind nach dem Merge separat zu pr¸fen.
-
-## Auffindbarkeit f¸r lokale Leistungsanfragen
-
-Die Startseite beschreibt vorhandene Referenzfotos konkreter. Die Leistungsseiten beantworten typische Fragen zu privaten Einfahrten, kommunaler Asphaltinstandsetzung, Kabelgr‰ben und der Wiederherstellung von Gehwegen. Die Angaben zum Einsatzgebiet und zur Zusammenarbeit beim Glasfaseranschluss beruhen auf den vorhandenen Leistungsbeschreibungen. Die Text‰nderungen sind in DE, EN, FR und HR ber¸cksichtigt. Die Verˆffentlichung erfolgt nach Review.
+# Project status
+Date: 2026-12-01
+
+Historical accepted Lean baseline: 0.2.0 (.governance-version). This fresh governance correction candidate starts from current main bff5c97faf2f6dc6d964afaa39c86093a847a104, including merged PR #4 and #5, their search-indexing content, robots.txt and sitemap.xml. All public Git content and the current 37-path manifest are preserved relative to that base. No blanket ‚Äúwebsite unchanged since November 26‚Äù claim is made.
+
+The selected shared skills now use corrected central 0.2.10 candidate source 2385e66afc20df85335892e1e6cc13f4e5290771; exact hashes and both tool-convention copies are recorded in docs/GOVERNANCE_SKILL_PROVENANCE.md. Configuration is not proof of native skill execution. This branch is prepared and unmerged, not a production 0.2.10 release.
+
+Decision on PR #4 interim gate: replace its permanent live-versus-PR-base comparison with the final three phases. Regular PR CI validates the staged candidate and compares browser regressions against the actual PR base, permitting intended content edits without a live-site dependency. Explicit manual migration checks unchanged approved public paths and live bytes. Deployment validates the exact staged artifact before upload and checks the same approved inventory after deployment with bounded propagation retries. The old fixed historical browser baseline and duplicate production-source/live PR gate are not retained.
+
+Unlisted root public files still warn, excluding the publication manifest itself; missing referenced resources/navigation fail. Browser checks also open the existing JavaScript water gallery so its deferred image resources are checked. Actual verification and PR/head/run evidence are maintained centrally under docs/audits/evidence/2026-12-01-final-integration/tomic. No actual contact submission, merge, deployment, DNS or authentication change is part of this package. Physical-device acceptance and first productive postdeployment check remain open.
+
+## SEO-Freigabe vom 27.11.2026
+
+Die √Ñnderung zur Pr√ºfung aktiviert die Indexierung der Startseite sowie der Leistungsseiten f√ºr Asphalt- und Kabelbau. Die Sitemap enth√§lt ihre drei kanonischen HTTPS-Adressen. Die Rechtstexte behalten ihre bisherigen Robots-Anweisungen. Die √∂ffentliche Auslieferung und die Aufnahme in den Google-Index sind nach dem Merge separat zu pr√ºfen.
+
+## Auffindbarkeit f√ºr lokale Leistungsanfragen
+
+Die Startseite beschreibt vorhandene Referenzfotos konkreter. Die Leistungsseiten beantworten typische Fragen zu privaten Einfahrten, kommunaler Asphaltinstandsetzung, Kabelgr√§ben und der Wiederherstellung von Gehwegen. Die Angaben zum Einsatzgebiet und zur Zusammenarbeit beim Glasfaseranschluss beruhen auf den vorhandenen Leistungsbeschreibungen. Die Text√§nderungen sind in DE, EN, FR und HR ber√ºcksichtigt. Die Ver√∂ffentlichung erfolgt nach Review.
