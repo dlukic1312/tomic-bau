@@ -19,6 +19,20 @@ const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
           if(!response?.ok()) throw Error('Route unavailable');
           await page.locator('body').waitFor();
           await page.evaluate(async () => { for(const im of document.images) im.loading='eager'; await Promise.all([...document.images].map(im => im.decode().catch(()=>{}))); });
+          if (route === 'index.html') {
+            // Existing gallery assigns these image URLs only on user interaction.
+            await page.locator('.water-cover').click();
+            for (let photo = 0; photo < 5; photo++) {
+              const result = await page.locator('.water-large').evaluate(async image => {
+                await image.decode().catch(() => {});
+                return {src: image.src, ok: image.complete && image.naturalWidth > 0};
+              });
+              if (!result.ok) errors.push('Runtime image failed: ' + result.src);
+              if (photo < 4) await page.locator('.water-next').click();
+            }
+            await page.locator('.water-close').click();
+            console.log('Checked runtime JS water gallery: 5 images at ' + width + 'px');
+          }
           const broken = await page.evaluate(() => [...document.images].filter(im=>im.complete && !im.naturalWidth && im.getAttribute('src')).map(im=>im.src));
           for (const img of broken) errors.push('Broken image: '+img);
         } catch(e) {errors.push(String(e));}

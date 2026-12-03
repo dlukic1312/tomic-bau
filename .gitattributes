@@ -1,0 +1,6 @@
+
+# Keep selected pinned shared skill bytes identical across platform checkouts.
+.agents/skills/project-audit/SKILL.md text eol=lf
+.agents/skills/knowledge-compound/SKILL.md text eol=lf
+.claude/skills/project-audit/SKILL.md text eol=lf
+.claude/skills/knowledge-compound/SKILL.md text eol=lf
