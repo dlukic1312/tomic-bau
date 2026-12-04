@@ -51,12 +51,12 @@
 .projects{align-items:stretch}.water-more{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--border);padding:12px 0 0;margin-top:14px;background:transparent;color:#785311;font:700 14px/1.4 Arial,sans-serif;cursor:pointer;min-height:44px}.water-gallery{box-sizing:border-box;width:min(900px,96vw);max-width:96vw;max-height:96vh;max-height:96dvh;padding:16px;border:0;background:#171b1d;color:#fff;overflow:auto}.water-gallery::backdrop{background:#000d}.water-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.water-title{font-size:16px;line-height:1.35}.water-gallery button{cursor:pointer}.water-close,.water-prev,.water-next{border:0;background:#dba92a;color:#171b1d;font-size:30px;font-weight:bold;width:44px;height:44px;flex-shrink:0;border-radius:3px}.water-stage{position:relative;display:flex;align-items:center;justify-content:center;background:#111;height:min(58vh,620px);height:min(58dvh,620px);touch-action:pan-y}.water-large{width:100%;height:100%;object-fit:contain;display:block}.water-prev,.water-next{position:absolute;top:50%;transform:translateY(-50%)}.water-prev{left:8px}.water-next{right:8px}.water-caption{font-size:13px;margin:10px 0;color:#eee}.water-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:480px;margin:auto}.water-strip .water-thumb{display:block;width:100%;min-width:0;padding:2px;background:#262b2d;border:2px solid transparent;border-radius:3px}.water-strip .water-thumb[aria-current="true"]{border-color:#dba92a}.water-strip .water-thumb img{width:100%;height:64px;object-fit:contain;display:block}.water-gallery button:focus-visible,.water-more:focus-visible{outline:2px solid #dba92a;outline-offset:3px}@media(max-width:600px){.water-gallery{padding:10px}.water-title{font-size:14px}.water-stage{height:53vh;height:53dvh}.water-strip .water-thumb img{height:48px}.water-prev{left:4px}.water-next{right:4px}}
 
 @media (prefers-reduced-motion: no-preference) {
-  .section-arriving { animation: section-arrive .8s cubic-bezier(.22,.65,.3,1) both }
+  .section-arriving { animation: section-arrive .95s cubic-bezier(.22,.65,.3,1) both }
   #referenzen .photo-awaiting { opacity:0 }
   #referenzen .photo-arriving { animation: photo-arrive 1.65s ease-in-out both }
 }
 @keyframes section-arrive {
-  from { transform:translateY(24px) }
+  from { transform:translateY(36px) }
   to { transform:translateY(0) }
 }
 @keyframes photo-arrive {
@@ -129,28 +129,37 @@ contactForm.addEventListener('submit',async e=>{
  finally{clearTimeout(timeout);sending=false;contactButton.disabled=false;contactButton.textContent=original;}
 });
 
-/* Animate only content below the first screen. */
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
- const sectionContents = document.querySelectorAll('#leistungen > .wrap, #referenzen > .wrap');
- const projectPhotos = document.querySelectorAll('#referenzen .project img');
- const show = new IntersectionObserver((entries, observer) => {
-  for (const {target, isIntersecting} of entries) {
-   if (!isIntersecting) continue;
-   if (target.classList.contains('photo-awaiting')) {
-    target.classList.replace('photo-awaiting', 'photo-arriving');
-   } else {
-    target.classList.add('section-arriving');
-   }
-   observer.unobserve(target);
+/* Start the effects well inside the viewport, while the visitor scrolls. */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+ const pending = new Set(document.querySelectorAll('#leistungen > .wrap, #referenzen > .wrap, #referenzen .project img'));
+ let frame = 0;
+ for (const element of pending) {
+  if (element.matches('img') && element.getBoundingClientRect().top >= window.innerHeight) {
+   element.classList.add('photo-awaiting');
   }
- }, { rootMargin:'0px 0px -6% 0px' });
- for (const content of sectionContents) {
-  if (content.getBoundingClientRect().top >= window.innerHeight) show.observe(content);
  }
- for (const photo of projectPhotos) {
-  if (photo.getBoundingClientRect().top < window.innerHeight) continue;
-  photo.classList.add('photo-awaiting');
-  show.observe(photo);
+ function updateHomepageMotion() {
+  frame = 0;
+  const trigger = window.innerHeight * .8;
+  for (const element of pending) {
+   const rect = element.getBoundingClientRect();
+   if (!rect.height || rect.top >= trigger || rect.bottom <= 0) continue;
+   if (element.matches('img')) {
+    if (element.classList.contains('photo-awaiting')) element.classList.replace('photo-awaiting', 'photo-arriving');
+   } else {
+    element.classList.add('section-arriving');
+   }
+   pending.delete(element);
+  }
+  if (!pending.size) {
+   window.removeEventListener('scroll', scheduleHomepageMotion);
+   window.removeEventListener('resize', scheduleHomepageMotion);
+  }
  }
+ function scheduleHomepageMotion() {
+  if (!frame) frame = requestAnimationFrame(updateHomepageMotion);
+ }
+ window.addEventListener('scroll', scheduleHomepageMotion, {passive:true});
+ window.addEventListener('resize', scheduleHomepageMotion);
 }
 </script></body></html>
