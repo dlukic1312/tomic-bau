@@ -129,7 +129,8 @@ contactForm.addEventListener('submit',async e=>{
  finally{clearTimeout(timeout);sending=false;contactButton.disabled=false;contactButton.textContent=original;}
 });
 
-/* Start the effects well inside the viewport, while the visitor scrolls. */
+/* Wait for the water-project gallery to add its preview photo. */
+document.addEventListener('DOMContentLoaded', () => {
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
  const pending = new Set(document.querySelectorAll('#leistungen > .wrap, #referenzen > .wrap, #referenzen .project img'));
  let frame = 0;
@@ -162,4 +163,5 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
  window.addEventListener('scroll', scheduleHomepageMotion, {passive:true});
  window.addEventListener('resize', scheduleHomepageMotion);
 }
+}, {once:true});
 </script></body></html>
