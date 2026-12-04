@@ -39,11 +39,19 @@ a.card:hover h3{text-decoration:underline}
 .card p{margin:4px 0 0}
 #referenzen{background:#eae7df}
 .contact .wrap{padding-block:32px}
+.mobile-contact,.mobile-toggle{display:none}
 @media(max-width:680px){
 .wrap{width:calc(100% - 32px)}
 header .wrap{gap:10px} nav{gap:12px}
 .hero .wrap{grid-template-columns:1fr;gap:16px;padding-block:22px}
-.hero img{aspect-ratio:4/1.8;object-position:55% 67%}
+.hero img{display:none}
+.hero h1{max-width:16ch}
+.hero p{margin-bottom:0}
+.hero .actions{display:none}
+.mobile-toggle{display:block;padding-block:12px;font-size:.875rem}
+body:has(#show-contact:checked){padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+body:has(#show-contact:checked) .mobile-contact{position:fixed;inset:auto 0 0;z-index:2;display:flex;justify-content:center;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--ink);color:white;box-shadow:0 -4px 16px #0003}
+.mobile-contact .action{padding-inline:10px;font-size:.875rem}
 .services{grid-template-columns:1fr;gap:12px}
 .services .card{display:grid;grid-template-columns:36% 1fr;align-items:stretch}
 .services .card img{width:100%;height:100%;min-height:112px;aspect-ratio:auto}
@@ -56,6 +64,7 @@ section.block{padding-block:24px}
 <body>
 <div class="preview"><div class="wrap"><strong>Layout-Vorschau</strong><a href="index.html">Aktuelle Startseite</a></div></div>
 <header><div class="wrap"><a href="index.html"><img src="assets/approved-header.png" alt="TOMIC BAU"></a><nav aria-label="Hauptnavigation"><a href="#leistungen">Leistungen</a><a href="#referenzen">Referenzen</a><a href="#kontakt">Kontakt</a></nav></div></header>
+<div class="wrap mobile-toggle"><label><input id="show-contact" type="checkbox" checked> Feste Kontaktleiste anzeigen</label></div>
 <main>
 <section class="hero"><div class="wrap">
 <div><h1>Asphalt- und Kabelbau aus Kirchzarten</h1><p>Asphaltarbeiten, Kabelbau und Glasfaser-Hausanschlüsse für Privatkunden und öffentliche Auftraggeber.</p><div class="actions"><a class="action primary" href="index.html#kontakt">Projekt anfragen</a><a class="action" href="#referenzen">Projekte ansehen</a></div></div>
@@ -76,4 +85,5 @@ section.block{padding-block:24px}
 </div></section>
 <section class="contact" id="kontakt"><div class="wrap"><h2>Kontakt</h2><div class="actions"><a class="action primary" href="index.html#kontakt">Projekt anfragen</a><a class="action" href="tel:+4915730993989">Anrufen</a><a class="action" href="https://wa.me/4915730993989" rel="noreferrer">WhatsApp</a></div></div></section>
 </main>
+<nav class="mobile-contact" aria-label="Schnellkontakt"><a class="action" href="tel:+4915730993989">Anrufen</a><a class="action" href="https://wa.me/4915730993989" rel="noreferrer">WhatsApp</a><a class="action primary" href="index.html#kontakt">Anfrage</a></nav>
 </body></html>
