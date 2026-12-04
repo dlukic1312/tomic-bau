@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>TOMIC BAU – Startseitenvorschau</title>
+<script>document.documentElement.classList.add("motion-ready");</script>
+<style>
+:root{color-scheme:light;--ink:#171b1d;--gold:#e5b43b;--paper:#f7f6f2;--line:#dedbd2;--muted:#565954}
+*{box-sizing:border-box}
+body{margin:0;font:1rem/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+a{color:inherit} img{display:block;width:100%}
+:focus-visible{outline:3px solid #b47900;outline-offset:4px}
+.wrap{width:min(1200px,calc(100% - 64px));margin-inline:auto}
+.preview{background:var(--gold);padding:5px 0;font-size:.875rem}
+.preview .wrap,header .wrap,nav,.actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.preview .wrap,header .wrap{justify-content:space-between}
+header,.hero,.contact{background:var(--ink);color:white}
+header{border-bottom:1px solid #ffffff24}
+header .wrap{padding-block:14px}
+header img{width:min(228px,50vw)}
+nav a{text-decoration:none} nav a:hover{text-decoration:underline}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(28px,5vw,70px);align-items:center;padding-block:40px 58px}
+.hero h1{font-size:clamp(2rem,4.75vw,4.6rem);line-height:1.02;letter-spacing:-.055em;margin:0 0 16px}
+.hero p{max-width:42ch;margin:0 0 24px;color:#e3e3df}
+.hero img{aspect-ratio:5/4;object-fit:cover;object-position:53% 66%;border-radius:8px}
+.action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 15px;border:1px solid #ffffff50;text-decoration:none;border-radius:6px}
+.action:hover{border-color:var(--gold)}
+.primary{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:750}
+section.block{padding-block:clamp(36px,6vw,80px)}
+h2{font-size:clamp(1.7rem,3.8vw,3rem);line-height:1.08;letter-spacing:-.045em;margin:0 0 24px}
+.block h2::before{content:"";display:block;width:32px;height:3px;margin-bottom:12px;background:#ae7600}
+.grid{display:grid;gap:clamp(12px,2vw,24px)}
+.services{grid-template-columns:repeat(2,minmax(0,1fr))}
+.projects{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden;text-decoration:none}
+a.card:hover{border-color:#977019}
+a.card:hover h3{text-decoration:underline}
+.media{display:block;overflow:hidden;aspect-ratio:16/10;background:inherit}
+.services .media{aspect-ratio:16/8}
+.media img{width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%)}
+.card .copy{padding:16px 18px 19px}
+.card h3{margin:0;font-size:clamp(1.08rem,1.9vw,1.45rem);line-height:1.2;letter-spacing:-.025em}
+.card p{margin:7px 0 0;color:var(--muted)}
+#referenzen{background:#eeece5}
+.more{margin:22px 0 0}
+.more summary{width:fit-content;cursor:pointer;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.more .grid{margin-top:16px}
+.contact .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:34px}
+.contact h2{margin:0}
+
+@media(max-width:680px){
+  .wrap{width:calc(100% - 32px)}
+  header .wrap{display:grid;gap:10px}
+  header img{width:min(172px,54vw)}
+  header nav{gap:16px;font-size:.9rem}
+  header nav a{display:flex;align-items:center;min-height:32px}
+  .hero .wrap{display:block;padding-block:25px 29px}
+  .hero img,.hero .actions{display:none}
+  .hero h1{max-width:17ch;font-size:clamp(1.95rem,7.8vw,2.6rem)}
+  .hero p{margin-bottom:0}
+  section.block{padding-block:29px 32px}
+  h2{margin-bottom:16px}
+  .services,.projects{grid-template-columns:1fr}
+  .services .card{display:grid;grid-template-columns:34% 1fr}
+  .services .media{aspect-ratio:auto;min-height:110px}
+  .services .copy{align-self:center;padding:11px 12px}
+  .services .copy p{font-size:.92rem}
+  .projects .media{aspect-ratio:16/10}
+  .projects .card:first-child .media{aspect-ratio:4/3}
+  .projects .copy{padding:13px 15px 15px}
+  body{background:var(--ink)}
+  main{background:var(--paper)}
+  .contact .wrap{padding-block:24px}
+  .contact .actions{display:none}
+
+
+}
+.block.section-enter{animation:section-arrive .9s cubic-bezier(.22,.65,.3,1) both}
+.image-enter img{animation:preview-photo-fade 1.65s ease-in-out both}
+.motion-ready .services .card + .card:not(.image-enter) .media img,
+.motion-ready .projects .card:not(.image-enter) .media img{opacity:0}
+@keyframes section-arrive{from{transform:translateY(30px)}to{transform:translateY(0)}}
+</style>
+<link rel="stylesheet" href="kontaktleiste.css"><script defer src="navigation.js"></script></head>
+<body>
+<div class="preview"><div class="wrap"><strong>Layout-Vorschau</strong><a href="https://tomic-bau.de/" target="_blank" rel="noopener">Aktuelle Startseite</a></div></div>
+<header><div class="wrap"><a href="https://tomic-bau.de/" target="_blank" rel="noopener"><img src="../assets/approved-header.png" alt="TOMIC BAU"></a><nav aria-label="Hauptnavigation" class="primary-nav"><a href="#leistungen" aria-current="location">Leistungen</a><a href="#referenzen">Referenzen</a><a href="leistungen-und-betrieb.html">Über uns &amp; mehr</a><a href="#kontakt">Kontakt</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div><h1>Asphalt- und Kabelbau aus Kirchzarten</h1><p>Asphaltarbeiten, Kabelbau und Glasfaser-Hausanschlüsse für Privatkunden und öffentliche Auftraggeber.</p><div class="actions"><a class="action primary" href="kontakt.html#anfrage">Projekt anfragen</a><a class="action" href="#referenzen">Projekte ansehen</a></div></div>
+<img src="../assets/einfahrt.webp" alt="Fertig asphaltierte Einfahrt" fetchpriority="high">
+</div></section>
+<section class="block" id="leistungen"><div class="wrap">
+<h2>Unsere Leistungen</h2>
+<div class="grid services">
+<a class="card" href="asphaltbau.html"><div class="media"><img src="../assets/asphaltstreifen.webp" alt="" style="--focus:54% 66%"></div><div class="copy"><h3>Asphaltbau</h3><p>Einfahrten, Hofflächen und Asphaltreparaturen.</p></div></a>
+<a class="card" href="kabelbau.html"><div class="media"><img src="../assets/kabeltrasse.webp" alt="" style="--focus:52% 62%"></div><div class="copy"><h3>Kabelbau und Glasfaser</h3><p>Kabelgräben, Schutzrohre und Wiederherstellung der Oberfläche.</p></div></a>
+</div><p class="more"><a href="leistungen-und-betrieb.html#leistungen">Alle Leistungen ansehen</a></p></div></section>
+<section class="block" id="referenzen"><div class="wrap"><h2>Ausgewählte Referenzen</h2>
+<div class="grid projects">
+<article class="card"><div class="media"><img src="../assets/einfahrt.webp" alt="Neu asphaltierte Zufahrt" loading="lazy" style="--focus:50% 65%"></div><div class="copy"><h3>Asphaltierte Einfahrt</h3><p>Private Einfahrt mit neu hergestellter Asphaltoberfläche.</p></div></article>
+<article class="card"><div class="media"><img src="../assets/kabeltrasse.webp" alt="Schutzrohre im offenen Kabelgraben" loading="lazy" style="--focus:52% 62%"></div><div class="copy"><h3>Kabeltrasse im Straßenraum</h3><p>Kabelschutzrohre nach der Verlegung im noch offenen Graben.</p></div></article>
+<article class="card"><div class="media"><img src="../assets/hof.webp" alt="Gepflasterte Außenfläche" loading="lazy" style="--focus:55% 65%"></div><div class="copy"><h3>Pflasterfläche mit Stützwand</h3><p>Gepflasterte Außenfläche mit seitlicher Beton-Stützwand.</p></div></article>
+</div><details class="more"><summary>Weitere Referenzen ansehen</summary>
+<div class="grid projects">
+<article class="card"><div class="media"><img src="../assets/gehweg.webp" alt="Gehweg nach Asphaltarbeiten" loading="lazy"></div><div class="copy"><h3>Wiederherstellung von Oberflächen</h3><p>Asphaltarbeiten im Bereich eines Gehwegs.</p></div></article>
+<article class="card"><div class="media"><img src="../assets/referenz-gabionenzaun.webp" alt="Gabionenzaun als Grundstückseinfassung" loading="lazy"></div><div class="copy"><h3>Zaun- und Gabionenbau</h3><p>Gabionenzaun als Einfassung und Grundstücksbegrenzung.</p></div></article>
+</div></details>
+</div></section>
+<section class="contact" id="kontakt"><div class="wrap"><h2>Kontakt</h2><div class="actions"><a class="action primary" href="kontakt.html#anfrage">Projekt anfragen</a><a class="action" href="tel:+4915730993989" target="_top">Anrufen</a><a class="action" href="https://wa.me/4915730993989" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div></section>
+</main>
+
+<script>
+const elements = [...document.querySelectorAll('#leistungen, #referenzen, .services .card + .card, .projects .card')];
+const pending = new Set(elements);
+let frame = 0;
+
+function animate(element) {
+  element.classList.add(element.matches('.card') ? 'image-enter' : 'section-enter');
+  pending.delete(element);
+}
+
+function checkVisible() {
+  frame = 0;
+  const trigger = window.innerHeight * 0.78;
+  for (const element of pending) {
+    const rect = element.getBoundingClientRect();
+    if (rect.height > 0 && rect.top < trigger && rect.bottom > 0) animate(element);
+  }
+}
+
+function scheduleCheck() {
+  if (!frame) frame = requestAnimationFrame(checkVisible);
+}
+
+window.addEventListener('scroll', scheduleCheck, { passive: true });
+window.addEventListener('resize', scheduleCheck);
+document.querySelector('.more').addEventListener('toggle', scheduleCheck);
+scheduleCheck();
+</script>
+<nav class="preview-contact-bar" aria-label="Schnellkontakt"><a href="tel:+4915730993989" target="_top">Anrufen</a><a href="https://wa.me/4915730993989" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="kontakt.html#anfrage">Anfrage</a></nav></body></html>

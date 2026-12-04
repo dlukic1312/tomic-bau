@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Kontakt – TOMIC BAU Vorschau</title><link rel="stylesheet" href="kontaktleiste.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171b1d;color:#181c1e;font:1rem/1.5 system-ui,sans-serif}
+.wrap{width:min(720px,calc(100% - 32px));margin:auto}header{color:white;padding-block:20px}main{background:#f7f6f2;padding-block:24px 36px}
+a{color:inherit;text-underline-offset:3px}section{background:white;border:1px solid #dedbd2;border-radius:8px;padding:18px;margin:0 0 14px;scroll-margin-top:12px}
+h1,h2{line-height:1.13;margin:0 0 12px}p{margin:0 0 12px}.bot-field{display:none}.field{margin-bottom:12px}label{display:block;font-weight:650;margin-bottom:4px}
+input,select,textarea{width:100%;min-height:44px;padding:8px;border:1px solid #aaa;border-radius:4px;font:inherit}textarea{min-height:106px}
+.btn{display:inline-flex;align-items:center;min-height:44px;background:#e5b43b;color:#171b1d;border:0;border-radius:5px;padding:8px 12px;font:inherit;font-weight:700;text-decoration:none}
+.formrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(max-width:550px){.formrow{grid-template-columns:1fr;gap:0}}
+</style><script defer src="navigation.js"></script></head>
+<body><header><div class="wrap"><a href="index.html"><img src="../assets/approved-header.png" alt="TOMIC BAU"></a><nav aria-label="Hauptnavigation" class="primary-nav"><a href="index.html#leistungen" >Leistungen</a><a href="index.html#referenzen">Referenzen</a><a href="leistungen-und-betrieb.html">Über uns &amp; mehr</a><a href="#anfrage" aria-current="page">Kontakt</a></nav></div></header>
+<main><div class="wrap"><h1>Kontakt</h1>
+<section id="anfrage"><h2>Projekt anfragen</h2><form id="inquiry" action="https://formspree.io/f/xwlookay" method="POST">
+<div class="bot-field" aria-hidden="true"><label for="inquiry-site">Dieses Feld bitte leer lassen</label><input id="inquiry-site" name="_gotcha" tabindex="-1" autocomplete="off"/></div>
+<div class="formrow">
+<div class="field"><label for="name">Ihr Name *</label><input id="name" name="name" type="text" placeholder="Vor- und Nachname" autocomplete="name" maxlength="120" required/></div>
+<div class="field"><label for="email">Ihre E-Mail-Adresse *</label><input id="email" name="email" type="email" placeholder="name@beispiel.de" autocomplete="email" maxlength="180" required/></div>
+</div>
+<div class="formrow">
+<div class="field"><label for="phone">Telefon (optional)</label><input id="phone" name="telefon" type="tel" autocomplete="tel" maxlength="40" placeholder="Für einen Rückruf"/></div>
+<div class="field"><label for="type">Ich frage an als</label><select id="type" name="auftraggeber"><option>Privatperson</option><option>Kommune / öffentliche Stelle</option><option>Sonstiger Auftraggeber</option></select></div>
+</div>
+<div class="field"><label for="work">Leistungsbereich *</label><select id="work" name="leistung" required><option>Asphaltierung Einfahrt / Hoffläche</option><option>Asphaltreparatur / Ausbesserung</option><option>Kabelbau / Kabelgraben</option><option>Glasfaser-Hausanschluss aus einer Hand</option><option>Pflaster-, Wege- und Stützwandbau</option><option>Erd-, Tief- und Schachtbau</option><option>Zaun- und Gabionenbau</option><option>Sonstige Arbeiten</option></select></div>
+<div class="field"><label for="place">Ort der Maßnahme *</label><input id="place" name="ort" placeholder="z. B. Kirchzarten, Freiburg oder Stegen" autocomplete="address-level2" maxlength="150" required/></div>
+<div class="field"><label for="details">Beschreibung Ihres Vorhabens *</label><textarea id="details" name="message" placeholder="Was soll gemacht werden? Welche Fläche oder Länge ungefähr?" maxlength="4000" required></textarea></div>
+<p class="form-help">* Pflichtangaben. Fotos oder Pläne können Sie uns nach der ersten Rückmeldung gerne per E-Mail schicken.</p>
+<p class="disclaimer">Ihre Angaben werden zur Bearbeitung Ihrer Anfrage über Formspree an TOMIC BAU übermittelt. Weitere Informationen finden Sie unter <a href="https://tomic-bau.de/datenschutz.html" style="text-decoration:underline">Datenschutz</a>.</p>
+<button class="btn" id="inquiry-submit" type="submit">Projektanfrage absenden</button>
+<p id="result" role="status" aria-live="polite"></p>
+</form></section>
+</div></main><nav class="preview-contact-bar" aria-label="Schnellkontakt"><a href="tel:+4915730993989" target="_top">Anrufen</a><a href="https://wa.me/4915730993989" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="#anfrage">Anfrage</a></nav></body></html>

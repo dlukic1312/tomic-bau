@@ -35,5 +35,12 @@
   "index.html",
   "kabelbau.html",
   "robots.txt",
-  "sitemap.xml"
+  "sitemap.xml",
+  "vorschau/asphaltbau.html",
+  "vorschau/index.html",
+  "vorschau/kabelbau.html",
+  "vorschau/kontakt.html",
+  "vorschau/kontaktleiste.css",
+  "vorschau/leistungen-und-betrieb.html",
+  "vorschau/navigation.js"
 ]
