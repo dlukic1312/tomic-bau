@@ -32,3 +32,30 @@ body>header nav a{font:inherit}
 }
 
 @keyframes preview-photo-fade{from{opacity:0}to{opacity:1}}
+
+
+/* Desktop layout for the standalone preview. */
+@media(min-width:1000px){
+  body>header>.wrap:first-child,.preview .wrap{width:min(1360px,calc(100% - 112px))}
+  body>header nav.primary-nav{column-gap:clamp(20px,3vw,44px)}
+  .desktop-home .wrap{width:min(1360px,calc(100% - 112px))}
+  .desktop-home .hero .wrap{grid-template-columns:minmax(0, .9fr) minmax(0, 1.15fr);gap:clamp(40px,6vw,92px);padding-block:52px 72px}
+  .desktop-home .hero h1{font-size:clamp(3.2rem,4.55vw,5.25rem);max-width:14ch;line-height:1.02}
+  .desktop-home .hero p{font-size:1.12rem;max-width:44ch}
+  .desktop-home .hero img{aspect-ratio:4/3;object-position:53% 62%;border-radius:8px}
+  .desktop-home .hero .actions{gap:12px}
+  .desktop-home .hero .action{min-height:48px;padding-inline:19px}
+  .desktop-home .services{gap:26px}
+  .desktop-home .services .media{aspect-ratio:2.15}
+  .desktop-home .services .copy,.desktop-home .projects .copy{padding:20px 24px 24px}
+  .desktop-home .projects{gap:22px}
+  .desktop-home .projects .media{aspect-ratio:4/3}
+  .desktop-home .contact .wrap{padding-block:44px}
+  .desktop-detail main .wrap{width:min(1240px,calc(100% - 112px))}
+  .desktop-detail .fiber-grid,.desktop-detail .about{gap:clamp(38px,6vw,84px)}
+  .desktop-detail .services,.desktop-detail .trust-grid,.desktop-detail .audiences{gap:22px}
+  .desktop-detail .pad,.desktop-detail .trust-card,.desktop-detail .audience,.desktop-detail details{padding:20px 24px}
+  .desktop-contact main>.wrap{width:min(840px,calc(100% - 112px))}
+  .desktop-contact #anfrage{padding:28px 32px}
+  .desktop-contact .formrow{gap:20px}
+}
