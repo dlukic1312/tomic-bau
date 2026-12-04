@@ -128,7 +128,7 @@ contactForm.addEventListener('submit',async e=>{
  }catch(error){contactResult.style.color='#a43324';contactResult.textContent=msg.uncertain;}
  finally{clearTimeout(timeout);sending=false;contactButton.disabled=false;contactButton.textContent=original;}
 });
-</script><script>
+
 /* Animate only content below the first screen. */
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
  const sectionContents = document.querySelectorAll('#leistungen > .wrap, #referenzen > .wrap');
