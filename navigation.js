@@ -107,6 +107,21 @@
         menu.before(marker);
         return marker;
       });
+      const contact = menus[0]?.querySelector('a[href$="#kontakt"], a[href$="#anfrage"]');
+      const contactPosition = document.createComment('Contact link position');
+      contact?.before(contactPosition);
+      const closingLinks = document.createElement('nav');
+      closingLinks.setAttribute('aria-label', {
+        de: 'Kontakt und Rechtliches', en: 'Contact and legal',
+        fr: 'Contact et mentions légales', hr: 'Kontakt i pravne informacije'
+      }[lang]);
+      const legalLinks = document.createElement('div');
+      legalLinks.className = 'mobile-menu-legal';
+      for (const link of document.querySelectorAll('.site-footer a[href]')) {
+        legalLinks.append(link.cloneNode(true));
+      }
+      closingLinks.append(legalLinks);
+
       function setOpen(open, restoreFocus = false) {
         panel.hidden = !open;
         toggle.textContent = open ? '×' : '☰';
@@ -121,6 +136,13 @@
         for (const [index, menu] of menus.entries()) {
           if (mobile.matches) panel.append(menu);
           else positions[index].after(menu);
+        }
+        if (mobile.matches) {
+          if (contact) closingLinks.prepend(contact);
+          panel.append(closingLinks);
+        } else {
+          if (contact) contactPosition.after(contact);
+          closingLinks.remove();
         }
       }
       toggle.addEventListener('click', () => setOpen(panel.hidden));

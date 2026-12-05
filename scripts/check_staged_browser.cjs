@@ -109,7 +109,25 @@ const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
             assert.equal(languageButton.height, menuButton.height);
             await toggle.click();
             assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
-            assert.ok(await panel.locator('a').count() >= 4);
+            const closingLinks = panel.locator('nav').last().locator('a');
+            const destinations = await closingLinks.evaluateAll(links => links.map(link => ({
+              url: link.href, hash: link.hash
+            })));
+            assert.equal(destinations.length, 3);
+            assert.ok(['#kontakt', '#anfrage'].includes(destinations[0].hash));
+            for (const [index, path] of ['impressum.html', 'datenschutz.html'].entries()) {
+              const url = new URL(destinations[index + 1].url);
+              assert.equal(url.pathname, '/' + path);
+              assert.equal(url.searchParams.get('menu'), 'mobile');
+              assert.equal(url.searchParams.get('lang'), 'fr');
+            }
+            assert.equal(await panel.locator('a[href$="#kontakt"], a[href$="#anfrage"]').count(), 1);
+            if (route === 'leistungen-und-betrieb.html') {
+              assert.equal(await panel.locator('nav').nth(1).locator('a').last().getAttribute('href'), '#fragen');
+              await closingLinks.nth(1).click();
+              await page.waitForURL(/impressum\.html/);
+              await toggle.click();
+            }
             assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
             if (route === 'index.html') {
               await panel.locator('a[href="#referenzen"]').click();

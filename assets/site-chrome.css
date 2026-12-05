@@ -75,4 +75,5 @@ body>header:not(:has(>.wrap)){display:flex;align-items:center;justify-content:sp
   }
   body>header .mobile-menu-panel nav+nav{margin-top:5px;padding-top:5px;border-top:1px solid #ffffff36}
   body>header .mobile-menu-panel nav a{display:flex;align-items:center;min-height:44px;color:inherit}
+  .mobile-menu-panel .mobile-menu-legal{display:flex;flex-wrap:wrap;gap:0 20px;color:#ddd;font-size:.875rem}
 }

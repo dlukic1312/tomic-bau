@@ -26,3 +26,5 @@ Die Vorschau für Variante 2 ist über `?menu=mobile` erreichbar. Der Parameter 
 Impressum und Datenschutz verwenden auf Mobilgeräten dieselbe feste Navigation und Kontaktleiste wie die übrigen Seiten. Die Referenzseite zeigt Kontaktlinks im Menü und in der Kontaktleiste. Der Anker zum Kontaktabschnitt sitzt direkt unter der Kopfleiste.
 
 Die mobilen Menü- und Sprachschalter stehen rechts in gleich großen Feldern. Die Sprachauswahl zeigt im geschlossenen Zustand das Sprachkürzel und im nativen Auswahlmenü die vollständigen Namen.
+
+Im mobilen Menü folgen Kontakt, Impressum und Datenschutz auf die vorhandenen Abschnittslinks. Impressum und Datenschutz bleiben zusätzlich über die Fußleiste erreichbar.
