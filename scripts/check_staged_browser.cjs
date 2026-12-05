@@ -20,6 +20,16 @@ const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
           await page.locator('body').waitFor();
           await page.evaluate(async () => { for(const im of document.images) im.loading='eager'; await Promise.all([...document.images].map(im => im.decode().catch(()=>{}))); });
           if (route === 'index.html') {
+            if (width === 390) {
+              const shortcuts = page.locator('.mobile-section-nav');
+              if (!await shortcuts.isVisible()) throw Error('Mobile section navigation is hidden');
+              await shortcuts.locator('a[href="#referenzen"]').click();
+              await page.locator('#referenzen > .wrap.section-arriving').waitFor();
+              const top = await page.locator('header.top').evaluate(header => header.getBoundingClientRect().top);
+              if (Math.abs(top) > 2) throw Error('Mobile navigation is not sticky after scrolling');
+              await page.locator('#referenzen .project img').first().scrollIntoViewIfNeeded();
+              await page.locator('#referenzen .project img.photo-arriving').first().waitFor();
+            }
             // Existing gallery assigns these image URLs only on user interaction.
             await page.locator('.water-cover').click();
             for (let photo = 0; photo < 5; photo++) {
