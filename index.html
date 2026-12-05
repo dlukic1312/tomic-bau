@@ -50,10 +50,10 @@
 .projects{align-items:start}.water-project .open-photo img{object-fit:cover;object-position:center 43%;background:#f1efea}.water-details{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}.water-details summary{cursor:pointer;font-size:14px;font-weight:700;color:#785311;display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;min-height:36px}.water-details summary::-webkit-details-marker{display:none}.water-details summary::after{content:'+';font-size:22px;line-height:1}.water-details[open] summary::after{content:'−'}.water-details summary:focus-visible,.water-thumb:focus-visible{outline:2px solid #dba92a;outline-offset:3px}.water-project .water-thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.water-project .water-thumb{display:block;width:100%;min-width:0;padding:0;border:0;background:#f1efea;cursor:pointer;overflow:hidden}.water-project .water-thumb img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;background:#f1efea}@media(max-width:600px){.water-project .water-thumbs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.water-details summary{min-height:44px}}
 .projects{align-items:stretch}.water-more{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--border);padding:12px 0 0;margin-top:14px;background:transparent;color:#785311;font:700 14px/1.4 Arial,sans-serif;cursor:pointer;min-height:44px}.water-gallery{box-sizing:border-box;width:min(900px,96vw);max-width:96vw;max-height:96vh;max-height:96dvh;padding:16px;border:0;background:#171b1d;color:#fff;overflow:auto}.water-gallery::backdrop{background:#000d}.water-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.water-title{font-size:16px;line-height:1.35}.water-gallery button{cursor:pointer}.water-close,.water-prev,.water-next{border:0;background:#dba92a;color:#171b1d;font-size:30px;font-weight:bold;width:44px;height:44px;flex-shrink:0;border-radius:3px}.water-stage{position:relative;display:flex;align-items:center;justify-content:center;background:#111;height:min(58vh,620px);height:min(58dvh,620px);touch-action:pan-y}.water-large{width:100%;height:100%;object-fit:contain;display:block}.water-prev,.water-next{position:absolute;top:50%;transform:translateY(-50%)}.water-prev{left:8px}.water-next{right:8px}.water-caption{font-size:13px;margin:10px 0;color:#eee}.water-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:480px;margin:auto}.water-strip .water-thumb{display:block;width:100%;min-width:0;padding:2px;background:#262b2d;border:2px solid transparent;border-radius:3px}.water-strip .water-thumb[aria-current="true"]{border-color:#dba92a}.water-strip .water-thumb img{width:100%;height:64px;object-fit:contain;display:block}.water-gallery button:focus-visible,.water-more:focus-visible{outline:2px solid #dba92a;outline-offset:3px}@media(max-width:600px){.water-gallery{padding:10px}.water-title{font-size:14px}.water-stage{height:53vh;height:53dvh}.water-strip .water-thumb img{height:48px}.water-prev{left:4px}.water-next{right:4px}}
 
+main .photo-awaiting { opacity:0 }
+main .photo-arriving { animation: photo-arrive 1.65s ease-in-out both }
 @media (prefers-reduced-motion: no-preference) {
   .section-arriving { animation: section-arrive .95s cubic-bezier(.22,.65,.3,1) both }
-  #referenzen .photo-awaiting { opacity:0 }
-  #referenzen .photo-arriving { animation: photo-arrive 1.65s ease-in-out both }
 }
 @keyframes section-arrive {
   from { transform:translateY(36px) }
@@ -201,8 +201,11 @@ contactForm.addEventListener('submit',async e=>{
 
 /* Wait for the water-project gallery to add its preview photo. */
 document.addEventListener('DOMContentLoaded', () => {
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
  const pending = new Set(document.querySelectorAll('#leistungen > .wrap, #referenzen > .wrap, #referenzen .project img'));
+ if (matchMedia('(max-width:680px)').matches) {
+  const cablePhoto = document.querySelector('#leistungen .service-feature + .service-feature > img');
+  if (cablePhoto) pending.add(cablePhoto);
+ }
  let frame = 0;
  for (const element of pending) {
   if (element.matches('img') && element.getBoundingClientRect().top >= window.innerHeight) {
@@ -232,7 +235,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
  }
  window.addEventListener('scroll', scheduleHomepageMotion, {passive:true});
  window.addEventListener('resize', scheduleHomepageMotion);
-}
+ scheduleHomepageMotion();
 }, {once:true});
 
 /* Keep the main section links visible below the mobile header. */
