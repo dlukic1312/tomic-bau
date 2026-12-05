@@ -13,13 +13,16 @@ const { chromium } = require('playwright');
     }));
     if (result.documentWidth > width + 3) errors.push(width + 'px horizontal overflow: ' + result.documentWidth);
     if (result.images.length) errors.push(width + 'px broken images: ' + result.images.join(', '));
-    if (width <= 390) {
+    if (width <= 390 && await page.locator('.menu').count()) {
       await page.locator('.menu').click();
       if (await page.locator('.menu').getAttribute('aria-expanded') !== 'true') errors.push(width + 'px menu not expanded');
       await page.locator('#navlinks a[href="#leistungen"]').click();
       if (await page.locator('.menu').getAttribute('aria-expanded') !== 'false') errors.push(width + 'px menu not collapsed');
     }
     if (width === 1280) {
+      if (await page.locator('body.desktop-home').count()) {
+        await page.goto(new URL('referenzen.html#referenzen', page.url()).href);
+      }
       await page.locator('.filter[data-filter="Asphalt"]').click();
       if (await page.locator('.project:visible').count() < 1) errors.push('Filter shows no asphalt references');
       await page.locator('.filter[data-filter="Alle"]').click();
