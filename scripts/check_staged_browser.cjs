@@ -18,6 +18,22 @@ const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
           const response = await page.goto('http://127.0.0.1:8765/'+route,{waitUntil:'load',timeout:30000});
           if(!response?.ok()) throw Error('Route unavailable');
           await page.locator('body').waitFor();
+          const picker = page.locator('header .site-language select');
+          if (!await picker.isVisible() || await picker.locator('option').count() !== 4) throw Error('Language dropdown missing');
+          if (width === 390 && await page.locator('.site-bottom > nav').count()) {
+            const bar = await page.locator('.site-bottom > nav').boundingBox();
+            const footer = await page.locator('.site-bottom > footer').boundingBox();
+            if (!bar || !footer || footer.y < bar.y + bar.height - 1) throw Error('Legal links do not follow the contact controls');
+          }
+          if (route === 'index.html') {
+            const nav = page.locator('header .primary-nav');
+            await nav.locator('a[href="#referenzen"]').click();
+            await page.waitForFunction(() => document.querySelector('.primary-nav [aria-current="location"]')?.hash === '#referenzen');
+          }
+          if (route === 'leistungen-und-betrieb.html') {
+            await page.locator('header .section-nav a[href="#fragen"]').click();
+            await page.waitForFunction(() => document.querySelector('.section-nav [aria-current="location"]')?.hash === '#fragen');
+          }
           await page.evaluate(async () => { for(const im of document.images) im.loading='eager'; await Promise.all([...document.images].map(im => im.decode().catch(()=>{}))); });
           if (route === 'index.html') {
             await page.locator('header .primary-nav a[href$="leistungen-und-betrieb.html"]').click();

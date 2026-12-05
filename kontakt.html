@@ -8,7 +8,7 @@ h1,h2{line-height:1.13;margin:0 0 12px}p{margin:0 0 12px}.bot-field{display:none
 input,select,textarea{width:100%;min-height:44px;padding:8px;border:1px solid #aaa;border-radius:4px;font:inherit}textarea{min-height:106px}
 .btn{display:inline-flex;align-items:center;min-height:44px;background:#e5b43b;color:#171b1d;border:0;border-radius:5px;padding:8px 12px;font:inherit;font-weight:700;text-decoration:none}
 .formrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(max-width:550px){.formrow{grid-template-columns:1fr;gap:0}}
-</style><script defer src="navigation.js"></script><script src="assets/i18n-main.js" defer></script><script src="assets/i18n-home.js" defer></script><script src="assets/i18n-services.js" defer></script><script src="assets/i18n-legal.js" defer></script><script src="assets/i18n.js" defer></script></head>
+</style><script defer src="navigation.js"></script><script src="assets/i18n-main.js" defer></script><script src="assets/i18n-home.js" defer></script><script src="assets/i18n-services.js" defer></script><script src="assets/i18n-legal.js" defer></script><script src="assets/i18n.js" defer></script><link rel="stylesheet" href="assets/site-chrome.css"></head>
 <body class="desktop-contact"><header><div class="wrap"><a href="index.html"><img src="assets/approved-header.png" alt="TOMIC BAU"></a><nav aria-label="Hauptnavigation" class="primary-nav"><a href="index.html#leistungen" >Leistungen</a><a href="index.html#referenzen">Referenzen</a><a href="leistungen-und-betrieb.html">Über uns &amp; mehr</a><a href="#anfrage" aria-current="page">Kontakt</a></nav></div></header>
 <main><div class="wrap"><h1>Kontakt</h1>
 <section id="anfrage"><h2>Projekt anfragen</h2><form id="inquiry" action="https://formspree.io/f/xwlookay" method="POST">
@@ -29,7 +29,7 @@ input,select,textarea{width:100%;min-height:44px;padding:8px;border:1px solid #a
 <button class="btn" id="inquiry-submit" type="submit">Projektanfrage absenden</button>
 <p id="result" role="status" aria-live="polite"></p>
 </form></section>
-</div></main><footer class="site-footer"><span>© TOMIC BAU</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><div data-site-languages></div></footer><nav class="preview-contact-bar" aria-label="Schnellkontakt"><a href="tel:+4915730993989" target="_top">Anrufen</a><a href="https://wa.me/4915730993989" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="#anfrage">Anfrage</a></nav><script>const contactForm=document.querySelector('#inquiry');
+</div></main><div class="site-bottom"><nav class="preview-contact-bar" aria-label="Schnellkontakt"><a href="tel:+4915730993989" target="_top">Anrufen</a><a href="https://wa.me/4915730993989" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="#anfrage">Anfrage</a></nav><footer class="site-footer"><span>© TOMIC BAU</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer></div><script>const contactForm=document.querySelector('#inquiry');
 const contactResult=document.querySelector('#result');
 const contactButton=document.querySelector('#inquiry-submit');
 const formMessages={
