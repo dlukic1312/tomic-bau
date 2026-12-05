@@ -47,8 +47,8 @@ jobs:
           import re
           from pathlib import Path
           html = Path('index.html').read_text(encoding='utf-8')
-          blocks = re.findall(r'<script(?:\\s[^>]*)?>(.*?)</script>', html, flags=re.S | re.I)
-          Path('/tmp/tomic-inline.js').write_text('\\n'.join(blocks), encoding='utf-8')
+          blocks = re.findall(r'<script>(.*?)</script>', html, flags=re.S | re.I)
+          Path('/tmp/tomic-inline.js').write_text('\n'.join(blocks), encoding='utf-8')
           PY
           node --check /tmp/tomic-inline.js
       - name: Check mobile and desktop layout in Chromium
