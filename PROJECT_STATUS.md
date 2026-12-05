@@ -28,3 +28,7 @@ Impressum und Datenschutz verwenden auf Mobilgeräten dieselbe feste Navigation 
 Die mobilen Menü- und Sprachschalter stehen rechts in gleich großen Feldern. Die Sprachauswahl zeigt im geschlossenen Zustand das Sprachkürzel und im nativen Auswahlmenü die vollständigen Namen.
 
 Im mobilen Menü folgen Kontakt, Impressum und Datenschutz auf die vorhandenen Abschnittslinks. Impressum und Datenschutz bleiben zusätzlich über die Fußleiste erreichbar.
+
+## Mobilmenü als Standard
+
+Die freigegebene Variante ist auf allen veröffentlichten Seiten bei mobilen Bildschirmbreiten standardmäßig aktiviert. Ältere Vorschau-Links öffnen dieselbe Ansicht. Die bisherige Navigation ist weiterhin im gesicherten Quellstand verfügbar.

@@ -5,7 +5,6 @@
   const names = {de:"Deutsch", en:"English", fr:"Français", hr:"Hrvatski"};
   const params = new URLSearchParams(location.search);
   const requested = params.get("lang");
-  const menuPreview = params.get("menu") === "mobile";
   const lang = allowed.includes(requested) ? requested : "de";
   const source = window.TOMIC_TRANSLATIONS || {};
   const index = {en:1,fr:2,hr:3};
@@ -44,7 +43,6 @@
     if (u.origin !== location.origin || !/\.html$|\/$/.test(u.pathname)) return target;
     if (lang === "de") u.searchParams.delete("lang");
     else u.searchParams.set("lang", lang);
-    if (menuPreview) u.searchParams.set("menu", "mobile");
     return u.pathname + u.search + u.hash;
   }
   function switchTo(next) {

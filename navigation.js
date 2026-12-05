@@ -1,11 +1,8 @@
 (() => {
-  const mobileMenuPreview = new URLSearchParams(location.search).get('menu') === 'mobile';
-  if (mobileMenuPreview) {
-    const extraLink = document.querySelector('header .navlinks a[href="#kunden"]')?.cloneNode(true);
-    if (extraLink) {
-      extraLink.classList.add('mobile-menu-extra');
-      document.querySelector('header .mobile-section-nav')?.append(extraLink);
-    }
+  const extraLink = document.querySelector('header .navlinks a[href="#kunden"]')?.cloneNode(true);
+  if (extraLink) {
+    extraLink.classList.add('mobile-menu-extra');
+    document.querySelector('header .mobile-section-nav')?.append(extraLink);
   }
 
   const header = document.querySelector('body > header');
@@ -80,86 +77,84 @@
   }
   window.addEventListener('pageshow', schedule);
 
-  // The opt-in preview follows internal links and uses the existing navigation.
-  if (mobileMenuPreview) {
-    document.addEventListener('DOMContentLoaded', () => {
-      const row = header.querySelector(':scope > .wrap:first-child') || header;
-      const menus = [...header.querySelectorAll('.primary-nav, .section-nav, .mobile-section-nav')];
-      const lang = document.documentElement.lang;
-      const labels = {
-        de: ['Menü öffnen', 'Menü schließen'],
-        en: ['Open menu', 'Close menu'],
-        fr: ['Ouvrir le menu', 'Fermer le menu'],
-        hr: ['Otvori izbornik', 'Zatvori izbornik']
-      }[lang];
-      const toggle = document.createElement('button');
-      toggle.type = 'button';
-      toggle.className = 'mobile-menu-toggle';
-      toggle.setAttribute('aria-controls', 'mobile-menu');
-      const panel = document.createElement('div');
-      panel.className = 'mobile-menu-panel';
-      panel.id = 'mobile-menu';
-      row.append(toggle);
-      header.append(panel);
+  // Reuse the page navigation in the mobile menu.
+  document.addEventListener('DOMContentLoaded', () => {
+    const row = header.querySelector(':scope > .wrap:first-child') || header;
+    const menus = [...header.querySelectorAll('.primary-nav, .section-nav, .mobile-section-nav')];
+    const lang = document.documentElement.lang;
+    const labels = {
+      de: ['Menü öffnen', 'Menü schließen'],
+      en: ['Open menu', 'Close menu'],
+      fr: ['Ouvrir le menu', 'Fermer le menu'],
+      hr: ['Otvori izbornik', 'Zatvori izbornik']
+    }[lang];
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'mobile-menu-toggle';
+    toggle.setAttribute('aria-controls', 'mobile-menu');
+    const panel = document.createElement('div');
+    panel.className = 'mobile-menu-panel';
+    panel.id = 'mobile-menu';
+    row.append(toggle);
+    header.append(panel);
 
-      const positions = menus.map(menu => {
-        const marker = document.createComment('Navigation position');
-        menu.before(marker);
-        return marker;
-      });
-      const contact = menus[0]?.querySelector('a[href$="#kontakt"], a[href$="#anfrage"]');
-      const contactPosition = document.createComment('Contact link position');
-      contact?.before(contactPosition);
-      const closingLinks = document.createElement('nav');
-      closingLinks.setAttribute('aria-label', {
-        de: 'Kontakt und Rechtliches', en: 'Contact and legal',
-        fr: 'Contact et mentions légales', hr: 'Kontakt i pravne informacije'
-      }[lang]);
-      const legalLinks = document.createElement('div');
-      legalLinks.className = 'mobile-menu-legal';
-      for (const link of document.querySelectorAll('.site-footer a[href]')) {
-        legalLinks.append(link.cloneNode(true));
-      }
-      closingLinks.append(legalLinks);
+    const positions = menus.map(menu => {
+      const marker = document.createComment('Navigation position');
+      menu.before(marker);
+      return marker;
+    });
+    const contact = menus[0]?.querySelector('a[href$="#kontakt"], a[href$="#anfrage"]');
+    const contactPosition = document.createComment('Contact link position');
+    contact?.before(contactPosition);
+    const closingLinks = document.createElement('nav');
+    closingLinks.setAttribute('aria-label', {
+      de: 'Kontakt und Rechtliches', en: 'Contact and legal',
+      fr: 'Contact et mentions légales', hr: 'Kontakt i pravne informacije'
+    }[lang]);
+    const legalLinks = document.createElement('div');
+    legalLinks.className = 'mobile-menu-legal';
+    for (const link of document.querySelectorAll('.site-footer a[href]')) {
+      legalLinks.append(link.cloneNode(true));
+    }
+    closingLinks.append(legalLinks);
 
-      function setOpen(open, restoreFocus = false) {
-        panel.hidden = !open;
-        toggle.textContent = open ? '×' : '☰';
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', labels[open ? 1 : 0]);
-        if (restoreFocus) toggle.focus();
+    function setOpen(open, restoreFocus = false) {
+      panel.hidden = !open;
+      toggle.textContent = open ? '×' : '☰';
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', labels[open ? 1 : 0]);
+      if (restoreFocus) toggle.focus();
+    }
+    const mobile = matchMedia('(max-width: 680px)');
+    function layout() {
+      setOpen(false);
+      header.classList.toggle('has-mobile-menu', mobile.matches);
+      for (const [index, menu] of menus.entries()) {
+        if (mobile.matches) panel.append(menu);
+        else positions[index].after(menu);
       }
-      const mobile = matchMedia('(max-width: 680px)');
-      function layout() {
-        setOpen(false);
-        header.classList.toggle('has-mobile-menu', mobile.matches);
-        for (const [index, menu] of menus.entries()) {
-          if (mobile.matches) panel.append(menu);
-          else positions[index].after(menu);
-        }
-        if (mobile.matches) {
-          if (contact) closingLinks.prepend(contact);
-          panel.append(closingLinks);
-        } else {
-          if (contact) contactPosition.after(contact);
-          closingLinks.remove();
-        }
+      if (mobile.matches) {
+        if (contact) closingLinks.prepend(contact);
+        panel.append(closingLinks);
+      } else {
+        if (contact) contactPosition.after(contact);
+        closingLinks.remove();
       }
-      toggle.addEventListener('click', () => setOpen(panel.hidden));
-      panel.addEventListener('click', event => {
-        if (event.target.closest('a[href]')) setOpen(false, panel.contains(document.activeElement));
-      });
-      document.addEventListener('pointerdown', event => {
-        if (!panel.hidden && !header.contains(event.target)) setOpen(false);
-      });
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && !panel.hidden) setOpen(false, true);
-      });
-      window.addEventListener('pageshow', event => {
-        if (event.persisted) setOpen(false);
-      });
-      mobile.addEventListener('change', layout);
-      layout();
-    }, {once: true});
-  }
+    }
+    toggle.addEventListener('click', () => setOpen(panel.hidden));
+    panel.addEventListener('click', event => {
+      if (event.target.closest('a[href]')) setOpen(false, panel.contains(document.activeElement));
+    });
+    document.addEventListener('pointerdown', event => {
+      if (!panel.hidden && !header.contains(event.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !panel.hidden) setOpen(false, true);
+    });
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) setOpen(false);
+    });
+    mobile.addEventListener('change', layout);
+    layout();
+  }, {once: true});
 })();
