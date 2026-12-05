@@ -9,3 +9,25 @@ for(const [de,en,fr,hr] of [["Ihre Angaben werden zur Bearbeitung Ihrer Anfrage 
   ["Kabelschutzrohre nach der Verlegung im noch offenen Graben.", "Protective cable ducts laid in the trench before backfilling.", "Fourreaux de protection après leur pose dans la tranchée encore ouverte.", "Zaštitne kabelske cijevi položene u još otvorenom rovu."],
   ["Erdarbeiten an vorhandenen Schächten im Bestand.", "Excavation work around existing manholes.", "Travaux de terrassement autour de regards existants.", "Zemljani radovi oko postojećih okana."]
 ]) window.TOMIC_TRANSLATIONS[de]=[en,fr,hr];
+
+for (const [de, en, fr, hr] of [
+  ["TOMIC BAU | Asphalt- und Kabelbau in Kirchzarten und Freiburg", "TOMIC BAU | Asphalt and cable works in Kirchzarten and Freiburg", "TOMIC BAU | Travaux d’asphaltage et de câblage à Kirchzarten et Fribourg", "TOMIC BAU | Asfalterski i kabelski radovi u Kirchzartenu i Freiburgu"],
+  ["TOMIC BAU: Asphaltbau, Kabelbau und Glasfaser-Hausanschlüsse in Freiburg und Kirchzarten. Erfahrenes Team, eigene Maschinen und direkte Projektabwicklung.", "TOMIC BAU: asphalt works, cable installation and fibre-optic home connections in Freiburg and Kirchzarten. Experienced team, our own machinery and direct project coordination.", "TOMIC BAU : travaux d’asphaltage, pose de câbles et raccordements à la fibre à Fribourg et Kirchzarten. Équipe expérimentée, matériel propre et suivi direct des projets.", "TOMIC BAU: asfalterski i kabelski radovi te kućni priključci na optičku mrežu u Freiburgu i Kirchzartenu. Iskusna ekipa, vlastiti strojevi i izravna koordinacija projekata."],
+  ["Asphalt- und Kabelbau aus Kirchzarten", "Asphalt and cable works based in Kirchzarten", "Travaux d’asphaltage et de câblage depuis Kirchzarten", "Asfalterski i kabelski radovi iz Kirchzartena"],
+  ["Asphaltarbeiten, Kabelbau und Glasfaser-Hausanschlüsse für Privatkunden und öffentliche Auftraggeber.", "Asphalt works, cable installation and fibre-optic home connections for private and public clients.", "Travaux d’asphaltage, pose de câbles et raccordements à la fibre pour les particuliers et les donneurs d’ordre publics.", "Asfalterski i kabelski radovi te kućni priključci na optičku mrežu za privatne i javne naručitelje."],
+  ["Projekte ansehen", "View projects", "Voir les réalisations", "Pogledajte projekte"],
+  ["Fertig asphaltierte Einfahrt", "Newly asphalted driveway", "Accès fraîchement asphalté", "Svježe asfaltirani prilaz"],
+  ["Einfahrten, Hofflächen und Asphaltreparaturen.", "Driveways, yards and asphalt repairs.", "Accès, cours et réparations d’asphalte.", "Prilazi, dvorišne površine i popravci asfalta."],
+  ["Kabelbau und Glasfaser", "Cable works and fibre optics", "Travaux de câblage et fibre optique", "Kabelski radovi i optička mreža"],
+  ["Kabelgräben, Schutzrohre und Wiederherstellung der Oberfläche.", "Cable trenches, protective ducts and surface restoration.", "Tranchées, gaines de protection et remise en état des surfaces.", "Kabelski rovovi, zaštitne cijevi i obnova površina."],
+  ["Alle Leistungen ansehen", "View all services", "Voir toutes les prestations", "Pogledajte sve usluge"],
+  ["Ausgewählte Referenzen", "Selected projects", "Une sélection de réalisations", "Odabrane reference"],
+  ["Neu asphaltierte Zufahrt", "Newly asphalted access road", "Voie d’accès fraîchement asphaltée", "Svježe asfaltirani prilaz"],
+  ["Schutzrohre im offenen Kabelgraben", "Protective ducts in an open cable trench", "Gaines de protection dans une tranchée ouverte", "Zaštitne cijevi u otvorenom kabelskom rovu"],
+  ["Gepflasterte Außenfläche", "Paved outdoor area", "Surface extérieure pavée", "Popločana vanjska površina"],
+  ["Gepflasterte Außenfläche mit seitlicher Beton-Stützwand.", "Paved outdoor area with a concrete retaining wall along one side.", "Surface extérieure pavée avec un mur de soutènement latéral en béton.", "Popločana vanjska površina s bočnim betonskim potpornim zidom."],
+  ["Weitere Referenzen ansehen", "View more projects", "Voir d’autres réalisations", "Pogledajte još referenci"],
+  ["Gehweg nach Asphaltarbeiten", "Pavement after asphalt works", "Trottoir après les travaux d’asphaltage", "Nogostup nakon asfalterskih radova"],
+  ["Gabionenzaun als Grundstückseinfassung", "Gabion fence along the property boundary", "Clôture en gabions en limite de propriété", "Gabionska ograda na rubu parcele"],
+  ["Alle Referenzen ansehen", "View all projects", "Voir toutes les réalisations", "Pogledajte sve reference"]
+]) window.TOMIC_TRANSLATIONS[de] = [en, fr, hr];

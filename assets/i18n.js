@@ -22,10 +22,13 @@
       const value = translate(node.nodeValue);
       if (node.nodeValue !== value) node.nodeValue = value;
     } else if (node.nodeType === Node.ELEMENT_NODE) {
-      for (const attr of ["alt","aria-label","placeholder","title"]) {
+      for (const attr of ["alt","aria-label","placeholder","title","data-alt"]) {
         if (node.hasAttribute(attr)) {
           const value = node.getAttribute(attr);
-          const translated = translate(value);
+          const photoPrefix = "Bild vergrößern: ";
+          const translated = attr === "aria-label" && value.startsWith(photoPrefix)
+            ? translate("Bild vergrößern") + (lang === "fr" ? " : " : ": ") + translate(value.slice(photoPrefix.length))
+            : translate(value);
           if (value !== translated) node.setAttribute(attr, translated);
         }
       }

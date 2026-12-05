@@ -156,6 +156,31 @@ const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
               assert.ok(await toggle.evaluate(button => button === document.activeElement));
             }
           }
+          if (width === 390 && ['index.html', 'leistungen-und-betrieb.html'].includes(route)) {
+            const translations = {
+              en: ['Cable works and fibre optics', 'Selected projects', 'Enquiry', 'Services and company'],
+              fr: ['Travaux de câblage et fibre optique', 'Une sélection de réalisations', 'Demande', 'Prestations et entreprise'],
+              hr: ['Kabelski radovi i optička mreža', 'Odabrane reference', 'Upit', 'Usluge i tvrtka']
+            };
+            for (const [lang, labels] of Object.entries(translations)) {
+              await page.goto('http://127.0.0.1:8765/' + route + '?lang=' + lang);
+              assert.equal(await page.locator('html').getAttribute('lang'), lang);
+              assert.equal(await page.locator('.preview-contact-bar a').last().textContent(), labels[2]);
+              if (route === 'index.html') {
+                assert.ok(await page.getByRole('heading', {name: labels[0], exact: true}).isVisible());
+                assert.ok(await page.getByRole('heading', {name: labels[1], exact: true}).isVisible());
+                if (lang === 'hr') {
+                  assert.ok(await page.getByText('Prilazi, dvorišne površine i popravci asfalta.', {exact: true}).isVisible());
+                  assert.ok(await page.getByText('Popločana vanjska površina s bočnim betonskim potpornim zidom.', {exact: true}).isVisible());
+                  assert.ok(await page.getByText('Pogledajte još referenci', {exact: true}).isVisible());
+                  await toggle.click();
+                  assert.ok(await panel.getByRole('link', {name: 'O nama i više', exact: true}).isVisible());
+                }
+              } else {
+                assert.equal(await page.locator('h1').textContent(), labels[3]);
+              }
+            }
+          }
         } catch(e) {errors.push(String(e));}
         await page.close();
         if(errors.length) failures.push(width+' '+route+': '+errors.join('; '));
