@@ -16,3 +16,7 @@ Die Änderung zur Prüfung aktiviert die Indexierung der Startseite sowie der Le
 ## Auffindbarkeit für lokale Leistungsanfragen
 
 Die Startseite beschreibt vorhandene Referenzfotos konkreter. Die Leistungsseiten beantworten typische Fragen zu privaten Einfahrten, kommunaler Asphaltinstandsetzung, Kabelgräben und der Wiederherstellung von Gehwegen. Die Angaben zum Einsatzgebiet und zur Zusammenarbeit beim Glasfaseranschluss beruhen auf den vorhandenen Leistungsbeschreibungen. Die Textänderungen sind in DE, EN, FR und HR berücksichtigt. Die Veröffentlichung erfolgt nach Review.
+
+## Mobilmenü zum Vergleich
+
+Die Vorschau für Variante 2 ist über `?menu=mobile` erreichbar. Der Parameter bleibt beim Seiten- und Sprachwechsel erhalten. Die reguläre URL zeigt weiterhin die sichtbare Navigation. Der vorherige Quellstand ist auf `backup/vor-mobilmenue` gesichert.
