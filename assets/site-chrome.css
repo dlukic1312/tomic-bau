@@ -20,3 +20,38 @@ body>header:not(:has(>.wrap)){display:flex;align-items:center;justify-content:sp
   .site-bottom>.site-footer{padding:1px 8px 4px;gap:4px 12px;font-size:.75rem}
   .site-bottom>.site-footer a{display:inline-flex;align-items:center;min-height:30px}
 }
+
+.mobile-menu-toggle,.mobile-menu-panel,body>header>.mobile-section-nav .mobile-menu-extra{display:none}
+@media(max-width:680px){
+  body>header.has-mobile-menu{position:sticky;top:0;z-index:15}
+  body>header.has-mobile-menu>.wrap:first-child{
+    display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;
+  }
+  body>header.has-mobile-menu>.wrap:first-child img{max-width:100%;height:auto}
+  body>header.has-mobile-menu .site-language select{max-width:130px}
+  body>header.has-mobile-menu>.wrap:first-child>.site-language{grid-column:2;grid-row:1}
+  body>header.has-mobile-menu>.wrap:first-child>.mobile-menu-toggle{grid-column:3;grid-row:1}
+  body>header.has-mobile-menu>.wrap:first-child>.menu,
+  body>header.has-mobile-menu>.wrap:first-child>.navlinks{display:none}
+  .has-mobile-menu .mobile-menu-toggle{
+    display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;
+    border:1px solid #aeb0b0;border-radius:5px;background:#171b1d;color:white;
+    font:400 1.4rem/1 system-ui,sans-serif;cursor:pointer;
+  }
+  .mobile-menu-toggle:focus-visible,.mobile-menu-panel a:focus-visible{
+    outline:2px solid #e5b43b;outline-offset:3px;
+  }
+  .has-mobile-menu .mobile-menu-panel:not([hidden]){
+    display:block;position:absolute;inset:100% 0 auto;overflow:auto;overscroll-behavior:contain;
+    max-height:calc(100vh - var(--preview-header-height,112px) - 100px);
+    max-height:calc(100dvh - var(--preview-header-height,112px) - 100px - env(safe-area-inset-bottom));
+    padding:8px 16px 12px;background:#171b1d;color:white;
+    border-top:1px solid #ffffff24;box-shadow:0 10px 24px #0005;
+  }
+  body>header .mobile-menu-panel nav{
+    display:grid;gap:0;align-items:stretch;width:auto;margin:0;padding:0;
+    font:400 .95rem/1.35 system-ui,sans-serif;white-space:normal;
+  }
+  body>header .mobile-menu-panel nav+nav{margin-top:5px;padding-top:5px;border-top:1px solid #ffffff36}
+  body>header .mobile-menu-panel nav a{display:flex;align-items:center;min-height:44px;color:inherit}
+}

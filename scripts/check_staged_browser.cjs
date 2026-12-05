@@ -1,5 +1,6 @@
 // Check all published HTML routes at two viewport widths against the staged artifact.
 const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
 (async () => {
@@ -65,6 +66,34 @@ const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
           }
           const broken = await page.evaluate(() => [...document.images].filter(im=>im.complete && !im.naturalWidth && im.getAttribute('src')).map(im=>im.src));
           for (const img of broken) errors.push('Broken image: '+img);
+
+          await page.goto('http://127.0.0.1:8765/' + route + '?menu=mobile&lang=fr');
+          const toggle = page.locator('.mobile-menu-toggle');
+          const panel = page.locator('.mobile-menu-panel');
+          assert.equal(await toggle.isVisible(), width === 390);
+          assert.equal(await panel.isVisible(), false);
+          assert.equal(await page.locator('header .site-language select').inputValue(), 'fr');
+          if (width === 390) {
+            await toggle.click();
+            assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+            assert.ok(await panel.locator('a').count() >= 4);
+            assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+            if (route === 'index.html') {
+              await panel.locator('a[href="#referenzen"]').click();
+              assert.equal(await panel.isVisible(), false);
+              await toggle.click();
+              await page.waitForFunction(() => document.querySelector('.mobile-menu-panel [aria-current="location"]')?.hash === '#referenzen');
+              await panel.locator('a[href*="leistungen-und-betrieb.html"]').click();
+              await page.waitForURL(/leistungen-und-betrieb\.html/);
+              const params = new URL(page.url()).searchParams;
+              assert.equal(params.get('menu'), 'mobile');
+              assert.equal(params.get('lang'), 'fr');
+            } else {
+              await page.keyboard.press('Escape');
+              assert.equal(await panel.isVisible(), false);
+              assert.ok(await toggle.evaluate(button => button === document.activeElement));
+            }
+          }
         } catch(e) {errors.push(String(e));}
         await page.close();
         if(errors.length) failures.push(width+' '+route+': '+errors.join('; '));
