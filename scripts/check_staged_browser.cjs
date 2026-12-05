@@ -43,7 +43,10 @@ const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
               await page.locator('.mobile-contact-bar a[href="#inquiry"]').click();
               await expectVisibleAnchor('#inquiry');
               if (await page.locator('#inquiry .form-fallback').isVisible()) throw Error('Duplicate contact links in the mobile form');
-              if (!await page.locator('footer a[href="datenschutz.html"]').isVisible()) throw Error('Fixed legal links unavailable');
+              const legal = page.locator('footer a').filter({ hasText: 'Datenschutz' });
+              if (!await legal.isVisible() || !new URL(await legal.evaluate(link => link.href)).pathname.endsWith('/datenschutz.html')) {
+                throw Error('Fixed legal link unavailable');
+              }
             }
             // Existing gallery assigns these image URLs only on user interaction.
             await page.locator('.water-cover').click();
