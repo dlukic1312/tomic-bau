@@ -38,3 +38,5 @@ Im kompakten Mobilmenü stehen Leistungen, Referenzen und Kontakt in der ersten 
 ## Übersetzungen der mobilen Website
 
 Die Übersetzungslisten decken die Überschriften, Referenztexte, Formularaktionen und Menüpunkte der aktuellen Startseite und die fehlenden Texte der Detailseiten ab. Die Prüfung umfasst Englisch, Französisch und Kroatisch.
+
+Leistungsspezifische Anfrage-Links übergeben die Kategorie im URL-Parameter `leistung`. Beide Kontaktformulare übernehmen bekannte Kategorien als änderbare Vorauswahl. Allgemeine Links öffnen ein Formular mit leerer Leistungsauswahl.
