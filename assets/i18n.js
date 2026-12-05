@@ -72,7 +72,9 @@
   }
   const heroNav = document.querySelector(".top .nav");
   const menu = heroNav?.querySelector(".menu");
-  if (heroNav) heroNav.insertBefore(nav, menu || null);
+  const footerLanguages = document.querySelector("[data-site-languages]");
+  if (footerLanguages) footerLanguages.appendChild(nav);
+  else if (heroNav) heroNav.insertBefore(nav, menu || null);
   else {
     const siteHeader = document.querySelector("header");
     if (siteHeader) { siteHeader.appendChild(nav); style.textContent += 'header .tomic-languages{margin:10px 0 0;justify-content:flex-start}'; }

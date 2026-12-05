@@ -10,7 +10,7 @@ import sys
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ["index.html", "asphaltbau.html", "kabelbau.html", "impressum.html", "datenschutz.html"]
+PAGES = ["index.html", "asphaltbau.html", "kabelbau.html", "leistungen-und-betrieb.html", "kontakt.html", "referenzen.html", "impressum.html", "datenschutz.html"]
 ORIGIN = "https://tomic-bau.de"
 CANONICALS = {
     "index.html": ORIGIN + "/",
@@ -106,7 +106,7 @@ for filename in PAGES:
         if not parser.has_description:
             errors.append(f"{filename}: missing search description")
     if filename == "index.html":
-        for text in ("Asphalt- und Kabelbau<br/>aus Kirchzarten", "Kabelbau &amp; Glasfaser", "Langjährige Erfahrung", "Pflaster-, Wege- &amp; Stützwandbau", "impressum.html", "datenschutz.html", "tel:+4915730993989"):
+        for text in ("Asphalt- und Kabelbau aus Kirchzarten", "leistungen-und-betrieb.html", "kontakt.html#anfrage", "referenzen.html#referenzen", "impressum.html", "datenschutz.html", "tel:+4915730993989"):
             if text not in src:
                 errors.append(f"index.html: required content missing: {text}")
     print(f"Checked {filename}: {len(parser.links)} links, {len(parser.images)} images, {len(parser.ids)} IDs")

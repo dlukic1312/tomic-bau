@@ -20,34 +20,20 @@ const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
           await page.locator('body').waitFor();
           await page.evaluate(async () => { for(const im of document.images) im.loading='eager'; await Promise.all([...document.images].map(im => im.decode().catch(()=>{}))); });
           if (route === 'index.html') {
+            await page.locator('header .primary-nav a[href$="leistungen-und-betrieb.html"]').click();
+            if (!new URL(page.url()).pathname.endsWith('/leistungen-und-betrieb.html')) throw Error('Company page unavailable');
+            await page.locator('header a[href$="index.html"]').first().click();
+            await page.locator('#referenzen summary').click();
+            if (!await page.locator('a[href$="referenzen.html#referenzen"]').isVisible()) throw Error('Full reference gallery unavailable');
             if (width === 390) {
-              const shortcuts = page.locator('.mobile-section-nav');
-              if (!await shortcuts.isVisible()) throw Error('Mobile section navigation is hidden');
-              await shortcuts.locator('a[href="#referenzen"]').click();
-              await page.locator('#referenzen > .wrap.section-arriving').waitFor();
-              const top = await page.locator('header.top').evaluate(header => header.getBoundingClientRect().top);
+              await page.locator('.preview-contact-bar a[href$="kontakt.html#anfrage"]').click();
+              if (!await page.locator('#inquiry').isVisible()) throw Error('Mobile inquiry form unavailable');
+              await page.locator('#name').scrollIntoViewIfNeeded();
+              const top = await page.locator('body > header').evaluate(header => header.getBoundingClientRect().top);
               if (Math.abs(top) > 2) throw Error('Mobile navigation is not sticky after scrolling');
-              await page.locator('#referenzen .project img').first().scrollIntoViewIfNeeded();
-              await page.locator('#referenzen .project img.photo-arriving').first().waitFor();
-              const expectVisibleAnchor = async (target) => {
-                await page.waitForFunction((id) => {
-                  const header = document.querySelector('header.top').getBoundingClientRect();
-                  const anchor = document.querySelector(id).getBoundingClientRect();
-                  return location.hash === id && anchor.top >= header.bottom + 5 && anchor.top < innerHeight - 100;
-                }, target);
-              };
-              for (const id of ['#unternehmen', '#leistungen', '#referenzen', '#kontakt']) {
-                await shortcuts.locator('a[href="' + id + '"]').click();
-                await expectVisibleAnchor(id);
-              }
-              await page.locator('.mobile-contact-bar a[href="#inquiry"]').click();
-              await expectVisibleAnchor('#inquiry');
-              if (await page.locator('#inquiry .form-fallback').isVisible()) throw Error('Duplicate contact links in the mobile form');
-              const legal = page.locator('footer a').filter({ hasText: 'Datenschutz' });
-              if (!await legal.isVisible() || !new URL(await legal.evaluate(link => link.href)).pathname.endsWith('/datenschutz.html')) {
-                throw Error('Fixed legal link unavailable');
-              }
             }
+          }
+          if (route === 'referenzen.html') {
             // Existing gallery assigns these image URLs only on user interaction.
             await page.locator('.water-cover').click();
             for (let photo = 0; photo < 5; photo++) {
