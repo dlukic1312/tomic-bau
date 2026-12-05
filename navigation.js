@@ -86,7 +86,6 @@
       const row = header.querySelector(':scope > .wrap:first-child') || header;
       const menus = [...header.querySelectorAll('.primary-nav, .section-nav, .mobile-section-nav')];
       const lang = document.documentElement.lang;
-      const languageIndex = ['en', 'fr', 'hr'].indexOf(lang);
       const labels = {
         de: ['Menü öffnen', 'Menü schließen'],
         en: ['Open menu', 'Close menu'],
@@ -108,27 +107,6 @@
         menu.before(marker);
         return marker;
       });
-      function fillLegalMenu() {
-        const menu = document.createElement('nav');
-        menu.setAttribute('aria-label', window.TOMIC_TRANSLATIONS?.Hauptnavigation?.[languageIndex] || 'Hauptnavigation');
-        for (const [label, target] of [
-          ['Leistungen', '#leistungen'],
-          ['Referenzen', '#referenzen'],
-          ['Über uns & mehr', 'leistungen-und-betrieb.html'],
-          ['Kontakt', '#kontakt']
-        ]) {
-          const link = document.createElement('a');
-          const url = new URL(target.startsWith('#') ? 'index.html' + target : target, location.href);
-          url.searchParams.set('menu', 'mobile');
-          if (lang !== 'de') url.searchParams.set('lang', lang);
-          link.href = url.href;
-          link.textContent = window.TOMIC_TRANSLATIONS?.[label]?.[languageIndex] || label;
-          menu.append(link);
-        }
-        panel.append(menu);
-      }
-      if (!menus.length) fillLegalMenu();
-
       function setOpen(open, restoreFocus = false) {
         panel.hidden = !open;
         toggle.textContent = open ? '×' : '☰';

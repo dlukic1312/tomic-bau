@@ -50,7 +50,32 @@ const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
               if (Math.abs(top) > 2) throw Error('Mobile navigation is not sticky after scrolling');
             }
           }
+          if (width === 390 && ['impressum.html', 'datenschutz.html'].includes(route)) {
+            await page.setViewportSize({width, height: 600});
+            const header = page.locator('body > header');
+            const bottom = page.locator('.site-bottom');
+            assert.ok(await header.locator('.primary-nav').isVisible());
+            assert.equal(await bottom.locator('nav a').count(), 3);
+            await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+            await page.waitForFunction(() => window.scrollY > 0);
+            assert.ok(Math.abs((await header.boundingBox()).y) <= 1);
+            const box = await bottom.boundingBox();
+            assert.ok(Math.abs(box.y + box.height - 600) <= 1);
+            await page.setViewportSize({width, height: 900});
+          }
           if (route === 'referenzen.html') {
+            assert.equal(await page.locator('.mobile-section-contact').count(), 0);
+            if (width === 390) {
+              await page.locator('.mobile-section-nav a[href="#kontakt"]').click();
+              await page.waitForFunction(() => {
+                const header = document.querySelector('body > header').getBoundingClientRect();
+                const contact = document.querySelector('#kontakt').getBoundingClientRect();
+                return Math.abs(header.bottom - contact.top) <= 2;
+              });
+              const pickerBox = await picker.boundingBox();
+              assert.ok(pickerBox.x + pickerBox.width <= width);
+              await page.locator('.mobile-section-nav a[href="#referenzen"]').click();
+            }
             // Existing gallery assigns these image URLs only on user interaction.
             await page.locator('.water-cover').click();
             for (let photo = 0; photo < 5; photo++) {
