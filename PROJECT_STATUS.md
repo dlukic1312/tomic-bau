@@ -20,3 +20,9 @@ Die Startseite beschreibt vorhandene Referenzfotos konkreter. Die Leistungsseite
 ## Mobilmenü zum Vergleich
 
 Die Vorschau für Variante 2 ist über `?menu=mobile` erreichbar. Der Parameter bleibt beim Seiten- und Sprachwechsel erhalten. Die reguläre URL zeigt weiterhin die sichtbare Navigation. Der vorherige Quellstand ist auf `backup/vor-mobilmenue` gesichert.
+
+## Mobilansicht für Rechtstexte und Referenzen
+
+Impressum und Datenschutz verwenden auf Mobilgeräten dieselbe feste Navigation und Kontaktleiste wie die übrigen Seiten. Die Referenzseite zeigt Kontaktlinks im Menü und in der Kontaktleiste. Der Anker zum Kontaktabschnitt sitzt direkt unter der Kopfleiste.
+
+Die mobilen Menü- und Sprachschalter stehen rechts in gleich großen Feldern. Die Sprachauswahl zeigt im geschlossenen Zustand das Sprachkürzel und im nativen Auswahlmenü die vollständigen Namen.
