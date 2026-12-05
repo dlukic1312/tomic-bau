@@ -99,6 +99,14 @@ const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
           assert.equal(await panel.isVisible(), false);
           assert.equal(await page.locator('header .site-language select').inputValue(), 'fr');
           if (width === 390) {
+            const headerLogo = await page.locator('header img').boundingBox();
+            const menuButton = await toggle.boundingBox();
+            const languageButton = await page.locator('header .site-language').boundingBox();
+            assert.ok(headerLogo.x + headerLogo.width <= languageButton.x);
+            assert.ok(languageButton.x + languageButton.width <= menuButton.x);
+            assert.equal(menuButton.width, menuButton.height);
+            assert.equal(languageButton.width, menuButton.width);
+            assert.equal(languageButton.height, menuButton.height);
             await toggle.click();
             assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
             assert.ok(await panel.locator('a').count() >= 4);

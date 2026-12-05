@@ -100,11 +100,13 @@ main .photo-arriving { animation: photo-arrive 1.65s ease-in-out both }
 
 .mobile-section-nav{display:none}
 @media(max-width:680px){
+  .audiences{grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
   .mobile-section-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;padding-bottom:4px}
   .mobile-section-nav a{color:white;display:inline-flex;align-items:center;min-height:44px;font-size:.875rem}
   .mobile-section-nav a[aria-current]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
   main>section[id],main #inquiry{scroll-margin-top:calc(var(--mobile-header-height,158px) + 22px)}
   main>#kontakt{scroll-margin-top:var(--mobile-header-height,158px)}
+  html{scroll-behavior:auto}
   .top .navlinks.show{z-index:1;max-height:calc(100dvh - 150px);overflow-y:auto}
 }
 

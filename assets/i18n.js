@@ -56,6 +56,7 @@
   document.documentElement.lang = lang;
   const picker = document.createElement('label');
   picker.className = 'site-language';
+  picker.dataset.languageCode = lang.toUpperCase();
   const select = document.createElement('select');
   select.setAttribute('aria-label', {de:'Sprache',en:'Language',fr:'Langue',hr:'Jezik'}[lang]);
   for (const code of allowed) {
@@ -63,7 +64,8 @@
   }
   select.addEventListener('change', () => switchTo(select.value));
   picker.append(select);
-  (document.querySelector('header > .wrap:first-child') || document.querySelector('header') || document.body).append(picker);
+  const headerRow = document.querySelector('header > .wrap:first-child') || document.querySelector('header') || document.body;
+  headerRow.insertBefore(picker, headerRow.querySelector(':scope > .menu'));
   // Make all internal links retain the chosen language, including back links and policy pages.
   document.querySelectorAll('a[href]').forEach(a => {
     const href = a.getAttribute("href");
