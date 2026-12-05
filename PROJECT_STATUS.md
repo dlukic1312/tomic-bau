@@ -34,3 +34,7 @@ Im mobilen Menü folgen Kontakt, Impressum und Datenschutz auf die vorhandenen A
 Die freigegebene Variante ist auf allen veröffentlichten Seiten bei mobilen Bildschirmbreiten standardmäßig aktiviert. Ältere Vorschau-Links öffnen dieselbe Ansicht. Die bisherige Navigation ist weiterhin im gesicherten Quellstand verfügbar.
 
 Im kompakten Mobilmenü stehen Leistungen, Referenzen und Kontakt in der ersten Zeile. „Über uns & mehr“ folgt mit den eingerückten Abschnittslinks. Auf der Unternehmensseite unterscheidet „Leistungen im Detail“ den Abschnitt vom Link zur Leistungsübersicht.
+
+## Übersetzungen der mobilen Website
+
+Die Übersetzungslisten decken die Überschriften, Referenztexte, Formularaktionen und Menüpunkte der aktuellen Startseite und die fehlenden Texte der Detailseiten ab. Die Prüfung umfasst Englisch, Französisch und Kroatisch.
