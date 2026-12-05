@@ -114,14 +114,18 @@ const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
             assert.equal(languageButton.height, menuButton.height);
             await toggle.click();
             assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+            const menuRows = await panel.locator('.mobile-menu-main > a').evaluateAll(links => links.slice(0, 4)
+              .map(link => ({y: link.getBoundingClientRect().y, hash: link.hash})));
+            assert.equal(menuRows.length, 4);
+            assert.ok(['#kontakt', '#anfrage'].includes(menuRows[2].hash));
+            assert.equal(menuRows[0].y, menuRows[1].y);
+            assert.equal(menuRows[1].y, menuRows[2].y);
+            assert.ok(menuRows[3].y > menuRows[2].y);
             const closingLinks = panel.locator('nav').last().locator('a');
-            const destinations = await closingLinks.evaluateAll(links => links.map(link => ({
-              url: link.href, hash: link.hash
-            })));
-            assert.equal(destinations.length, 3);
-            assert.ok(['#kontakt', '#anfrage'].includes(destinations[0].hash));
+            const destinations = await closingLinks.evaluateAll(links => links.map(link => link.href));
+            assert.equal(destinations.length, 2);
             for (const [index, path] of ['impressum.html', 'datenschutz.html'].entries()) {
-              const url = new URL(destinations[index + 1].url);
+              const url = new URL(destinations[index]);
               assert.equal(url.pathname, '/' + path);
               assert.equal(url.searchParams.has('menu'), false);
               assert.equal(url.searchParams.get('lang'), 'fr');
@@ -129,7 +133,9 @@ const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
             assert.equal(await panel.locator('a[href$="#kontakt"], a[href$="#anfrage"]').count(), 1);
             if (route === 'leistungen-und-betrieb.html') {
               assert.equal(await panel.locator('nav').nth(1).locator('a').last().getAttribute('href'), '#fragen');
-              await closingLinks.nth(1).click();
+              const detailedServices = panel.locator('.section-nav a[href="#leistungen"]');
+              assert.equal(await detailedServices.textContent(), 'Services en détail');
+              await closingLinks.first().click();
               await page.waitForURL(/impressum\.html/);
               await toggle.click();
             }

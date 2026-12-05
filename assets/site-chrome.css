@@ -73,6 +73,14 @@ body>header:not(:has(>.wrap)){display:flex;align-items:center;justify-content:sp
     display:grid;gap:0;align-items:stretch;width:auto;margin:0;padding:0;
     font:400 .95rem/1.35 system-ui,sans-serif;white-space:normal;
   }
+  body>header .mobile-menu-panel .mobile-menu-main{
+    display:flex;flex-wrap:wrap;column-gap:12px;
+  }
+  .mobile-menu-panel .mobile-menu-main>a{flex:1 0 auto}
+  .mobile-menu-panel .mobile-menu-main>.mobile-menu-company{flex-basis:100%}
+  body>header .mobile-menu-panel .section-nav{
+    padding-inline:16px;font-size:.875rem;
+  }
   body>header .mobile-menu-panel nav+nav{margin-top:5px;padding-top:5px;border-top:1px solid #ffffff36}
   body>header .mobile-menu-panel nav a{display:flex;align-items:center;min-height:44px;color:inherit}
   .mobile-menu-panel .mobile-menu-legal{display:flex;flex-wrap:wrap;gap:0 20px;color:#ddd;font-size:.875rem}

@@ -32,3 +32,5 @@ Im mobilen Menü folgen Kontakt, Impressum und Datenschutz auf die vorhandenen A
 ## Mobilmenü als Standard
 
 Die freigegebene Variante ist auf allen veröffentlichten Seiten bei mobilen Bildschirmbreiten standardmäßig aktiviert. Ältere Vorschau-Links öffnen dieselbe Ansicht. Die bisherige Navigation ist weiterhin im gesicherten Quellstand verfügbar.
+
+Im kompakten Mobilmenü stehen Leistungen, Referenzen und Kontakt in der ersten Zeile. „Über uns & mehr“ folgt mit den eingerückten Abschnittslinks. Auf der Unternehmensseite unterscheidet „Leistungen im Detail“ den Abschnitt vom Link zur Leistungsübersicht.
