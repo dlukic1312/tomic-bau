@@ -24,3 +24,5 @@ for (const [de, en, fr, hr] of [
   ["Vorheriges Bild", "Previous photo", "Photo précédente", "Prethodna fotografija"],
   ["Nächstes Bild", "Next photo", "Photo suivante", "Sljedeća fotografija"]
 ]) window.TOMIC_TRANSLATIONS[de] = [en, fr, hr];
+
+window.TOMIC_TRANSLATIONS["Bitte Leistung auswählen"] = ["Select a service", "Sélectionnez une prestation", "Odaberite uslugu"];

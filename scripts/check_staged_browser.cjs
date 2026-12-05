@@ -181,6 +181,34 @@ const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
               }
             }
           }
+          if (width === 390) {
+            const base = 'http://127.0.0.1:8765/';
+            const services = {
+              'asphaltbau.html': ['asphaltierung', 'asphaltreparatur'],
+              'kabelbau.html': ['kabelbau', 'glasfaser'],
+              'leistungen-und-betrieb.html': ['glasfaser', 'pflasterbau', 'tiefbau', 'zaunbau'],
+              'referenzen.html': ['glasfaser', 'pflasterbau', 'tiefbau', 'zaunbau']
+            };
+            for (const service of services[route] || []) {
+              await page.goto(base + route + '?lang=hr');
+              await page.locator('main a[href*="leistung=' + service + '"]').first().click();
+              await page.waitForURL(url => url.searchParams.get('leistung') === service);
+              assert.equal(new URL(page.url()).searchParams.get('lang'), 'hr');
+              const select = page.locator('#work');
+              assert.equal(await select.locator('option:checked').getAttribute('data-leistung'), service);
+              assert.ok(await select.inputValue());
+              await select.selectOption({index: 8});
+              assert.equal(await select.locator('option:checked').getAttribute('data-leistung'), 'sonstige');
+            }
+            if (route === 'kontakt.html') {
+              for (const query of ['', '?leistung=unbekannt']) {
+                await page.goto(base + route + query);
+                const select = page.locator('#work');
+                assert.equal(await select.inputValue(), '');
+                assert.equal(await select.evaluate(el => el.validity.valueMissing), true);
+              }
+            }
+          }
         } catch(e) {errors.push(String(e));}
         await page.close();
         if(errors.length) failures.push(width+' '+route+': '+errors.join('; '));

@@ -1,4 +1,14 @@
 (() => {
+  const serviceSelect = document.querySelector('#work');
+  const requestedService = new URLSearchParams(location.search).get('leistung');
+  const serviceOption = [...(serviceSelect?.options ?? [])]
+    .find(option => option.dataset.leistung === requestedService);
+  if (serviceOption) {
+    serviceSelect.options[0].defaultSelected = false;
+    serviceOption.defaultSelected = true;
+    serviceOption.selected = true;
+  }
+
   const extraLink = document.querySelector('header .navlinks a[href="#kunden"]')?.cloneNode(true);
   if (extraLink) {
     extraLink.classList.add('mobile-menu-extra');
