@@ -103,13 +103,18 @@
       menu.before(marker);
       return marker;
     });
-    const contact = menus[0]?.querySelector('a[href$="#kontakt"], a[href$="#anfrage"]');
+    const mainMenu = menus[0];
+    const contact = mainMenu?.querySelector('a[href$="#kontakt"], a[href$="#anfrage"]');
+    const company = mainMenu?.querySelector('a[href*="leistungen-und-betrieb.html"], a[href="#unternehmen"]');
+    const services = header.querySelector('.section-nav a[href="#leistungen"]');
+    const servicesLabel = services?.textContent;
     const contactPosition = document.createComment('Contact link position');
     contact?.before(contactPosition);
+    mainMenu?.classList.add('mobile-menu-main');
+    company?.classList.add('mobile-menu-company');
     const closingLinks = document.createElement('nav');
     closingLinks.setAttribute('aria-label', {
-      de: 'Kontakt und Rechtliches', en: 'Contact and legal',
-      fr: 'Contact et mentions légales', hr: 'Kontakt i pravne informacije'
+      de: 'Rechtliches', en: 'Legal', fr: 'Mentions légales', hr: 'Pravne informacije'
     }[lang]);
     const legalLinks = document.createElement('div');
     legalLinks.className = 'mobile-menu-legal';
@@ -134,10 +139,17 @@
         else positions[index].after(menu);
       }
       if (mobile.matches) {
-        if (contact) closingLinks.prepend(contact);
+        if (contact && company) company.before(contact);
+        if (services) {
+          services.textContent = {
+            de: 'Leistungen im Detail', en: 'Services in detail',
+            fr: 'Services en détail', hr: 'Detaljan pregled usluga'
+          }[lang];
+        }
         panel.append(closingLinks);
       } else {
         if (contact) contactPosition.after(contact);
+        if (services) services.textContent = servicesLabel;
         closingLinks.remove();
       }
     }
