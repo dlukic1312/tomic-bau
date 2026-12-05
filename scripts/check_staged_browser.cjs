@@ -26,17 +26,24 @@ const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
             const footer = await page.locator('.site-bottom > footer').boundingBox();
             if (!bar || !footer || footer.y < bar.y + bar.height - 1) throw Error('Legal links do not follow the contact controls');
           }
+          const toggle = page.locator('.mobile-menu-toggle');
+          const panel = page.locator('.mobile-menu-panel');
+          assert.equal(await toggle.isVisible(), width === 390);
+          assert.equal(await panel.isVisible(), false);
           if (route === 'index.html') {
+            if (width === 390) await toggle.click();
             const nav = page.locator('header .primary-nav');
             await nav.locator('a[href="#referenzen"]').click();
             await page.waitForFunction(() => document.querySelector('.primary-nav [aria-current="location"]')?.hash === '#referenzen');
           }
           if (route === 'leistungen-und-betrieb.html') {
+            if (width === 390) await toggle.click();
             await page.locator('header .section-nav a[href="#fragen"]').click();
             await page.waitForFunction(() => document.querySelector('.section-nav [aria-current="location"]')?.hash === '#fragen');
           }
           await page.evaluate(async () => { for(const im of document.images) im.loading='eager'; await Promise.all([...document.images].map(im => im.decode().catch(()=>{}))); });
           if (route === 'index.html') {
+            if (width === 390) await toggle.click();
             await page.locator('header .primary-nav a[href$="leistungen-und-betrieb.html"]').click();
             if (!new URL(page.url()).pathname.endsWith('/leistungen-und-betrieb.html')) throw Error('Company page unavailable');
             await page.locator('header a[href$="index.html"]').first().click();
@@ -54,7 +61,7 @@ const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
             await page.setViewportSize({width, height: 600});
             const header = page.locator('body > header');
             const bottom = page.locator('.site-bottom');
-            assert.ok(await header.locator('.primary-nav').isVisible());
+            assert.ok(await header.locator('.mobile-menu-toggle').isVisible());
             assert.equal(await bottom.locator('nav a').count(), 3);
             await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
             await page.waitForFunction(() => window.scrollY > 0);
@@ -66,7 +73,8 @@ const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
           if (route === 'referenzen.html') {
             assert.equal(await page.locator('.mobile-section-contact').count(), 0);
             if (width === 390) {
-              await page.locator('.mobile-section-nav a[href="#kontakt"]').click();
+              await toggle.click();
+              await panel.locator('a[href="#kontakt"]').click();
               await page.waitForFunction(() => {
                 const header = document.querySelector('body > header').getBoundingClientRect();
                 const contact = document.querySelector('#kontakt').getBoundingClientRect();
@@ -74,7 +82,8 @@ const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
               });
               const pickerBox = await picker.boundingBox();
               assert.ok(pickerBox.x + pickerBox.width <= width);
-              await page.locator('.mobile-section-nav a[href="#referenzen"]').click();
+              await toggle.click();
+              await panel.locator('a[href="#referenzen"]').click();
             }
             // Existing gallery assigns these image URLs only on user interaction.
             await page.locator('.water-cover').click();
@@ -92,11 +101,7 @@ const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
           const broken = await page.evaluate(() => [...document.images].filter(im=>im.complete && !im.naturalWidth && im.getAttribute('src')).map(im=>im.src));
           for (const img of broken) errors.push('Broken image: '+img);
 
-          await page.goto('http://127.0.0.1:8765/' + route + '?menu=mobile&lang=fr');
-          const toggle = page.locator('.mobile-menu-toggle');
-          const panel = page.locator('.mobile-menu-panel');
-          assert.equal(await toggle.isVisible(), width === 390);
-          assert.equal(await panel.isVisible(), false);
+          await page.goto('http://127.0.0.1:8765/' + route + '?lang=fr');
           assert.equal(await page.locator('header .site-language select').inputValue(), 'fr');
           if (width === 390) {
             const headerLogo = await page.locator('header img').boundingBox();
@@ -118,7 +123,7 @@ const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
             for (const [index, path] of ['impressum.html', 'datenschutz.html'].entries()) {
               const url = new URL(destinations[index + 1].url);
               assert.equal(url.pathname, '/' + path);
-              assert.equal(url.searchParams.get('menu'), 'mobile');
+              assert.equal(url.searchParams.has('menu'), false);
               assert.equal(url.searchParams.get('lang'), 'fr');
             }
             assert.equal(await panel.locator('a[href$="#kontakt"], a[href$="#anfrage"]').count(), 1);
@@ -137,7 +142,7 @@ const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
               await panel.locator('a[href*="leistungen-und-betrieb.html"]').click();
               await page.waitForURL(/leistungen-und-betrieb\.html/);
               const params = new URL(page.url()).searchParams;
-              assert.equal(params.get('menu'), 'mobile');
+              assert.equal(params.has('menu'), false);
               assert.equal(params.get('lang'), 'fr');
             } else {
               await page.keyboard.press('Escape');
