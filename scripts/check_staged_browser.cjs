@@ -29,6 +29,21 @@ const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
               if (Math.abs(top) > 2) throw Error('Mobile navigation is not sticky after scrolling');
               await page.locator('#referenzen .project img').first().scrollIntoViewIfNeeded();
               await page.locator('#referenzen .project img.photo-arriving').first().waitFor();
+              const expectVisibleAnchor = async (target) => {
+                await page.waitForFunction((id) => {
+                  const header = document.querySelector('header.top').getBoundingClientRect();
+                  const anchor = document.querySelector(id).getBoundingClientRect();
+                  return location.hash === id && anchor.top >= header.bottom + 5 && anchor.top < innerHeight - 100;
+                }, target);
+              };
+              for (const id of ['#unternehmen', '#leistungen', '#referenzen', '#kontakt']) {
+                await shortcuts.locator('a[href="' + id + '"]').click();
+                await expectVisibleAnchor(id);
+              }
+              await page.locator('.mobile-contact-bar a[href="#inquiry"]').click();
+              await expectVisibleAnchor('#inquiry');
+              if (await page.locator('#inquiry .form-fallback').isVisible()) throw Error('Duplicate contact links in the mobile form');
+              if (!await page.locator('footer a[href="datenschutz.html"]').isVisible()) throw Error('Fixed legal links unavailable');
             }
             // Existing gallery assigns these image URLs only on user interaction.
             await page.locator('.water-cover').click();
