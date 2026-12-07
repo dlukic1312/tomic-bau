@@ -11,7 +11,7 @@ input,select,textarea{width:100%;min-height:44px;padding:8px;border:1px solid #a
 </style><script defer src="navigation.js"></script><script src="assets/i18n-main.js" defer></script><script src="assets/i18n-home.js" defer></script><script src="assets/i18n-services.js" defer></script><script src="assets/i18n-legal.js" defer></script><script src="assets/i18n.js" defer></script><link rel="stylesheet" href="assets/site-chrome.css"></head>
 <body class="desktop-contact"><header><div class="wrap"><a href="index.html"><img src="assets/approved-header.png" alt="TOMIC BAU"></a><nav aria-label="Hauptnavigation" class="primary-nav"><a href="index.html#leistungen" >Leistungen</a><a href="index.html#referenzen">Referenzen</a><a href="leistungen-und-betrieb.html">Über uns &amp; mehr</a><a href="#anfrage" aria-current="page">Kontakt</a></nav></div></header>
 <main><div class="wrap"><h1>Kontakt</h1>
-<section id="anfrage"><h2>Projekt anfragen</h2><form id="inquiry" action="https://formspree.io/f/xwlookay" method="POST">
+<section id="anfrage"><h2>Projekt anfragen</h2><form id="inquiry" action="https://formspree.io/f/xwlookay" method="POST" enctype="multipart/form-data">
 <div class="bot-field" aria-hidden="true"><label for="inquiry-site">Dieses Feld bitte leer lassen</label><input id="inquiry-site" name="_gotcha" tabindex="-1" autocomplete="off"/></div>
 <div class="formrow">
 <div class="field"><label for="name">Ihr Name *</label><input id="name" name="name" type="text" placeholder="Vor- und Nachname" autocomplete="name" maxlength="120" required/></div>
@@ -25,7 +25,8 @@ input,select,textarea{width:100%;min-height:44px;padding:8px;border:1px solid #a
 <div class="field"><label for="place">Ort der Maßnahme *</label><input id="place" name="ort" placeholder="z. B. Kirchzarten, Freiburg oder Stegen" autocomplete="address-level2" maxlength="150" required/></div>
 <div class="field"><label for="details">Beschreibung Ihres Vorhabens *</label><textarea id="details" name="message" placeholder="Was soll gemacht werden? Welche Fläche oder Länge ungefähr?" maxlength="4000" required></textarea></div>
 <p class="form-help">* Pflichtangaben. Fotos oder Pläne können Sie uns nach der ersten Rückmeldung gerne per E-Mail schicken.</p>
-<p class="disclaimer">Ihre Angaben werden zur Bearbeitung Ihrer Anfrage über Formspree an TOMIC BAU übermittelt. Weitere Informationen finden Sie unter <a href="datenschutz.html" style="text-decoration:underline">Datenschutz</a>.</p>
+<div class="field"><label for="inquiry-attachments">Bilder und Dokumente (optional)</label><input id="inquiry-attachments" name="attachments" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx,.odt,.heic,.heif" multiple aria-describedby="inquiry-attachment-help"><small id="inquiry-attachment-help">Fotos, PDF, Word oder ODT. Bis zu 5 Dateien, je 10 MB, zusammen 20 MB.</small></div>
+<p class="disclaimer">Ihre Angaben und ausgewählten Dateien werden zur Bearbeitung Ihrer Anfrage über Formspree an TOMIC BAU übermittelt. Weitere Informationen finden Sie unter <a href="datenschutz.html" style="text-decoration:underline">Datenschutz</a>.</p>
 <button class="btn" id="inquiry-submit" type="submit">Projektanfrage absenden</button>
 <p id="result" role="status" aria-live="polite"></p>
 </form></section>
@@ -38,17 +39,40 @@ en:{sending:'Sending your enquiry …',success:'Thank you! Your enquiry has been
 fr:{sending:'Envoi de votre demande …',success:'Merci ! Votre demande a été reçue. Nous vous recontacterons.',failed:'Votre demande n’a pas pu être envoyée. Contactez-nous par e-mail ou téléphone.',uncertain:'L’envoi n’a pas pu être confirmé. Contactez-nous directement avant de renvoyer votre demande.'},
 hr:{sending:'Slanje upita …',success:'Hvala! Vaš upit je zaprimljen. Javit ćemo vam se.',failed:'Upit nije poslan. Kontaktirajte nas e-poštom ili telefonom.',uncertain:'Slanje nije potvrđeno. Kontaktirajte nas izravno prije ponovnog slanja.'}
 };
+const fileField=contactForm.querySelector('#inquiry-attachments');
+const fileLabels={
+ de:['Bilder und Dokumente (optional)','Fotos, PDF, Word oder ODT. Bis zu 5 Dateien, je 10 MB, zusammen 20 MB.','Bitte prüfen Sie Dateityp und Größe der Anhänge.'],
+ en:['Photos and documents (optional)','Photos, PDF, Word or ODT. Up to 5 files, 10 MB each, 20 MB total.','Check the type and size of each attachment.'],
+ fr:['Photos et documents (facultatif)','Photos, PDF, Word ou ODT. Jusqu’à 5 fichiers, 10 Mo chacun, 20 Mo au total.','Vérifiez le type et la taille des pièces jointes.'],
+ hr:['Fotografije i dokumenti (neobavezno)','Fotografije, PDF, Word ili ODT. Do 5 datoteka, 10 MB po datoteci, ukupno 20 MB.','Provjerite vrstu i veličinu privitaka.']
+};
+function updateFileLabels(){
+ const [label,help]=fileLabels[document.documentElement.lang]||fileLabels.de;
+ contactForm.querySelector('label[for="inquiry-attachments"]').textContent=label;
+ contactForm.querySelector('#inquiry-attachment-help').textContent=help;
+}
+new MutationObserver(updateFileLabels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+updateFileLabels();
+fileField.addEventListener('change',()=>{contactResult.textContent='';});
 let sending=false;
 contactForm.addEventListener('submit',async e=>{
  e.preventDefault();
  if(sending||!contactForm.reportValidity())return;
  const msg=formMessages[document.documentElement.lang]||formMessages.de;
+ const files=[...fileField.files];
+ if(files.length > 5 || files.some(file => file.size === 0 || file.size > 10 * 1024 * 1024 || !/\.(jpe?g|png|webp|pdf|docx?|odt|hei[cf])$/i.test(file.name)) || files.reduce((total, file) => total + file.size, 0) > 20 * 1024 * 1024){
+  contactResult.style.color='#a43324';
+  contactResult.textContent=(fileLabels[document.documentElement.lang]||fileLabels.de)[2];
+  fileField.focus();
+  return;
+ }
  const original=contactButton.textContent;
  sending=true;contactButton.disabled=true;contactButton.textContent=msg.sending;
  contactResult.style.color='#485456';contactResult.textContent=msg.sending;
  const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),30000);
  try{
   const fields=new FormData(contactForm);fields.set('sprache',document.documentElement.lang||'de');
+  if(!files.length) fields.delete('attachments');
   const response=await fetch(contactForm.action,{method:'POST',headers:{Accept:'application/json'},body:fields,signal:controller.signal});
   const data=await response.json();
   if(!response.ok||data.ok!==true){contactResult.style.color='#a43324';contactResult.textContent=msg.failed;return;}
