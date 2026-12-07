@@ -40,3 +40,7 @@ Im kompakten Mobilmenü stehen Leistungen, Referenzen und Kontakt in der ersten 
 Die Übersetzungslisten decken die Überschriften, Referenztexte, Formularaktionen und Menüpunkte der aktuellen Startseite und die fehlenden Texte der Detailseiten ab. Die Prüfung umfasst Englisch, Französisch und Kroatisch.
 
 Leistungsspezifische Anfrage-Links übergeben die Kategorie im URL-Parameter `leistung`. Beide Kontaktformulare übernehmen bekannte Kategorien als änderbare Vorauswahl. Allgemeine Links öffnen ein Formular mit leerer Leistungsauswahl.
+
+## Direktversand mit Anhängen am 07.12.2026
+
+Der getrennte TOMIC-Worker `tomic-anfragen` ist bereitgestellt. Resend hat `formular.tomic-bau.de` anhand der drei DNS-Einträge bei Goneo verifiziert. Produktionsgeheimnisse liegen im Worker. Der Live-Versandtest mit Turnstile und synthetischem PDF wurde im Resend-Protokoll als zugestellt an `info@tomic-bau.de` bestätigt. Die temporäre Testseite und ihre zusätzliche Turnstile-Freigabe wurden entfernt. Das Kontaktformular und die Datenschutzhinweise stehen vor der Veröffentlichung zur Prüfung. Bis zur Veröffentlichung bleibt Formspree der Live-Versandweg.
