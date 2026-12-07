@@ -1,0 +1,28 @@
+{
+  "name": "tomic-anfragen",
+  "main": "index.mjs",
+  "compatibility_date": "2026-12-07",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": false
+  },
+  "ratelimits": [
+    {
+      "name": "RATE_LIMITER",
+      "namespace_id": "16702",
+      "simple": {
+        "limit": 4,
+        "period": 60
+      }
+    }
+  ],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://tomic-bau.de,https://www.tomic-bau.de,https://dlukic1312.github.io",
+    "CHALLENGE_ACTION": "tomic_inquiry",
+    "MAIL_PROVIDER": "resend",
+    "MAIL_FROM": "anfragen@formular.tomic-bau.de",
+    "MAIL_TO": "info@tomic-bau.de",
+    "MAIL_SUBJECT": "TOMIC BAU – Projektanfrage"
+  }
+}
