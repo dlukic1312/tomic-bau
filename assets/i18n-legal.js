@@ -4,3 +4,56 @@ for(const [de,en,fr,hr] of [["Impressum – TOMIC BAU","Legal notice – TOMIC B
 for(const [de,en,fr,hr] of [["4. Projektanfrage per E-Mail","4. Project enquiries by email","4. Demandes de projet par e-mail","4. Upiti o projektima e-poštom"],["Die Eingaben im Anfragebereich werden nur in Ihrem Browser zu einem E-Mail-Entwurf zusammengestellt. Durch Betätigen des Anfragebuttons öffnet sich – sofern auf Ihrem Gerät eingerichtet – Ihr E-Mail-Programm. Die Website sendet die Formulardaten nicht eigenständig an einen externen Formulardienst. Erst wenn Sie die vorbereitete E-Mail selbst versenden, werden die Daten über die beteiligten E-Mail-Dienstleister übermittelt und von TOMIC BAU zur Bearbeitung Ihrer Anfrage verarbeitet. Für die weitere Verarbeitung gilt Abschnitt 3.","The enquiry information is assembled into an email draft only in your browser. Clicking the enquiry button opens your email application, if configured on your device. The website does not independently send form data to an external form provider. Only when you send the prepared email are your details transmitted through the email providers involved and processed by TOMIC BAU to respond to your request. See section 3 for further processing.","Les informations saisies sont rassemblées dans un brouillon d’e-mail uniquement dans votre navigateur. Le bouton ouvre votre messagerie, si elle est configurée sur votre appareil. Le site n’envoie pas directement vos données à un service de formulaire externe. Vos données sont transmises par les prestataires de messagerie et traitées par TOMIC BAU uniquement lorsque vous envoyez vous-même l’e-mail préparé. Voir la section 3.","Podaci iz upita sastavljaju se u nacrt e-pošte samo u vašem pregledniku. Klik na gumb otvara vaš program za e-poštu ako je postavljen na uređaju. Stranica ne šalje podatke samostalno vanjskoj usluzi za obrasce. Podaci se prenose putem pružatelja e-pošte i obrađuju u TOMIC BAU-u tek kada sami pošaljete pripremljenu poruku. Za daljnju obradu pogledajte odjeljak 3."]]) window.TOMIC_TRANSLATIONS[de]=[en,fr,hr];
 
 for(const [de,en,fr,hr] of [["Wenn Sie das Kontaktformular absenden, werden die darin eingegebenen Kontaktdaten und Projektinformationen über den externen Formulardienst Formspree an TOMIC BAU übermittelt und zur Bearbeitung Ihrer Anfrage verarbeitet. Formspree verarbeitet die für den Versand und die Bereitstellung des Dienstes erforderlichen Daten. Eine Verarbeitung außerhalb der Europäischen Union ist möglich. Die Rechtsgrundlagen und weiteren Angaben zur Bearbeitung von Anfragen ergeben sich aus Abschnitt 3. Weitere Informationen zur Datenverarbeitung durch Formspree finden Sie in der","When you submit the contact form, the contact details and project information you enter are transmitted to TOMIC BAU through the external form service Formspree and processed to respond to your enquiry. Formspree processes the data necessary for transmission and provision of its service. Processing outside the European Union is possible. See section 3 for the legal bases and further details about enquiry processing. For further information about Formspree’s data processing, see its","Lorsque vous envoyez le formulaire, vos coordonnées et les informations sur votre projet sont transmises à TOMIC BAU par le service externe Formspree et traitées pour répondre à votre demande. Formspree traite les données nécessaires à la transmission et à la fourniture du service. Un traitement hors de l’Union européenne est possible. Voir la section 3 pour les bases juridiques et les autres informations. Pour en savoir plus, consultez la","Kada pošaljete kontaktni obrazac, uneseni kontaktni podaci i informacije o projektu prenose se TOMIC BAU-u putem vanjske usluge Formspree i obrađuju radi odgovora na upit. Formspree obrađuje podatke potrebne za prijenos i pružanje usluge. Obrada izvan Europske unije je moguća. Pravne osnove i dodatne informacije navedene su u odjeljku 3. Više o obradi podataka naći ćete u"],["Datenschutzerklärung von Formspree","Formspree privacy policy","politique de confidentialité de Formspree","Formspreeovoj izjavi o privatnosti"],["Alternativ können Sie uns direkt per E-Mail oder Telefon kontaktieren.","You can also contact us directly by email or phone.","Vous pouvez également nous contacter directement par e-mail ou téléphone.","Možete nas kontaktirati i izravno e-poštom ili telefonom."]]) window.TOMIC_TRANSLATIONS[de]=[en,fr,hr];
+
+for (const [de, en, fr, hr] of [
+  [
+    "Wenn Sie das Kontaktformular absenden, übermittelt ein Cloudflare Worker Ihre Kontaktdaten, Projektangaben und freiwillig hinzugefügten Anhänge über Resend an TOMIC BAU. Die Rechtsgrundlagen und die Aufbewahrung bei TOMIC BAU sind in Abschnitt 3 beschrieben.",
+    "When you submit the contact form, a Cloudflare Worker sends your contact details, project information and optional attachments to TOMIC BAU via Resend. See section 3 for the legal bases and TOMIC BAU’s retention practices.",
+    "Lorsque vous envoyez le formulaire, un Cloudflare Worker transmet à TOMIC BAU vos coordonnées, les informations sur le projet et les pièces jointes facultatives via Resend. Les bases juridiques et la conservation chez TOMIC BAU sont décrites à la section 3.",
+    "Kada pošaljete kontaktni obrazac, Cloudflare Worker putem Resenda prosljeđuje tvrtki TOMIC BAU vaše kontaktne podatke, podatke o projektu i neobavezne privitke. Pravne osnove i rokovi pohrane u tvrtki TOMIC BAU opisani su u odjeljku 3."
+  ],
+  [
+    "Zum Schutz des Formulars vor Missbrauch verwenden wir Cloudflare Turnstile. Beim Aufruf des Formulars verarbeitet Cloudflare technische Signale wie IP-Adresse und Browserdaten, um automatisierte Zugriffe zu erkennen. Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren Formularbetrieb nach Art. 6 Abs. 1 lit. f DSGVO.",
+    "We use Cloudflare Turnstile to protect the form from abuse. When you open the form, Cloudflare processes technical signals such as your IP address and browser data to detect automated traffic. The legal basis is our legitimate interest in operating a secure form under Article 6(1)(f) GDPR.",
+    "Nous utilisons Cloudflare Turnstile pour protéger le formulaire contre les abus. À l’ouverture du formulaire, Cloudflare traite des signaux techniques tels que l’adresse IP et les données du navigateur pour détecter les accès automatisés. La base juridique est notre intérêt légitime à sécuriser le formulaire conformément à l’article 6, paragraphe 1, point f), du RGPD.",
+    "Za zaštitu obrasca od zlouporabe koristimo Cloudflare Turnstile. Pri otvaranju obrasca Cloudflare obrađuje tehničke signale poput IP adrese i podataka preglednika radi prepoznavanja automatiziranih pristupa. Pravna je osnova naš legitimni interes za siguran rad obrasca prema članku 6. stavku 1. točki f GDPR-a."
+  ],
+  [
+    "Resend speichert E-Mail-Inhalte und Versandprotokolle nach eigenen Angaben 30 Tage in den USA. Resend beschreibt die Standardvertragsklauseln und seine Teilnahme am EU-US-Datenschutzrahmen als Schutzmaßnahmen für die Übermittlung.",
+    "Resend states that it stores email content and delivery logs in the United States for 30 days. It describes the Standard Contractual Clauses and its participation in the EU–US Data Privacy Framework as safeguards for the transfer.",
+    "Resend indique conserver le contenu des e-mails et les journaux d’envoi pendant 30 jours aux États-Unis. Resend présente les clauses contractuelles types et sa participation au cadre de protection des données UE–États-Unis comme garanties du transfert.",
+    "Resend navodi da sadržaj e-pošte i zapise o slanju čuva 30 dana u SAD-u. Kao zaštitne mjere za prijenos navodi standardne ugovorne klauzule i sudjelovanje u okviru EU-a i SAD-a za zaštitu podataka."
+  ],
+  [
+    "Datenschutzhinweise zu Cloudflare Turnstile",
+    "Cloudflare Turnstile privacy notice",
+    "Notice de confidentialité de Cloudflare Turnstile",
+    "Obavijest o privatnosti za Cloudflare Turnstile"
+  ],
+  [
+    "Datenschutzhinweise von Resend",
+    "Resend privacy information",
+    "Informations de confidentialité de Resend",
+    "Informacije o privatnosti tvrtke Resend"
+  ],
+  [
+    "* Pflichtangaben. Fotos und Pläne können Sie direkt anhängen.",
+    "* Required fields. You can attach photos and plans directly.",
+    "* Champs obligatoires. Vous pouvez joindre directement vos photos et plans.",
+    "* Obvezna polja. Fotografije i nacrte možete odmah priložiti."
+  ],
+  [
+    "Ihre Angaben und ausgewählten Dateien werden zur Bearbeitung Ihrer Anfrage über Cloudflare und Resend an TOMIC BAU übermittelt. Weitere Informationen finden Sie unter",
+    "Your information and selected files are sent to TOMIC BAU via Cloudflare and Resend to process your enquiry. For more information, see our",
+    "Vos informations et les fichiers sélectionnés sont transmis à TOMIC BAU via Cloudflare et Resend pour traiter votre demande. Pour en savoir plus, consultez notre",
+    "Vaši podaci i odabrane datoteke šalju se putem Cloudflarea i Resenda tvrtki TOMIC BAU radi obrade upita. Za više informacija pogledajte"
+  ],
+  [
+    "Für das Formular ist JavaScript erforderlich. Sie können uns auch per E-Mail oder Telefon erreichen.",
+    "The form requires JavaScript. You can also reach us by email or phone.",
+    "Le formulaire nécessite JavaScript. Vous pouvez également nous joindre par e-mail ou téléphone.",
+    "Za obrazac je potreban JavaScript. Možete nas kontaktirati i e-poštom ili telefonom."
+  ]
+]) {
+  window.TOMIC_TRANSLATIONS[de] = [en, fr, hr];
+}
