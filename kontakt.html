@@ -25,8 +25,8 @@ input,select,textarea{width:100%;min-height:44px;padding:8px;border:1px solid #a
 <div class="field"><label for="place">Ort der Maßnahme *</label><input id="place" name="ort" placeholder="z. B. Kirchzarten, Freiburg oder Stegen" autocomplete="address-level2" maxlength="150" required/></div>
 <div class="field"><label for="details">Beschreibung Ihres Vorhabens *</label><textarea id="details" name="message" placeholder="Was soll gemacht werden? Welche Fläche oder Länge ungefähr?" maxlength="4000" required></textarea></div>
 <p class="form-help">* Pflichtangaben. Fotos oder Pläne können Sie uns nach der ersten Rückmeldung gerne per E-Mail schicken.</p>
-<div class="field"><label for="inquiry-attachments">Bilder und Dokumente (optional)</label><input id="inquiry-attachments" name="attachments" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx,.odt,.heic,.heif" multiple aria-describedby="inquiry-attachment-help"><small id="inquiry-attachment-help">Fotos, PDF, Word oder ODT. Bis zu 5 Dateien, je 10 MB, zusammen 20 MB.</small></div>
-<p class="disclaimer">Ihre Angaben und ausgewählten Dateien werden zur Bearbeitung Ihrer Anfrage über Formspree an TOMIC BAU übermittelt. Weitere Informationen finden Sie unter <a href="datenschutz.html" style="text-decoration:underline">Datenschutz</a>.</p>
+<div class="field" id="inquiry-file-field" hidden><label for="inquiry-attachments">Bilder und Dokumente (optional)</label><input id="inquiry-attachments" name="attachments" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" multiple aria-describedby="inquiry-attachment-help"><small id="inquiry-attachment-help">PDF, JPG, PNG oder WebP. Bis zu 5 Dateien, je 2 MiB, zusammen 4 MiB.</small></div>
+<div data-inquiry-challenge></div><p class="disclaimer">Ihre Angaben und ausgewählten Dateien werden zur Bearbeitung Ihrer Anfrage über Formspree an TOMIC BAU übermittelt. Weitere Informationen finden Sie unter <a href="datenschutz.html" style="text-decoration:underline">Datenschutz</a>.</p>
 <button class="btn" id="inquiry-submit" type="submit">Projektanfrage absenden</button>
 <p id="result" role="status" aria-live="polite"></p>
 </form></section>
@@ -39,12 +39,27 @@ en:{sending:'Sending your enquiry …',success:'Thank you! Your enquiry has been
 fr:{sending:'Envoi de votre demande …',success:'Merci ! Votre demande a été reçue. Nous vous recontacterons.',failed:'Votre demande n’a pas pu être envoyée. Contactez-nous par e-mail ou téléphone.',uncertain:'L’envoi n’a pas pu être confirmé. Contactez-nous directement avant de renvoyer votre demande.'},
 hr:{sending:'Slanje upita …',success:'Hvala! Vaš upit je zaprimljen. Javit ćemo vam se.',failed:'Upit nije poslan. Kontaktirajte nas e-poštom ili telefonom.',uncertain:'Slanje nije potvrđeno. Kontaktirajte nas izravno prije ponovnog slanja.'}
 };
+  const turnstileSlot = contactForm.querySelector('[data-inquiry-challenge]');
+  const workerEndpoint = contactForm.dataset.workerEndpoint;
+  const siteKey = contactForm.dataset.turnstileSitekey;
+  const onlineForm = Boolean(siteKey && /^https:\/\/[a-z\d.-]+\.workers\.dev\/anfrage$/i.test(workerEndpoint || ''));
+  if (onlineForm) {
+    turnstileSlot.className = 'cf-turnstile';
+    turnstileSlot.dataset.sitekey = siteKey;
+    turnstileSlot.dataset.action = 'tomic_inquiry';
+    turnstileSlot.dataset.size = 'flexible';
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+    script.async = true;
+    document.head.append(script);
+  }
+if(onlineForm) document.querySelector('#inquiry-file-field').hidden=false;
 const fileField=contactForm.querySelector('#inquiry-attachments');
 const fileLabels={
  de:['Bilder und Dokumente (optional)','Fotos, PDF, Word oder ODT. Bis zu 5 Dateien, je 10 MB, zusammen 20 MB.','Bitte prüfen Sie Dateityp und Größe der Anhänge.'],
- en:['Photos and documents (optional)','Photos, PDF, Word or ODT. Up to 5 files, 10 MB each, 20 MB total.','Check the type and size of each attachment.'],
- fr:['Photos et documents (facultatif)','Photos, PDF, Word ou ODT. Jusqu’à 5 fichiers, 10 Mo chacun, 20 Mo au total.','Vérifiez le type et la taille des pièces jointes.'],
- hr:['Fotografije i dokumenti (neobavezno)','Fotografije, PDF, Word ili ODT. Do 5 datoteka, 10 MB po datoteci, ukupno 20 MB.','Provjerite vrstu i veličinu privitaka.']
+ en:['Photos and documents (optional)','PDF, JPG, PNG or WebP. Up to 5 files, 2 MiB each, 4 MiB total.','Check the type and size of each attachment.'],
+ fr:['Photos et documents (facultatif)','PDF, JPG, PNG ou WebP. Jusqu’à 5 fichiers, 2 Mio chacun, 4 Mio au total.','Vérifiez le type et la taille des pièces jointes.'],
+ hr:['Fotografije i dokumenti (neobavezno)','PDF, JPG, PNG ili WebP. Do 5 datoteka, 2 MiB po datoteci, ukupno 4 MiB.','Provjerite vrstu i veličinu privitaka.']
 };
 function updateFileLabels(){
  const [label,help]=fileLabels[document.documentElement.lang]||fileLabels.de;
@@ -59,8 +74,8 @@ contactForm.addEventListener('submit',async e=>{
  e.preventDefault();
  if(sending||!contactForm.reportValidity())return;
  const msg=formMessages[document.documentElement.lang]||formMessages.de;
- const files=[...fileField.files];
- if(files.length > 5 || files.some(file => file.size === 0 || file.size > 10 * 1024 * 1024 || !/\.(jpe?g|png|webp|pdf|docx?|odt|hei[cf])$/i.test(file.name)) || files.reduce((total, file) => total + file.size, 0) > 20 * 1024 * 1024){
+ const files=onlineForm?[...fileField.files]:[];
+ if(files.length > 5 || files.some(file => file.size === 0 || file.size > 2 * 1024 * 1024 || !/\.(jpe?g|png|webp|pdf)$/i.test(file.name)) || files.reduce((total, file) => total + file.size, 0) > 4 * 1024 * 1024){
   contactResult.style.color='#a43324';
   contactResult.textContent=(fileLabels[document.documentElement.lang]||fileLabels.de)[2];
   fileField.focus();
@@ -73,10 +88,14 @@ contactForm.addEventListener('submit',async e=>{
  try{
   const fields=new FormData(contactForm);fields.set('sprache',document.documentElement.lang||'de');
   if(!files.length) fields.delete('attachments');
-  const response=await fetch(contactForm.action,{method:'POST',headers:{Accept:'application/json'},body:fields,signal:controller.signal});
+  if(onlineForm&&!fields.get('cf-turnstile-response')){
+   const check={de:'Bitte warten Sie auf die Sicherheitsprüfung und versuchen Sie es erneut.',en:'Please wait for the security check and try again.',fr:'Patientez pendant la vérification de sécurité, puis réessayez.',hr:'Pričekajte sigurnosnu provjeru pa pokušajte ponovno.'};
+   contactResult.textContent=check[document.documentElement.lang]||check.de;return;
+  }
+  const response=await fetch(onlineForm?workerEndpoint:contactForm.action,{method:'POST',headers:{Accept:'application/json'},body:fields,signal:controller.signal});
   const data=await response.json();
   if(!response.ok||data.ok!==true){contactResult.style.color='#a43324';contactResult.textContent=msg.failed;return;}
   contactResult.style.color='#226345';contactResult.textContent=msg.success;contactForm.reset();
  }catch(error){contactResult.style.color='#a43324';contactResult.textContent=msg.uncertain;}
- finally{clearTimeout(timeout);sending=false;contactButton.disabled=false;contactButton.textContent=original;}
+ finally{clearTimeout(timeout);if(onlineForm) window.turnstile?.reset(turnstileSlot);sending=false;contactButton.disabled=false;contactButton.textContent=original;}
 });</script></body></html>
