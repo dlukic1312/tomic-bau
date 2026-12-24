@@ -10,12 +10,16 @@ import sys
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ["index.html", "asphaltbau.html", "kabelbau.html", "leistungen-und-betrieb.html", "kontakt.html", "referenzen.html", "impressum.html", "datenschutz.html"]
+PAGES = ["index.html", "asphaltbau.html", "kabelbau.html", "leistungen-und-betrieb.html", "kontakt.html", "referenzen.html", "karriere.html", "impressum.html", "datenschutz.html"]
 ORIGIN = "https://tomic-bau.de"
 CANONICALS = {
     "index.html": ORIGIN + "/",
     "asphaltbau.html": ORIGIN + "/asphaltbau.html",
     "kabelbau.html": ORIGIN + "/kabelbau.html",
+    "leistungen-und-betrieb.html": ORIGIN + "/leistungen-und-betrieb.html",
+    "referenzen.html": ORIGIN + "/referenzen.html",
+    "kontakt.html": ORIGIN + "/kontakt.html",
+    "karriere.html": ORIGIN + "/karriere.html",
 }
 errors = []
 
