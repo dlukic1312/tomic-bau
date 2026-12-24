@@ -26,3 +26,6 @@ for (const [de, en, fr, hr] of [
 ]) window.TOMIC_TRANSLATIONS[de] = [en, fr, hr];
 
 window.TOMIC_TRANSLATIONS["Bitte Leistung auswählen"] = ["Select a service", "Sélectionnez une prestation", "Odaberite uslugu"];
+
+/* Shared navigation labels, including career link on every page. */
+for (const [de,en,fr,hr] of [["Karriere","Careers","Carrières","Karijera"],["Kontakt","Contact","Contact","Kontakt"],["Anfrage","Enquiry","Demande","Upit"]]) window.TOMIC_TRANSLATIONS[de] = [en,fr,hr];
