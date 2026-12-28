@@ -73,3 +73,7 @@ Alle acht Unterseiten nutzen ein gemeinsames Stylesheet `assets/start/unterseite
 ## Karriere zeigt Aufgaben (28.12.2026)
 
 Auf Wunsch des Auftraggebers fragt der Karriereteil nicht mehr „Woran möchten Sie mitarbeiten?“, sondern zeigt fünf Tätigkeiten mit Foto und kurzer Beschreibung (Startseite und `karriere.html`, vier Sprachen). Die Angaben stammen aus den vorhandenen Leistungsbeschreibungen. Die Frage nach der Erfahrung bleibt. Außerdem behoben: seitlicher Überlauf der Startseite bis 375 px Breite durch lange Bildtitel.
+
+## Bewehrung entfernt (28.12.2026)
+
+TOMIC BAU bietet keine Bewehrungsarbeiten an (Angabe des Auftraggebers). Bewehrungskorb und Beschriftung sind aus der Fahrt entfernt, das Bild `bau.webp` wurde ohne sie neu gerendert.
