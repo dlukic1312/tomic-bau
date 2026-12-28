@@ -10,7 +10,7 @@ section{position:relative;padding-block:var(--luft)}.lead{font-size:1.1875rem}
 .fahrt{position:relative;background:#0e1113;color:#fff;--akzent:var(--gold);--auf-akzent:#16181a}
 .buehne{position:relative;overflow:hidden;background:#2b2018}.welt{position:relative;aspect-ratio:17.5/9.4;transform-origin:0 0;background:linear-gradient(#0000 99%,#2b2018 99%)}.welt img{position:absolute;max-width:none}.verlauf,.nacht{position:absolute;inset:0}
 .nacht{background:#070d1f;opacity:0;top:57.4%}
-[data-l=offen],:root:not(.faehrt) [data-l=bau],[data-l=schacht],[data-l$=kante],[data-l=loeffel],[data-l=walze],[data-l=abend]{visibility:hidden}
+[data-l=offen],:root:not(.faehrt) [data-l=bau],[data-l=schacht],[data-l=erdkante],[data-l=loeffel],[data-l=walze],[data-l=abend]{visibility:hidden}
 :is(.buehne,.hinweis-ebene)>small{z-index:2;position:absolute;right:14px;bottom:10px;color:#fff;text-shadow:0 0 6px #000,0 0 2px #000}
 .tafel{padding:clamp(44px,6vw,90px) var(--rand);display:grid;align-items:center}.tafel-text{max-width:640px;display:grid;gap:18px;justify-items:start}
 .tafel-text h2{font-size:clamp(2rem,3.9vw,4rem)}.tafel-text p:not(.name,.lead){max-width:54ch}.tafel-text .name{margin:0;color:var(--gold)}.tafel-text .lead{font-size:clamp(1.2rem,1.6vw,1.5rem);line-height:1.4;font-weight:560;max-width:30ch}
@@ -75,3 +75,5 @@ dl{margin:26px 0 32px}dl div{padding:14px 0;border-top:2px solid currentColor}dt
 .geladen .kontakt{background:linear-gradient(#17191bb8,#17191bb8),url(asphalt.webp) 50%/900px}
 /* Sprachwahl in der Kopfzeile, solange das Menü eingeklappt ist */
 .sprachwahl{display:none}@media(max-width:1080px){.sprachwahl{display:block;position:relative;margin-left:auto;margin-right:10px}.sprachwahl summary{list-style:none;display:grid;place-items:center;min-width:46px;min-height:46px;border:1.5px solid #fff;font-weight:700;cursor:pointer}.sprachwahl summary::-webkit-details-marker{display:none}.sprachwahl div{position:absolute;right:0;top:calc(100% + 8px);display:grid;min-width:170px;background:#fff;color:#16181a;box-shadow:0 8px 24px #0006}.sprachwahl div a{display:flex;align-items:center;min-height:48px;padding:0 16px;color:inherit;font-weight:700;text-decoration:none}.sprachwahl [aria-current]{background:var(--gold)}.menue .sprachen{display:none}.menueknopf{margin-left:0}}
+.ansage{display:none}.faehrt .ansage{display:block;position:absolute;z-index:2;visibility:hidden;opacity:0;left:var(--rand);bottom:34px;max-width:min(26em,calc(100% - 2*var(--rand)));padding:14px 18px;background:#0b0f13e0;color:#fff;font-weight:700;font-size:1.1875rem;line-height:1.35;border-left:5px solid var(--gold)}@media(max-width:700px){.faehrt .ansage{bottom:calc(78px + env(safe-area-inset-bottom,0px))}}
+[data-l=schacht]{transform-origin:55% 97%}

@@ -1,7 +1,7 @@
 /* Fahrt durch den Strassenschnitt: Das Bild füllt den Bildschirm, Scrollen bewegt die Kamera Ebene für Ebene nach unten und am Ende wieder hoch.
    Texte und Marken liegen fest über dem Bild und blenden je Ebene ein. Das Scrollen selbst bleibt unberührt. Die Fahrt folgt nur dem Finger. Bei "Bewegung reduzieren" lässt sie sich abschalten; ohne JavaScript steht ein Standbild. */
 {
-const f=document.querySelector('.fahrt'),b=f.querySelector('.buehne'),w=f.querySelector('.welt'),vl=f.querySelector('.verlauf'),nacht=f.querySelector('.nacht'),ueber=f.querySelector('.hinweis-ebene'),tf=[...f.querySelectorAll('.tafel')],tx=tf.map(e=>e.firstElementChild),mk=[...f.querySelectorAll('.marke')].map(e=>({e,i:+e.dataset.e,p:e.dataset.p.split(',').map(Number)})),lot=[...f.querySelectorAll('.lot a')];
+const f=document.querySelector('.fahrt'),b=f.querySelector('.buehne'),w=f.querySelector('.welt'),vl=f.querySelector('.verlauf'),nacht=f.querySelector('.nacht'),ueber=f.querySelector('.hinweis-ebene'),tf=[...f.querySelectorAll('.tafel')],tx=tf.map(e=>e.firstElementChild),mk=[...f.querySelectorAll('.marke')].map(e=>({e,i:+e.dataset.e,p:e.dataset.p.split(',').map(Number)})),lot=[...f.querySelectorAll('.lot a')],ansagen=[...f.querySelectorAll('.ansage')];
 const L=Object.fromEntries([...f.querySelectorAll('[data-l]')].map(e=>[e.dataset.l,e])),XL=-2.5,ZO=5.4,BM=17.5,HM=9.4;
 const kl=(x,a=0,c=1)=>Math.max(a,Math.min(c,x)),weich=x=>{x=kl(x);return x*x*(3-2*x)},misch=(a,c,k)=>a+(c-a)*k,ab=(k,a,c)=>kl((k-a)/(c-a)),stufen=(k,l)=>{let i=0;while(i<l.length-2&&k>l[i+1][0])i++;return misch(l[i][1],l[i+1][1],ab(k,l[i][0],l[i+1][0]))};
 // Kamera: [Szene, sichtbare Breite in m, Punkt x, Punkt z, Platz auf dem Bildschirm x, y]
@@ -34,12 +34,15 @@ const male=()=>{rahmen=0;if(!an)return;const H=b.clientHeight,B=b.clientWidth,hk
  const w1=k*15,rein=1-ab(k,1.02,1.2),raus=ab(k,3.6,3.85);schieb(L.loeffel,.55*Math.sin(w1)-.25+raus*.6,zd+1.42+.34*Math.max(0,Math.sin(w1+1.7))+rein*4.6+raus*raus*7,M,k>1.02&&raus<1?1:0);
  schieb(L.schacht,0,(1-weich(ab(k,3.55,3.96)))*5.2,M,k>3.55?1:0);
  // Wieder hoch: verfüllen, asphaltieren, walzen, Abend
- const zf=misch(-3.12,1.6,ab(k,4.08,4.48));klipp(L.zu,[2.15,10,-4,1.6],2.15,5.72,-4,k>4.08?zf:-4);schieb(L.sandkante,0,Math.min(zf,.1),M,k>4.08&&zf<.12?ab(k,4.08,4.12):0);
+ // Verfüllen in Lagen: Die Oberkante hält an den Schichtgrenzen des fertigen Bodens an
+ const zf=stufen(k,[[4.16,-3.12],[4.2,-1.68],[4.22,-1.68],[4.25,-1.18],[4.29,-1.18],[4.33,-.8],[4.37,-.8],[4.43,-.16],[4.46,-.16],[4.5,1.6]]);klipp(L.zu,[2.15,10,-4,1.6],2.15,5.72,-4,k>4.16?zf:-4);
+ if(k>4)L.schacht.style.transform=`translate3d(${(-.08*weich(ab(k,4,4.1))*M).toFixed(1)}px,0,0) scale(${misch(1,.74,weich(ab(k,4,4.1))).toFixed(3)},${misch(1,.79,weich(ab(k,4,4.1))).toFixed(3)})`;
  const wx=misch(1.5,6.4,ab(k,4.42,4.74));klipp(L.decke,[2.18,7.85,-.2,.55],2.18,kl(wx,2.18,5.72),-.2,.55);schieb(L.walze,wx-4.35,0,M,ab(k,4.38,4.42)*(1-ab(k,4.72,4.78)));
  const na=weich(ab(k,4.74,4.98));zeig(L.abend,na);nacht.style.opacity=(na*.5).toFixed(3);
  vl.style.opacity=hk?Math.max(1-K*2,(K-6.5)*2,0).toFixed(3):K<2?kl(K-1).toFixed(3):K>6?misch(1,.7,K-6):1;
+ ansagen.forEach((e,m)=>{const [v,b_]=[[4.16,4.46],[4.46,4.78]][m];zeig(e,Math.min(ab(k,v,v+.04),1-ab(k,b_-.03,b_)))});
  // Texte, Marken und Tiefenleiste
- const n=Math.round(K),grenze=hk&&n>0&&n<7?tx[n].offsetTop+76:H-10,nah=m=>weich(1-Math.abs(K-m)/.3);
+ const n=Math.round(K),grenze=hk&&n>0&&n<7?tx[n].offsetTop+76:H-10,nah=m=>weich(1-Math.abs(K-m)/.17);
  tx.forEach((e,m)=>{const o=nah(m);zeig(e,o);e.style.translate=`0 ${((m-K)*90).toFixed(1)}px`});
  for(const m of mk){const o=nah(m.i),X=(m.p[0]-xl)/br*B,Y=(zo-m.p[1])/br*B,[dx,dy]=hk?m.p.slice(4):m.p.slice(2),ok=o>.01&&X>4&&X<B-4&&(dx||dy);zeig(m.e,ok?o:0);if(!ok)continue;
   const bw=m.e.offsetWidth,bh=m.e.offsetHeight,l=kl(X+dx,12,B-bw-(hk?46:150)),o0=kl(Y+dy-(dy<0?bh:0),hk?30:10,grenze-bh),ax=kl(X,l+8,l+bw-8),ay=dy<0?o0+bh:o0,len=Math.hypot(X-ax,Y-ay);if(Y>grenze-6||dy>0&&o0<Y+12||dy<0&&o0+bh>Y-8){zeig(m.e,0);continue}

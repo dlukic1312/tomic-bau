@@ -1,6 +1,8 @@
 // Neue Texte der Prototypen: Deutsch -> [Englisch, Französisch, Kroatisch].
 // Alles andere kommt unverändert aus den bestehenden Übersetzungslisten der Website.
 export default {
+"Jetzt wird die Grube Schicht für Schicht verfüllt.":["Now the pit is backfilled layer by layer.", "La fouille est maintenant remblayée couche par couche.", "Sada se jama zatrpava sloj po sloj."],
+"Die Walze verdichtet den neuen Asphalt.":["The roller compacts the new asphalt.", "Le rouleau compacte le nouvel enrobé.", "Valjak zbija novi asfalt."],
 "Weitere Seiten":["More pages", "Autres pages", "Ostale stranice"],
 "Fotos und Pläne können Sie im Formular direkt anhängen.":["You can attach photos and plans directly in the form.", "Vous pouvez joindre photos et plans directement dans le formulaire.", "Fotografije i nacrte možete priložiti izravno u obrascu."],
 "Ohne Bewegung ansehen":["View without motion", "Voir sans animation", "Prikaži bez pokreta"],
