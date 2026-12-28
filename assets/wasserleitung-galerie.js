@@ -33,7 +33,7 @@
   dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(index+(e.key==='ArrowLeft'?-1:1));}});
   stage.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;},{passive:true});
   stage.addEventListener('touchend',e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;touchX=null;if(Math.abs(dx)>55)show(index+(dx<0?1:-1));},{passive:true});
-  const cover=el('button','open-photo water-cover');cover.type='button';cover.setAttribute('aria-label',ui[0]);const img=el('img');img.src=urls[1];img.alt=labels[5];img.loading='lazy';cover.append(img);cover.addEventListener('click',open);card.append(cover);
+  const cover=el('button','open-photo water-cover');cover.type='button';cover.setAttribute('aria-label',ui[0]);const img=el('img');img.src='assets/start/wasserleitung-'+names[1]+'.webp';img.alt=labels[5];img.loading='lazy';cover.append(img);cover.addEventListener('click',open);card.append(cover);
   const body=el('div','project-body');body.append(el('span','eyebrow',labels[0]),el('h3','',labels[1]),el('p','',labels[2]));
   const more=el('button','water-more',ui[0]+' ↗');more.type='button';more.addEventListener('click',open);body.append(more);card.append(body);
   const selected=document.querySelector('.filter[aria-pressed="true"]')?.dataset.filter||'Alle';card.hidden=selected!=='Alle'&&selected!=='Tiefbau';gallery.append(card);

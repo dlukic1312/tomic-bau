@@ -59,4 +59,13 @@ Die Startseite zeigt eine Straße mit Baustelle und fährt beim Scrollen Ebene f
 - Die Fahrt läuft auch bei „Bewegung reduzieren“ und lässt sich dort über „Ohne Bewegung ansehen“ abschalten.
 - `check_site.py` und `check_staged_browser.cjs` prüfen die neue Startseite. Die Schritte für die alte Startseite sind entfernt, die Prüfungen der Unterseiten unverändert.
 
-Offen: fachliche Prüfung von Schichten, Tiefen und Erklärtexten durch TOMIC BAU, muttersprachliche Prüfung der neuen Texte in EN, FR und HR, Test auf echten Geräten. Die Unterseiten behalten vorerst ihre bisherige Gestaltung.
+Offen: fachliche Prüfung von Schichten, Tiefen und Erklärtexten durch TOMIC BAU, muttersprachliche Prüfung der neuen Texte in EN, FR und HR, Test auf echten Geräten.
+
+## Unterseiten an die Startseite angeglichen (28.12.2026)
+
+Alle acht Unterseiten nutzen ein gemeinsames Stylesheet `assets/start/unterseiten.css`. Die einzelnen Stilblöcke in den HTML-Dateien sind entfernt. Kopf, Menü und Kontaktleiste kommen weiter aus `kontaktleiste.css`, `assets/site-chrome.css` und `navigation.js`.
+
+- `referenzen.html` war inhaltlich die alte Startseite. Sechs Abschnitte standen wortgleich auf `leistungen-und-betrieb.html` und wurden hier entfernt. Die Seite zeigt jetzt direkt die Projekte, danach Kontakt mit Links je Leistung.
+- `kontakt.html`: Formular, Worker, Turnstile und Feldnamen unverändert. Neu sind Telefon, E-Mail und WhatsApp neben dem Formular.
+- Alle Fotos sind die vorhandenen Aufnahmen, jetzt in zwei Größen ausgeliefert. In der Großansicht der Referenzen bleiben die Originaldateien.
+- Die langsamen Einblendungen auf `leistungen-und-betrieb.html` sind entfernt.
