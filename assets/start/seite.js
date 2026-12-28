@@ -20,7 +20,7 @@ $$('[data-z]',d).forEach(b=>b.addEventListener('click',()=>gehe(+b.dataset.z)));
 d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('keydown',e=>{if(e.key==='ArrowRight')gehe(1);if(e.key==='ArrowLeft')gehe(-1)});
 const b=$('.bewerbung');
 b.addEventListener('submit',e=>{e.preventDefault();const w=n=>$$(`[name=${n}]:checked`,b).map(x=>x.value).join(', ')||'-';
- const text=`Guten Tag,\n\nich interessiere mich für die Arbeit bei TOMIC BAU.\n\nBereich: ${w('bereich')}\nErfahrung: ${w('erfahrung')}\n\nName:\nTelefon:`;
+ const text=`Guten Tag,\n\nich interessiere mich für die Arbeit bei TOMIC BAU.\n\nErfahrung: ${w('erfahrung')}\n\nName:\nTelefon:`;
  $('output',b).textContent='info@tomic-bau.de\n\n'+text;
  location.href=`mailto:info@tomic-bau.de?subject=${encodeURIComponent('Initiativbewerbung')}&body=${encodeURIComponent(text)}`});
 }
