@@ -8,7 +8,17 @@ m=np.zeros(f.shape[:2],np.uint8);m[620:660,2580:2618]=255;f=cv2.inpaint(f,m,4,cv
 bord=[(1640,362),(1560,338),(1370,287),(1200,237),(1050,200),(900,158),(800,125),(700,92),(650,68),(620,48),(622,40)]
 wand=[(2230,372),(2140,349),(2010,318),(1850,286),(1700,252),(1590,233),(1545,227),(1440,208),(1335,190),(1180,162),(1085,137),(1030,132),(970,120),(900,102),(800,79),(745,58),(733,42)]
 U=lambda l:np.array([(x+1.5*P,y+int(3.9*P)) for x,y in l],np.float32)
-b,w=U(bord),U(wand);SS=4;X0,X1,Y0,Y1=int(b[:,0].min())-4,int((8.3+2.5)*P),int(min(b[:,1].min(),w[:,1].min()))-3,min(f.shape[0],int(5.45*P))
+b,w=U(bord),U(wand)
+# Bordstein im Foto so ausrichten, dass er an der Schnittebene den Bordstein im Schnitt trifft (Innenkante x=6,35 bei z=0,1)
+def randlinie(l,yy):o=np.argsort(l[:,1]);return np.interp(yy,l[o,1],l[o,0])
+YO,YU=(ZO-.81)*P,(ZO-.1)*P;SOLL=(6.35-XL)*P;V=SOLL-randlinie(b,YU)
+versatz=lambda yy:np.clip((yy-YO)/(YU-YO),0,1.25)*V
+h_,w_=f.shape[:2];gx,gy=np.meshgrid(np.arange(w_,dtype=np.float32),np.arange(h_,dtype=np.float32));zk=gy[:,0]
+k0=randlinie(b,zk);kw=np.maximum(randlinie(w,zk),k0+40);k1=np.minimum(k0+versatz(zk),kw-30);kl=k0-5*P
+qx=gx.copy()
+for y in range(int(YO),h_):qx[y]=np.interp(gx[y],[0,max(kl[y],1),k1[y],kw[y],w_+400],[0,max(kl[y],1),k0[y],kw[y],w_+400])
+f=cv2.remap(f,qx,gy,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE);b[:,0]=np.minimum(b[:,0]+versatz(b[:,1]),randlinie(w,b[:,1])-30)
+SS=4;X0,X1,Y0,Y1=int(b[:,0].min())-4,int((8.3+2.5)*P),int(min(b[:,1].min(),w[:,1].min()))-3,min(f.shape[0],int(5.45*P))
 xs=(np.arange((X1-X0)*SS)+.5)/SS+X0;ys=(np.arange((Y1-Y0)*SS)+.5)/SS+Y0;xx,yy=np.meshgrid(xs.astype(np.float32),ys.astype(np.float32));x=xx/P+XL;z=ZO-yy/P
 def boden(h):t=(HK-h)/(HK-z);return x*t,D*(t-1)
 def welt(p,h=.1):X,Z=p[:,0]/P+XL,ZO-p[:,1]/P;t=(HK-h)/(HK-Z);return X*t,D*(t-1)
@@ -45,3 +55,10 @@ lage=np.where(unten[...,None],sand*schatten[...,None],kante)
 ar=klein(lage)*g[...,None];om=klein((offen&(mask>0)).astype(np.float32));al=klein(((Y>=E)&(mask>0)).astype(np.float32))
 rgb=(np.clip(ar,0,1)*om[...,None]+ph*al[...,None])/np.maximum(om+al,1e-4)[...,None];a=np.clip(om+al,0,1)
 o4=np.zeros((*f.shape[:2],4),np.uint8);o4[Y0:Y1,X0:X1,:3]=(np.clip(rgb,0,1)*255).astype(np.uint8);o4[Y0:Y1,X0:X1,3]=(a*255).astype(np.uint8);cv2.imwrite('q-arbeit.png',o4)
+
+# Frischer Asphalt nur auf der Fahrbahn: Streifen 1,36 m tief ab der Schnittebene, bis an die Aussenkante des Bordsteins
+xx,yy=np.meshgrid(np.arange(w_)+.5,np.arange(h_)+.5);X=xx/P+XL;Z=ZO-yy/P;tt=HK/(HK-np.minimum(Z,1.7));Yg=D*(tt-1);Xg=X*tt
+aussen=randlinie(b,yy)-.15*P/((HK)/(HK-np.minimum(Z,1.7)))
+weich=lambda v,b_:np.clip(v/b_,0,1)
+a=weich(aussen-xx,2)*weich(1.36-Yg,.05)*(Z>=0)*weich(Xg-2.2,.03)
+neu=np.dstack([np.clip(cv2.GaussianBlur(out,(0,0),1).astype(np.float32)*.35+out.astype(np.float32)*.37,0,255),a*255]).astype(np.uint8);cv2.imwrite('q-asphalt.png',neu)

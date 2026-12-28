@@ -87,3 +87,8 @@ TOMIC BAU bietet keine Bewehrungsarbeiten an (Angabe des Auftraggebers). Bewehru
 ## Pflaster auf dem Gehweg (28.12.2026)
 
 Die Pflasterfläche lag mitten auf der Fahrbahn und auf dem Asphalt. Jetzt ist der Gehweg gepflastert: Betonsteine 8 cm, Bettung 4 cm, Tragschicht, Bordstein auf Betonfundament mit Rückenstütze. Ein Abschnitt zeigt die offene Bettung. Am Ende der Fahrt ist der Gehweg geschlossen. Die Walze bleibt auf der Fahrbahn. `werkzeug/gehweg.py` pflastert das Straßenfoto perspektivisch.
+
+## Stationen und Asphaltkante (29.12.2026)
+
+- Station 1 heißt „Stützwandbau“, Station 2 „Pflaster- und Wegebau“, damit Überschrift und Bild zusammenpassen.
+- Der Bordstein im Straßenfoto ist so ausgerichtet, dass er auf den Bordstein im Schnitt trifft. Der neue Asphalt endet an seiner Außenkante.

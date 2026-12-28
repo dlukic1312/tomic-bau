@@ -21,6 +21,13 @@ for p,n in(('A','grund'),('B','offen'),('C','zu'),('H','haus'),('L','licht'),('d
     i=cv2.imread(f'q-{p}.png',-1);c=i[...,:3].astype(np.float32)/255;c=np.clip(c**.92*1.1,0,1);c=c*c*(3-2*c)*.3+c*.7;
     if p in('A','decke'): # Schnittflaeche der Pflastersteine an die Oberseite im Foto angleichen
         x0,zo=(-2.5,1.6) if p=='A' else (2.18,.55);k=230 if p=='A' else 200;q=(slice(round((zo-.103)*k),round((zo-.018)*k)),slice(round((6.352-x0)*k),round((7.80-x0)*k)));c[q]*=np.array([.62,.60,.60])
+    if p=='decke':
+        # Oberseite durch den Asphalt aus dem Foto ersetzen, Schachtdeckel und Schnittkante bleiben
+        n0=cv2.imread('q-asphalt.png',-1);hh,ww=i.shape[:2];n0=n0[round((5.4-.55)*230):round((5.4+.2)*230),round((2.18+2.5)*230):round((7.85+2.5)*230)];n0=cv2.copyMakeBorder(n0,0,max(0,round(.75*230)-n0.shape[0]),0,0,cv2.BORDER_CONSTANT);n0=cv2.resize(n0,(ww,hh),interpolation=cv2.INTER_AREA).astype(np.float32)/255
+        zz=.55-(np.arange(hh)+.5)/200;xx=2.18+(np.arange(ww)+.5)/200;oben=((zz>.006)[:,None]&(xx<6.2)[None])
+        deckel=oben&(((xx[None]-3.385)/.37)**2+((zz[:,None]-.14)/.084)**2<1)
+        c=np.where((oben&~deckel)[...,None],n0[...,:3],c);i[...,3]=np.where(oben&~deckel,(n0[...,3]*255).astype(np.uint8),i[...,3])
+        c[deckel]*=.6
     i[...,:3]=(c*255).astype(np.uint8);print(n,i.shape);ab(n,i,38 if n in('grund','zu','offen') else 58)
 # Baustelle: Wand (q-bau), Material (q-geh) und offener Gehweg (q-arbeit) zu einer Ebene, an das Abendlicht im Foto angeglichen
 def abend(i):
