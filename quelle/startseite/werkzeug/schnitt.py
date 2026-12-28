@@ -226,7 +226,7 @@ def gehweg(holz,band,pf):
     bpy.ops.mesh.primitive_plane_add(size=1,location=(6.8,2.85,.02));p=bpy.context.object;p.scale=(2.6,2.5,1);p.is_shadow_catcher=True
     for x,y,a in((6.55,1.95,.4),(6.82,2.15,-.5),(7.15,1.98,1.2),(6.70,1.99,.1)):stein_(R.choice(pf),x,y,.06,.196,.096,.08,a)
     # Gummihammer
-    stab(holz,(6.0,2.15,.05),(6.32,2.3,.06),.014);stab(band,(5.95,2.2,.06),(6.05,2.06,.06),.036,24)
+    stab(holz,(6.95,2.65,.05),(7.27,2.8,.06),.014);stab(band,(6.9,2.7,.06),(7.0,2.56,.06),.036,24)
     # Palette mit Pflastersteinen
     X,Y=4.05,2.75;ro=[]
     for j in range(3):
