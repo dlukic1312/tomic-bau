@@ -29,7 +29,7 @@ const male=()=>{rahmen=0;if(!an)return;const H=b.clientHeight,B=b.clientWidth,hk
  klipp(L.decke1,[2.18,7.85,-.2,.55],5.72,k>1.08?7.85:5.72,Math.max(-.2,zt),.55);
  zeig(L.licht,weich(ab(k,1.25,1.8)));
  // Links gräbt der Bagger mit nach unten
- const zd=stufen(k,[[1.14,.1],[2,-1],[3,-2],[3.62,-3.12]]);klipp(L.offen,[2.15,10,-4,.95],2.15,5.72,k>3.61?-4:zd,k>1.14?.95:zd);
+ const zd=stufen(k,[[1.14,.1],[2,-1],[3,-2],[3.62,-3.12]]);klipp(L.offen,[2.15,10,-4,.95],2.15,5.72,k>3.61?-4:zd,k>1.14?misch(.95,-.2,ab(k,4.38,4.46)):zd); // Der Verbau steht über und wird beim Verfüllen gezogen
  schieb(L.erdkante,0,zd,M,k>1.14?1-ab(k,3.58,3.64):0);
  const w1=k*15,rein=1-ab(k,1.02,1.2),raus=ab(k,3.6,3.85);schieb(L.loeffel,.55*Math.sin(w1)-.25+raus*.6,zd+1.42+.34*Math.max(0,Math.sin(w1+1.7))+rein*4.6+raus*raus*7,M,k>1.02&&raus<1?1:0);
  schieb(L.schacht,0,(1-weich(ab(k,3.55,3.96)))*5.2,M,k>3.55?1:0);

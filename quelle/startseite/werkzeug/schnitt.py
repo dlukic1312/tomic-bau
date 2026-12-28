@@ -71,7 +71,7 @@ def bestand():
     ende(schwarz,innen,6.72,-.62,.062,.12)
     for a in range(7):
         r=.034 if a else 0;ende(orange,innen,6.72+math.cos(a*1.047)*r,-.62+math.sin(a*1.047)*r,.0155,.25,-.105)
-    rohr(kg,innen,[(3.62,.02,-2.66),(9.9,.02,-2.28),(10.12,.02,-2.2)],.082,.1,48)
+    rohr(kg,innen,[(3.62,.02,-2.56),(9.9,.02,-2.28),(10.12,.02,-2.2)],.082,.1,48)
 def haus(licht):
     front(unten,9.9,21,-4.2,-2.3,-.02,.02,grob=.03);steine(170,10,21,-4.1,-2.42,-.02,-3.1)
     kasten(putz,10,10.02,0,3.4,.35,6,0);kasten(dunkelg,9.985,10,0,3.4,-2.3,.45,0);kasten(ziegel,10.02,10.3,.0,3.4,-2.35,9,0)
@@ -113,13 +113,13 @@ def schacht():
     zyl(beton,3.3,.62,-1.19,-.62,.50,.4);zyl(beton2,3.3,.62,-.61,-.42,.40,.31);zyl(beton2,3.3,.62,-.41,-.17,.40,.31);pass
     for z in(-2.41,-1.80,-1.19):zyl(dunkelg,3.3,.62,z-.012,z+.004,.563,.45)
 def offen():
-    # Rueckwand mit Kanaldielen, Graben zum Haus
+    # Rueckwand mit Kanaldielen, mindestens 10 cm ueber Gelaende (BG BAU C 470, ab 2 m Tiefe); Graben zum Haus
     schichten(G0,G1,0,STR,GB);
     x=G0
     while x<G1-.02:
         for dx,dy in((0,.0),(.17,.055)):
-            kasten(rost,x+dx,x+dx+.155,GB-.13-dy,GB-.10-dy,-3.3,-.36+R.uniform(-.015,.015),.004)
-        for dx in(.15,.32):kasten(rost,x+dx,x+dx+.022,GB-.185,GB-.10,-3.3,-.36,.003)
+            kasten(rost,x+dx,x+dx+.155,GB-.13-dy,GB-.10-dy,-3.3,.13+R.uniform(-.015,.015),.004)
+        for dx in(.15,.32):kasten(rost,x+dx,x+dx+.022,GB-.185,GB-.10,-3.3,.11,.003)
         x+=.34
     for z in(-.95,-2.1):
         kasten(gelbl,G0,G1,GB-.34,GB-.19,z-.09,z+.09,.012)
@@ -260,7 +260,7 @@ elif PASS=='H':haus(False)
 elif PASS=='B':
     offen();ende(beton2,innen,3.3,-2.85,.3,.2);ende(blau,innen,4.9,-1.45,.11,.12)
     for i,c in enumerate((rot,schwarz,rot,schwarz)):ende(c,messing,7.05+.075*(i%2),-.82+.075*(i//2),.032,.45)
-    ende(schwarz,innen,6.72,-.62,.062,.12);rohr(kg,innen,[(3.62,.02,-2.66),(9.9,.02,-2.28),(10.12,.02,-2.2)],.082,.1,48)
+    ende(schwarz,innen,6.72,-.62,.062,.12);rohr(kg,innen,[(3.62,.02,-2.56),(9.9,.02,-2.28),(10.12,.02,-2.2)],.082,.1,48)
     for a in range(7):
         r=.034 if a else 0;ende(orange,innen,6.72+math.cos(a*1.047)*r,-.62+math.sin(a*1.047)*r,.0155,.25,-.034)
 elif PASS=='C':

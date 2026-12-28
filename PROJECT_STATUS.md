@@ -77,3 +77,9 @@ Auf Wunsch des Auftraggebers fragt der Karriereteil nicht mehr „Woran möchten
 ## Bewehrung entfernt (28.12.2026)
 
 TOMIC BAU bietet keine Bewehrungsarbeiten an (Angabe des Auftraggebers). Bewehrungskorb und Beschriftung sind aus der Fahrt entfernt, das Bild `bau.webp` wurde ohne sie neu gerendert.
+
+## Fahrt technisch geprüft (28.12.2026)
+
+- Tiefen bestätigt: Kabel und Glasfaser rund 0,6 m (badenovaNETZE: Strom mindestens 60 cm Überdeckung), Wasser rund 1,4 m (üblich 1,0 bis 1,8 m; badenovaNETZE nennt für Mehrsparten-Hausanschlüsse 1,0 bis 1,2 m), Schacht rund 3 m.
+- Korrigiert: Verbau ragt jetzt mindestens 10 cm über die Straße (BG BAU Baustein C 470, ab 2 m Tiefe) und wird beim Verfüllen gezogen. Abwasserrohr von rund 6 % auf rund 4,5 % Gefälle.
+- Vereinfachung: Vordere Verbauwand fehlt wegen des Schnitts.
