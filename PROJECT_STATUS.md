@@ -69,3 +69,7 @@ Alle acht Unterseiten nutzen ein gemeinsames Stylesheet `assets/start/unterseite
 - `kontakt.html`: Formular, Worker, Turnstile und Feldnamen unverändert. Neu sind Telefon, E-Mail und WhatsApp neben dem Formular.
 - Alle Fotos sind die vorhandenen Aufnahmen, jetzt in zwei Größen ausgeliefert. In der Großansicht der Referenzen bleiben die Originaldateien.
 - Die langsamen Einblendungen auf `leistungen-und-betrieb.html` sind entfernt.
+
+## Karriere zeigt Aufgaben (28.12.2026)
+
+Auf Wunsch des Auftraggebers fragt der Karriereteil nicht mehr „Woran möchten Sie mitarbeiten?“, sondern zeigt fünf Tätigkeiten mit Foto und kurzer Beschreibung (Startseite und `karriere.html`, vier Sprachen). Die Angaben stammen aus den vorhandenen Leistungsbeschreibungen. Die Frage nach der Erfahrung bleibt. Außerdem behoben: seitlicher Überlauf der Startseite bis 375 px Breite durch lange Bildtitel.
