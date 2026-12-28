@@ -83,3 +83,7 @@ TOMIC BAU bietet keine Bewehrungsarbeiten an (Angabe des Auftraggebers). Bewehru
 - Tiefen bestätigt: Kabel und Glasfaser rund 0,6 m (badenovaNETZE: Strom mindestens 60 cm Überdeckung), Wasser rund 1,4 m (üblich 1,0 bis 1,8 m; badenovaNETZE nennt für Mehrsparten-Hausanschlüsse 1,0 bis 1,2 m), Schacht rund 3 m.
 - Korrigiert: Verbau ragt jetzt mindestens 10 cm über die Straße (BG BAU Baustein C 470, ab 2 m Tiefe) und wird beim Verfüllen gezogen. Abwasserrohr von rund 6 % auf rund 4,5 % Gefälle.
 - Vereinfachung: Vordere Verbauwand fehlt wegen des Schnitts.
+
+## Pflaster auf dem Gehweg (28.12.2026)
+
+Die Pflasterfläche lag mitten auf der Fahrbahn und auf dem Asphalt. Jetzt ist der Gehweg gepflastert: Betonsteine 8 cm, Bettung 4 cm, Tragschicht, Bordstein auf Betonfundament mit Rückenstütze. Ein Abschnitt zeigt die offene Bettung. Am Ende der Fahrt ist der Gehweg geschlossen. Die Walze bleibt auf der Fahrbahn. `werkzeug/gehweg.py` pflastert das Straßenfoto perspektivisch.

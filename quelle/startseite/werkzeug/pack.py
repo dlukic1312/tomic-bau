@@ -7,8 +7,8 @@ def ab(n,img,q,alpha=True):
     else:p=Image.fromarray(cv2.cvtColor(img[...,:3],cv2.COLOR_BGR2RGB))
     p.save(Z+n+'.webp',quality=q,alpha_quality=85,method=6)
     p.resize((round(p.width*.68),round(p.height*.68)),Image.LANCZOS).save(Z+n+'-s.webp',quality=q-4,alpha_quality=80,method=6)
-f=cv2.imread('q-foto16.png')
-m=np.zeros(f.shape[:2],np.uint8);m[620:660,2580:2618]=255;f=cv2.inpaint(f,m,4,cv2.INPAINT_TELEA)
+import gehweg # pflastert den Gehweg: q-fotopf.png und q-arbeit.png
+f=cv2.imread('q-fotopf.png')
 f=f[:1242];ab('foto',f,52,False)
 # Abend: abdunkeln, warmes Fensterlicht und Strassenlaterne
 g=f.astype(np.float32)/255;b_,g_,r_=cv2.split(g);h,w=r_.shape;warm=np.clip((r_-b_-.13)*5,0,1)*(r_>.3);warm[int(h*.72):]=0;warm[:int(h*.45)]=0;dach=np.zeros_like(warm);warm[:,int(w*.05):int(w*.17)]*=1;warm=cv2.GaussianBlur(warm,(0,0),2)
@@ -17,10 +17,21 @@ lam=np.zeros_like(warm);lx,ly=int(430/1400*w),int(113/433*h);cv2.ellipse(lam,(lx
 for s,a in((3,1.6),(14,1.8),(60,3.5),(190,11)):n+=cv2.GaussianBlur(lam,(0,0),s)[...,None]*np.array([.45,.78,1.0])*a
 for s,a in((10,.5),(40,1.0),(120,1.4)):n+=cv2.GaussianBlur(warm,(0,0),s)[...,None]*np.array([.12,.4,.8])*a
 ab('abend',np.clip(n*255,0,255).astype(np.uint8),45,False)
-for p,n in(('A','grund'),('B','offen'),('C','zu'),('H','haus'),('L','licht'),('decke','decke'),('loeffel','loeffel'),('walze','walze'),('schacht','schacht'),('wasser','wasser'),('glas','glas'),('erdkante','erdkante'),('sandkante','sandkante')):
-    i=cv2.imread(f'q-{p}.png',-1);c=i[...,:3].astype(np.float32)/255;c=np.clip(c**.92*1.1,0,1);c=c*c*(3-2*c)*.3+c*.7;i[...,:3]=(c*255).astype(np.uint8);print(n,i.shape);ab(n,i,38 if n in('grund','zu','offen') else 58)
-# Baustelle auf der Strasse, an das Abendlicht im Foto angeglichen
-i=cv2.imread('q-bau.png',-1);c=i[...,:3].astype(np.float32)/255;c=np.clip(c**1.12*np.array([.76,.76,.80]),0,1);gr=np.clip((c[...,1:2]-np.maximum(c[...,0:1],c[...,2:3]))*30,0,1);c=np.clip(c*(1+gr*np.array([.35,.75,.6])),0,1);i[...,:3]=(c*255).astype(np.uint8);ab('bau',i,62)
+for p,n in(('A','grund'),('B','offen'),('C','zu'),('H','haus'),('L','licht'),('decke','decke'),('loeffel','loeffel'),('walze','walze'),('schacht','schacht'),('erdkante','erdkante')):
+    i=cv2.imread(f'q-{p}.png',-1);c=i[...,:3].astype(np.float32)/255;c=np.clip(c**.92*1.1,0,1);c=c*c*(3-2*c)*.3+c*.7;
+    if p in('A','decke'): # Schnittflaeche der Pflastersteine an die Oberseite im Foto angleichen
+        x0,zo=(-2.5,1.6) if p=='A' else (2.18,.55);k=230 if p=='A' else 200;q=(slice(round((zo-.103)*k),round((zo-.018)*k)),slice(round((6.352-x0)*k),round((7.80-x0)*k)));c[q]*=np.array([.62,.60,.60])
+    i[...,:3]=(c*255).astype(np.uint8);print(n,i.shape);ab(n,i,38 if n in('grund','zu','offen') else 58)
+# Baustelle: Wand (q-bau), Material (q-geh) und offener Gehweg (q-arbeit) zu einer Ebene, an das Abendlicht im Foto angeglichen
+def abend(i):
+    c=i[...,:3].astype(np.float32)/255;c=np.clip(c**1.12*np.array([.76,.76,.80]),0,1);gr=np.clip((c[...,1:2]-np.maximum(c[...,0:1],c[...,2:3]))*30,0,1);return np.clip(c*(1+gr*np.array([.35,.75,.6])),0,1),i[...,3:].astype(np.float32)/255
+BX0,BX1,BZ0,BZ1=-2.5,8.0,-.05,2.1;hb,wb=round((BZ1-BZ0)*230),round((BX1-BX0)*230);rgb=np.zeros((hb,wb,3),np.float32);al=np.zeros((hb,wb,1),np.float32)
+def auf(c,a,x):
+    global rgb,al
+    h=min(hb,c.shape[0]);w=min(c.shape[1],wb-x);c,a=c[:h,:w],a[:h,:w];s=(slice(0,h),slice(x,x+w));n=a+al[s]*(1-a);rgb[s]=(c*a+rgb[s]*al[s]*(1-a))/np.maximum(n,1e-4);al[s]=n
+o=cv2.imread('q-arbeit.png',-1)[round((5.4-BZ1)*230):][:hb,:wb];auf(o[...,:3].astype(np.float32)/255,o[...,3:].astype(np.float32)/255,0)
+auf(*abend(cv2.imread('q-bau.png',-1)),0);auf(*abend(cv2.imread('q-geh.png',-1)),round((1.2-BX0)*230))
+ab('bau',(np.dstack([rgb,al])*255).astype(np.uint8),62)
 # Himmel ueber dem Strassenfoto
 import hinten;hinten.ZO=11.5;s_=hinten.hinten(110,cv2.imread('../ph/tex/stuttgart.jpg'))[:int(6.12*110)];ab('himmel',s_,45,False)
 # Weiterer Boden unter der Sohle: unterste Schicht gespiegelt gestapelt, nach unten dunkler

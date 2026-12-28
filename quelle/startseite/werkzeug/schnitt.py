@@ -7,7 +7,7 @@ q=open('./grube.py').read();a=q.index('def img(');z=q.index('def schotterband')
 TEX='/home/claude/work/ph/tex/'
 bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene;R=random.Random(7);ob=S.collection.objects;X0=0;Y0=0
 exec(q[a:z])
-XL,XR,ZO,ZU,D,HK=-2.5,15.0,5.4,-4.0,7.5,1.75;CX=10.9 if PASS in('H','L') else 0 if PASS=='bau' else 4.4
+XL,XR,ZO,ZU,D,HK=-2.5,15.0,5.4,-4.0,7.5,1.75;CX=10.9 if PASS in('H','L') else 0 if PASS in('bau','geh') else 4.4
 W=XR-XL;H_=ZO-ZU
 kies=mat('gravel_floor_03',1.3,1.3,.8,1.2);lehm=mat('brown_mud_02',1.6,1.5,.8,1.2);unten=mat('dry_ground_rocks#u',1.9,.62,.7,1.2)
 putz=mat('white_plaster_02',2.2,1.15,.5,.5);putzin=mat('white_plaster_rough_01',2.5,2.3,.35,.2);diele=mat('laminate_floor_02',1.8,1.1,1,.4);keller=mat('concrete_block_wall',2.2,1.7,.3,.6);ziegel=mat('brick_wall_10',1.5,1.1,.9,.8)
@@ -31,7 +31,7 @@ def schichten(x0,x1,oben,folge,y):
         if n:steine(n,x0,x1,zu_,z,y-.012*(len(folge)-i),g0)
         z=zu_
 STR=[(deck,-.045,0,0,.003),(bind,-.16,0,0,.006),(schot,-.58,950,-4.0,.012),(lehm,-1.35,120,-3.7,.03),(erde,-2.5,60,-3.4,.04),(unten,-4.1,170,-3.1,.04)]
-GEH=[(deck,.05,0,0,.003),(schot,-.28,950,-4.1,.012),(lehm,-1.35,120,-3.7,.03),(erde,-2.5,60,-3.4,.04),(unten,-4.1,170,-3.1,.04)]
+GEH=[(sand,-.02,0,0,.003),(schot,-.28,950,-4.1,.012),(lehm,-1.35,120,-3.7,.03),(erde,-2.5,60,-3.4,.04),(unten,-4.1,170,-3.1,.04)]
 GAR=[(lehm,-.05,60,-4.2,.03),(erde,-2.4,70,-3.5,.045),(unten,-4.1,170,-3.1,.04)]
 def halme(x0,x1,y0,y1,z,n,h=.09):
     V=[];F=[];mg=[bpy.data.materials.new(f'g{i}') for i in range(3)]
@@ -54,11 +54,21 @@ def busch(n,x,y,z,sk,rot):
     with bpy.data.libraries.load(f'/home/claude/work/ph/mod/{n}/{n}.blend') as (a,b):b.objects=[R.choice([o for o in a.objects if 'LOD0' in o])]
     o=b.objects[0];o.location=(x,y,z);o.rotation_euler=(0,0,math.radians(rot));o.scale=(sk,)*3;ob.link(o)
 G0,G1,GB=2.2,5.7,1.3   # Baugrube
+pfl=[glatt(f'pfl{i}',c,.88,0,.35) for i,c in enumerate(((.30,.295,.28),(.24,.235,.225),(.34,.33,.31),(.19,.19,.19)))]
+def pflasterschnitt(y):
+    # Eigener Zufall, damit Bestand und fertiger Zustand dieselben Steine zeigen
+    G=random.Random(3);x=6.355
+    while x<7.79:
+        l=min(.196,7.80-x)
+        if l>.04:o=kasten(G.choice(pfl),x,x+l,y,y+.096,.02,.1,.005)
+        x+=.2
+def bordfundament(y,x0=6.2,x1=6.35,r=1):
+    kasten(beton2,x0-.1,x1+.1,y,y+.12,-.48,-.3,.01);a=(x1,x1+.13) if r>0 else (x0-.13,x0);kasten(beton2,*a,y,y+.12,-.3,-.09,.01)
 def boden():
     front(lehm,-2.7,10.05,-4.2,-.12,.09,.05,grob=.01)
     schichten(-2.7,.86,0,[(lehm,-.35,60,-4.2,.03),(erde,-2.5,60,-3.4,.04),(unten,-4.1,170,-3.1,.04)],0);halme(-2.6,.78,-.02,.12,-.01,1500,.1)
     kasten(beton2,.8,.93,-.08,.05,-.3,.03,.012)
-    schichten(.88,6.26,0,STR,0);kasten(beton2,6.2,6.35,-.09,.06,-.3,.105,.012);schichten(6.3,7.86,.1,GEH,0)
+    schichten(.88,6.26,0,STR,0);kasten(beton2,6.2,6.35,-.09,.06,-.3,.105,.012);schichten(6.3,7.86,.1,GEH,0);pflasterschnitt(-.1);bordfundament(-.085);bordfundament(-.085,.8,.93,-1)
     kasten(mauer,7.8,8.12,-.09,.12,-.55,.62,.02);kasten(beton2,7.76,8.16,-.11,.13,.62,.69,.012)
     schichten(8.05,10.02,.42,GAR,0);garten()
 def garten():
@@ -141,13 +151,13 @@ def zu():
     front(schot,G0,G1,-.8,-.15,y-.045,.02,grob=.012);steine(950,G0,G1,-.78,-.17,y-.045,-4.0);front(schot,G1,7.8,-.42,.03,y-.05,.02,grob=.012);steine(950,G1,7.8,-.4,.0,y-.05,-4.0)
     front(erde,G1,10.0,-2.5,-1.6,-.02,.015,grob=.04);front(unten,G1,10.0,-4.1,-2.45,-.01,.02,grob=.04);steine(80,G1,10,-2.5,-1.68,-.02,-3.4);steine(170,G1,10,-4,-2.5,-.01,-3.1)
     kasten(gelb,G1+1.0,9.98,.0,.12,-.335,-.328,0)
-    kasten(mauer,7.8,8.12,-.03,.12,-.55,.62,.02);kasten(beton2,7.76,8.16,-.05,.13,.62,.69,.012);kasten(beton2,6.2,6.35,-.01,.06,-.3,.105,.012);garten()
+    kasten(mauer,7.8,8.12,-.03,.12,-.55,.62,.02);kasten(beton2,7.76,8.16,-.05,.13,.62,.69,.012);kasten(beton2,6.2,6.35,-.01,.06,-.3,.105,.012);bordfundament(-.005);garten()
 def sicht_leitungen(dy):
     pass
 def decke():
     zyl(beton2,3.3,.62,0,.012,.40,None);zyl(stahl,3.3,.62,0,.02,.33,None)
     front(bind,G0,6.2,-.165,-.04,.02,.015,grob=.005);front(deck,G0,6.2,-.045,.004,.012,.015,grob=.002);flaeche(deck,(G0,.012,.004),(1,0,0),(0,1,0),(0,0,1),6.2-G0,GB+.06,.05)
-    front(deck,6.35,7.78,.02,.104,.012,.015,grob=.003);flaeche(deck,(6.35,.012,.104),(1,0,0),(0,1,0),(0,0,1),1.43,GB-.2,.05)
+    front(sand,6.35,7.80,-.02,.095,.012,.015,ht='dense_sand',hg=1.6,hs=.01,grob=.003);pflasterschnitt(-.012)
 def loeffel(cx=4.0,cz=-.5):
     P=[(.12,.06),(-.2,.1),(-.44,-.08),(-.55,-.36),(-.48,-.66),(-.22,-.86),(.1,-.9),(.36,-.84)]
     def cat(p,n=9):
@@ -209,20 +219,16 @@ def bau():
     pf=[glatt(f'pf{i}',c,.88,0,.35) for i,c in enumerate(((.30,.295,.28),(.24,.235,.225),(.34,.33,.31),(.19,.19,.19)))]
     # Schattenfaenger = Asphalt im Foto
     bpy.ops.mesh.primitive_plane_add(size=1,location=(3,6,0));p=bpy.context.object;p.scale=(30,24,1);p.is_shadow_catcher=True
-    # Pflasterflaeche im Verband, rechts noch offenes Splittbett
-    x0,x1,y0,y1=2.35,4.75,.35,2.35;flaeche(sand,(x0-.06,y0-.05,.004),(1,0,0),(0,1,0),(0,0,1),x1-x0+.5,y1-y0+.1,.02,ht='dense_sand',hg=1.6,hs=.012,grob=.006)
-    r=0;y=y0
-    while y<y1:
-        ende_=x1-.25-.42*((y-y0)/.6%1)+(.2 if r%2 else 0)
-        x=x0+(.1 if r%2 else 0)
-        if r%2:stein_(R.choice(pf),x0+.05,y+.05,.012,.095,.096,.06)
-        while x+.2<ende_:stein_(R.choice(pf),x+.1,y+.05,.012+R.uniform(-.0015,.0015),.196,.096,.06);x+=.2
-        y+=.1;r+=1
-    for x,y,a in((4.72,.62,.4),(4.95,.95,-.5),(4.86,.78,1.2)):stein_(R.choice(pf),x,y,.035,.196,.096,.07,a)
+    if PASS=='bau':wand()
+    else:gehweg(holz,band,pf)
+def gehweg(holz,band,pf):
+    # Bettung liegt 2 cm ueber Strassenhoehe, eigener Schattenfaenger; die Flaeche selbst kommt aus gehweg.py
+    bpy.ops.mesh.primitive_plane_add(size=1,location=(6.8,2.85,.02));p=bpy.context.object;p.scale=(2.6,2.5,1);p.is_shadow_catcher=True
+    for x,y,a in((6.55,1.95,.4),(6.82,2.15,-.5),(7.15,1.98,1.2),(6.70,1.99,.1)):stein_(R.choice(pf),x,y,.06,.196,.096,.08,a)
     # Gummihammer
-    stab(holz,(4.2,.75,.06),(4.5,.95,.075),.014);stab(band,(4.15,.80,.085),(4.25,.66,.085),.036,24)
+    stab(holz,(6.0,2.15,.05),(6.32,2.3,.06),.014);stab(band,(5.95,2.2,.06),(6.05,2.06,.06),.036,24)
     # Palette mit Pflastersteinen
-    X,Y=5.05,2.15;ro=[]
+    X,Y=4.05,2.75;ro=[]
     for j in range(3):
         for i in range(3):kasten(holz,X+.52*i-.0,X+.52*i+.12,Y+.33*j,Y+.33*j+.1,.02,.10,.004)
         kasten(holz,X,X+1.16,Y+.33*j,Y+.33*j+.1,0,.02,.003)
@@ -233,6 +239,17 @@ def bau():
                 if l==7 and (i+j)>4+R.random()*2:continue
                 stein_(R.choice(pf),X+.09+.205*i+.1*(0),Y+.05+.105*j,.165+.082*l,.198,.1,.078,R.uniform(-.012,.012))
     for xx in(X+.3,X+.75):kasten(band,xx,xx+.016,Y-.006,Y-.002,.12,.70,0)
+    # Absperrschranke mit Warnleuchten
+    ax,ay=2.95,5.4;ws=glatt('ws',(.75,.75,.73),.4,0,.05)
+    for x in(ax+.15,ax+2.05):kasten(band,x-.1,x+.1,ay-.35,ay+.35,0,.09,.01);kasten(chrom,x-.02,x+.02,ay-.02,ay+.02,.05,1.02,.003)
+    for z in(.88,.42):
+        kasten(ws,ax,ax+2.2,ay-.05,ay-.03,z-.1,z+.1,.004)
+        for i in range(5):
+            v=[(ax+.44*i+a,ay-.053,z+b) for a,b in((.0,-.1),(.22,-.1),(.35 if i<4 else .35,.1),(.13,.1))];me=bpy.data.meshes.new('st');me.from_pydata(v,[],[(0,1,2,3)]);me.materials.append(rot);ob.link(bpy.data.objects.new('st',me))
+    lt=leucht('lt',(1,.36,.01),.9)
+    for x in(ax+.15,ax+2.05):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=40,radius=.09,depth=.05,location=(x,ay-.02,1.13),rotation=(math.pi/2,0,0));bpy.context.object.data.materials.append(lt);kasten(gelbl,x-.06,x+.06,ay-.03,ay+.04,.98,1.05,.006)
+def wand():
     # Stuetzwand aus Winkelsteinen, dahinter aufgefuellte Boeschung
     wy=2.15;wh=1.0;xr=.72;wb=[glatt(f'wb{i}',(c,c*.985,c*.95),.9,0,.22) for i,c in enumerate((.36,.40,.34,.38))]
     for i in range(4):
@@ -242,20 +259,10 @@ def bau():
     flaeche(rasen,(xr-4.2,wy+.115,wh-.06),(1,0,0),(0,1,0),(0,0,1),4.12,4.4,.05,grob=.03);halme(xr-4.2,xr-.06,wy+.13,wy+4.2,wh-.05,26000,.085)
     flaeche(schot,(xr-4.2,wy-.32,.012),(1,0,0),(0,1,0),(0,0,1),4.35,.34,.02,ht='gravel_floor_03',hg=1.3,hs=.02,grob=.012)
     for _ in range(420):g=min(.03,R.lognormvariate(-4.3,.4));stein(R.uniform(xr-4.1,xr+.15),wy-R.uniform(.02,.34),.015+g*.3,g)
-    # Absperrschranke mit Warnleuchten
-    ax,ay=4.05,5.6;ws=glatt('ws',(.75,.75,.73),.4,0,.05)
-    for x in(ax+.15,ax+2.05):kasten(band,x-.1,x+.1,ay-.35,ay+.35,0,.09,.01);kasten(chrom,x-.02,x+.02,ay-.02,ay+.02,.05,1.02,.003)
-    for z in(.88,.42):
-        kasten(ws,ax,ax+2.2,ay-.05,ay-.03,z-.1,z+.1,.004)
-        for i in range(5):
-            v=[(ax+.44*i+a,ay-.053,z+b) for a,b in((.0,-.1),(.22,-.1),(.35 if i<4 else .35,.1),(.13,.1))];me=bpy.data.meshes.new('st');me.from_pydata(v,[],[(0,1,2,3)]);me.materials.append(rot);ob.link(bpy.data.objects.new('st',me))
-    lt=leucht('lt',(1,.36,.01),.9)
-    for x in(ax+.15,ax+2.05):
-        bpy.ops.mesh.primitive_cylinder_add(vertices=40,radius=.09,depth=.05,location=(x,ay-.02,1.13),rotation=(math.pi/2,0,0));bpy.context.object.data.materials.append(lt);kasten(gelbl,x-.06,x+.06,ay-.03,ay+.04,.98,1.05,.006)
-RAND={'bau':(-2.5,6.3,-.05,2.1),'A':(XL,10.02,ZU,1.6),'H':(9.99,XR,ZU,ZO),'B':(G0-.05,10.0,ZU,.95),'C':(G0-.05,10.0,ZU,1.6),'L':(9.99,XR,ZU,ZO),'schacht':(2.5,4.1,-3.3,.35),'wasser':(4.7,10.0,-1.7,-.9),'glas':(6.6,10.0,-.8,-.4),'decke':(G0-.02,7.85,-.2,.55),'loeffel':(3.2,5.9,-1.55,5.4),'walze':(3.2,5.75,-.05,1.45),'erdkante':(G0,G1,-.2,.45),'sandkante':(G0,10,-.2,.45)}
+RAND={'bau':(-2.5,6.3,-.05,2.1),'geh':(1.2,8.0,-.05,2.1),'A':(XL,10.02,ZU,1.6),'H':(9.99,XR,ZU,ZO),'B':(G0-.05,10.0,ZU,.95),'C':(G0-.05,10.0,ZU,1.6),'L':(9.99,XR,ZU,ZO),'schacht':(2.5,4.1,-3.3,.35),'wasser':(4.7,10.0,-1.7,-.9),'glas':(6.6,10.0,-.8,-.4),'decke':(G0-.02,7.85,-.2,.55),'loeffel':(3.2,5.9,-1.55,5.4),'walze':(3.2,5.75,-.05,1.45),'erdkante':(G0,G1,-.2,.45),'sandkante':(G0,10,-.2,.45)}
 LEIT=True
 if PASS=='A':boden();bestand()
-elif PASS=='bau':bau()
+elif PASS in('bau','geh'):bau()
 elif PASS=='H':haus(False)
 elif PASS=='B':
     offen();ende(beton2,innen,3.3,-2.85,.3,.2);ende(blau,innen,4.9,-1.45,.11,.12)
@@ -280,7 +287,7 @@ w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;N=w.node_tree.nodes;L=w.no
 def lampe(x,y,z,zx,zy,zz,watt,gr,c=(1,.74,.46)):
     l=bpy.data.lights.new('l','AREA');l.energy=watt;l.size=gr;l.color=c;q=bpy.data.objects.new('l',l);q.location=(x,y,z);q.rotation_euler=(Vector((zx,zy,zz))-Vector((x,y,z))).to_track_quat('-Z','Y').to_euler();ob.link(q);q.visible_camera=False;q.visible_glossy=False
 # Baustrahler vor der Schnittebene, damit Erde und Leitungen plastisch wirken
-if PASS!='bau':lampe(-2.5,-3.2,2.6,3.6,.3,-2.0,300,.7);lampe(11,-4.4,2.2,7.5,.2,-1.5,170,.9,(1,.86,.7))
+if PASS not in('bau','geh'):lampe(-2.5,-3.2,2.6,3.6,.3,-2.0,300,.7);lampe(11,-4.4,2.2,7.5,.2,-1.5,170,.9,(1,.86,.7))
 if PASS=='B':
     for x in(2.9,4.8):lampe(x,.25,-.35,x+.4,1.1,-2.9,13,.3)
     lampe(7.6,.2,.3,8,1,-1.6,9,.3)
