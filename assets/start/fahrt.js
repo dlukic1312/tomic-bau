@@ -5,8 +5,8 @@ const f=document.querySelector('.fahrt'),b=f.querySelector('.buehne'),w=f.queryS
 const L=Object.fromEntries([...f.querySelectorAll('[data-l]')].map(e=>[e.dataset.l,e])),XL=-2.5,ZO=5.4,BM=17.5,HM=9.4;
 const kl=(x,a=0,c=1)=>Math.max(a,Math.min(c,x)),weich=x=>{x=kl(x);return x*x*(3-2*x)},misch=(a,c,k)=>a+(c-a)*k,ab=(k,a,c)=>kl((k-a)/(c-a)),stufen=(k,l)=>{let i=0;while(i<l.length-2&&k>l[i+1][0])i++;return misch(l[i][1],l[i+1][1],ab(k,l[i][0],l[i+1][0]))};
 // Kamera: [Szene, sichtbare Breite in m, Punkt x, Punkt z, Platz auf dem Bildschirm x, y]
-const quer=[[0,12.4,3.75,3.42,.5,.5],[1,6.6,.8,.85,.5,.55],[2,7.6,2.75,.75,.665,.6],[3,6.4,4.9,-.1,.64,.48],[4,7.4,9.4,-.5,.66,.46],[5,7.0,9.3,-1.35,.66,.48],[6,6.6,4.7,-2.1,.64,.5],[6.5,8.4,4.6,.5,.6,.5],[7,11.4,6.2,2.05,.5,.5]],
- hoch=[[0,6,2.45,-.05,.5,.91],[1,3.7,-.55,.75,.5,.45],[2,4.3,3.15,.5,.5,.45],[3,3.1,5.3,-.1,.5,.4],[4,3.4,9.85,-.45,.5,.38],[5,3.4,9.85,-1.3,.5,.38],[6,3.6,4.25,-2.1,.5,.4],[6.5,3.6,4.3,.4,.5,.45],[7,4.1,9.9,1.7,.62,.5]];
+const quer=[[0,12.4,3.75,3.42,.5,.5],[1,6.6,.8,.85,.5,.55],[2,6,6.2,.3,.6,.5],[3,6.4,4.9,-.1,.64,.48],[4,7.4,9.4,-.5,.66,.46],[5,7.0,9.3,-1.35,.66,.48],[6,6.6,4.7,-2.1,.64,.5],[6.5,8.4,4.6,.5,.6,.5],[7,11.4,6.2,2.05,.5,.5]],
+ hoch=[[0,6,2.45,-.05,.5,.91],[1,3.7,-.55,.75,.5,.45],[2,4.4,6.1,.3,.5,.42],[3,3.1,5.3,-.1,.5,.4],[4,3.4,9.85,-.45,.5,.38],[5,3.4,9.85,-1.3,.5,.38],[6,3.6,4.25,-2.1,.5,.4],[6.5,3.6,4.3,.4,.5,.45],[7,4.1,9.9,1.7,.62,.5]];
 let rahmen=0,an=false,leiste=60,jetzt=-1;
 // Bilder der tieferen Ebenen erst laden, wenn der erste Bildschirm steht
 const nach=q=>f.querySelectorAll(q+'[data-srcset]').forEach(e=>{e.sizes=e.sizes;e.srcset=e.dataset.srcset;e.src=e.dataset.src;e.removeAttribute('data-srcset')});
@@ -37,7 +37,7 @@ const male=()=>{rahmen=0;if(!an)return;const H=b.clientHeight,B=b.clientWidth,hk
  // Verfüllen in Lagen: Die Oberkante hält an den Schichtgrenzen des fertigen Bodens an
  const zf=stufen(k,[[4.16,-3.12],[4.2,-1.68],[4.22,-1.68],[4.25,-1.18],[4.29,-1.18],[4.33,-.8],[4.37,-.8],[4.43,-.16],[4.46,-.16],[4.5,1.6]]);klipp(L.zu,[2.15,10,-4,1.6],2.15,5.72,-4,k>4.16?zf:-4);
  if(k>4)L.schacht.style.transform=`translate3d(${(-.08*weich(ab(k,4,4.1))*M).toFixed(1)}px,0,0) scale(${misch(1,.74,weich(ab(k,4,4.1))).toFixed(3)},${misch(1,.79,weich(ab(k,4,4.1))).toFixed(3)})`;
- const wx=misch(1.5,6.4,ab(k,4.42,4.74));klipp(L.decke,[2.18,7.85,-.2,.55],2.18,kl(wx,2.18,5.72),-.2,.55);schieb(L.walze,wx-4.35,0,M,ab(k,4.38,4.42)*(1-ab(k,4.72,4.78)));
+ const wx=misch(1.5,6.4,ab(k,4.42,4.74));klipp(L.decke,[2.18,7.85,-.2,.55],2.18,kl(wx,2.18,5.72),-.2,.55);schieb(L.walze,Math.min(wx,5.85)-4.35,0,M,ab(k,4.38,4.42)*(1-ab(k,4.72,4.78)));
  const na=weich(ab(k,4.74,4.98));zeig(L.abend,na);nacht.style.opacity=(na*.5).toFixed(3);
  vl.style.opacity=hk?Math.max(1-K*2,(K-6.5)*2,0).toFixed(3):K<2?kl(K-1).toFixed(3):K>6?misch(1,.7,K-6):1;
  ansagen.forEach((e,m)=>{const [v,b_]=[[4.16,4.46],[4.46,4.78]][m];zeig(e,Math.min(ab(k,v,v+.04),1-ab(k,b_-.03,b_)))});
