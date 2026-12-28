@@ -21,6 +21,15 @@ async function checkHome(page, route, width) {
     assert.equal(await page.locator('.leiste a').count(), 3);
   }
   assert.equal(await page.locator('[data-lang]').count(), 4);
+  if (width === 390) {
+    const choice = page.locator('.sprachwahl');
+    await choice.locator('summary').click();
+    assert.equal(await choice.locator('a:visible').count(), 4);
+    await choice.locator('a[hreflang="hr"]').click();
+    await page.waitForURL(/hr\.html$/);
+    assert.equal(await page.locator('html').getAttribute('lang'), 'hr');
+    await page.goto(base + route);
+  }
   // Jede Ebene erreichen: Text sichtbar, Schild lässt sich öffnen
   const levels = await page.locator('.lot a').count();
   assert.equal(levels, 8);

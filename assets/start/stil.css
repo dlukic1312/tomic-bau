@@ -73,3 +73,5 @@ dl{margin:26px 0 32px}dl div{padding:14px 0;border-top:2px solid currentColor}dt
 .s-boden .knopf{background:var(--gold);color:#16181a}
 .geladen .s-boden{background:linear-gradient(90deg,#140c07d9,#140c0799),url(erde.webp) 50%/1100px}
 .geladen .kontakt{background:linear-gradient(#17191bb8,#17191bb8),url(asphalt.webp) 50%/900px}
+/* Sprachwahl in der Kopfzeile, solange das Menü eingeklappt ist */
+.sprachwahl{display:none}@media(max-width:1080px){.sprachwahl{display:block;position:relative;margin-left:auto;margin-right:10px}.sprachwahl summary{list-style:none;display:grid;place-items:center;min-width:46px;min-height:46px;border:1.5px solid #fff;font-weight:700;cursor:pointer}.sprachwahl summary::-webkit-details-marker{display:none}.sprachwahl div{position:absolute;right:0;top:calc(100% + 8px);display:grid;min-width:170px;background:#fff;color:#16181a;box-shadow:0 8px 24px #0006}.sprachwahl div a{display:flex;align-items:center;min-height:48px;padding:0 16px;color:inherit;font-weight:700;text-decoration:none}.sprachwahl [aria-current]{background:var(--gold)}.menue .sprachen{display:none}.menueknopf{margin-left:0}}

@@ -4,6 +4,7 @@ const $=(q,w=document)=>w.querySelector(q),$$=(q,w=document)=>[...w.querySelecto
 const kopf=$('.kopf'),mk=$('.menueknopf');
 const menue=o=>{kopf.classList.toggle('offen',o);mk.setAttribute('aria-expanded',o)};
 mk.addEventListener('click',()=>menue(!kopf.classList.contains('offen')));
+const sw=$('.sprachwahl');addEventListener('click',e=>{if(!sw.contains(e.target))sw.open=false});addEventListener('keydown',e=>{if(e.key==='Escape'&&sw.open){sw.open=false;$('summary',sw).focus()}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&kopf.classList.contains('offen')){menue(false);mk.focus()}});
 $$('.menue>a').forEach(a=>a.addEventListener('click',()=>menue(false)));
 const ziele=$$('.menue>a').map(a=>[a,$(a.getAttribute('href'))]).filter(z=>z[1]);
