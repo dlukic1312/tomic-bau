@@ -29,6 +29,8 @@ body>header nav.section-nav{background:#2b2e30;border:0;color:#fff;font-size:.93
 body>header nav a{text-decoration:none;padding-block:10px;border-bottom:3px solid transparent}
 body>header nav a:hover,body>header nav a[aria-current]{text-decoration:none;border-color:var(--gold)}
 .site-language select{min-height:46px;border:1.5px solid #fff;border-radius:0;background:var(--dunkel);font:700 .9375rem var(--schrift)}
+/* Ohne eigene Darstellung zeichnet Safari das Feld hell, die weiße Schrift wäre unlesbar. */
+@media(min-width:681px){.site-language select{-webkit-appearance:none;appearance:none;padding-right:34px;background:var(--dunkel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center/12px 8px}}
 .site-bottom>.site-footer{background:var(--tief);font:500 .9375rem/1.5 var(--schrift);justify-content:flex-start;gap:8px 28px;padding:24px var(--rand)}
 /* Einstieg der Leistungsseiten: Text und echtes Foto */
 .hero{background:var(--dunkel);color:#fff}
