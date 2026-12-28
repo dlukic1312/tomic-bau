@@ -1,0 +1,29 @@
+import cv2,numpy as np
+from PIL import Image
+Z='/home/claude/tomic-bau/assets/start/'
+def ab(n,img,q,alpha=True):
+    # Pillow statt ImageMagick: dort blieb die Qualitätsstufe ohne Wirkung
+    if img.shape[2]==4 and alpha:p=Image.fromarray(cv2.cvtColor(img,cv2.COLOR_BGRA2RGBA))
+    else:p=Image.fromarray(cv2.cvtColor(img[...,:3],cv2.COLOR_BGR2RGB))
+    p.save(Z+n+'.webp',quality=q,alpha_quality=85,method=6)
+    p.resize((round(p.width*.68),round(p.height*.68)),Image.LANCZOS).save(Z+n+'-s.webp',quality=q-4,alpha_quality=80,method=6)
+f=cv2.imread('q-foto16.png')
+m=np.zeros(f.shape[:2],np.uint8);m[620:660,2580:2618]=255;f=cv2.inpaint(f,m,4,cv2.INPAINT_TELEA)
+f=f[:1242];ab('foto',f,52,False)
+# Abend: abdunkeln, warmes Fensterlicht und Strassenlaterne
+g=f.astype(np.float32)/255;b_,g_,r_=cv2.split(g);h,w=r_.shape;warm=np.clip((r_-b_-.13)*5,0,1)*(r_>.3);warm[int(h*.72):]=0;warm[:int(h*.45)]=0;dach=np.zeros_like(warm);warm[:,int(w*.05):int(w*.17)]*=1;warm=cv2.GaussianBlur(warm,(0,0),2)
+n=(g**1.3)*np.array([.86,.66,.60])+warm[...,None]*np.array([.2,.6,1.0])*(.5+r_[...,None])
+lam=np.zeros_like(warm);lx,ly=int(430/1400*w),int(113/433*h);cv2.ellipse(lam,(lx,ly),(26,7),6,0,360,1,-1)
+for s,a in((3,1.6),(14,1.8),(60,3.5),(190,11)):n+=cv2.GaussianBlur(lam,(0,0),s)[...,None]*np.array([.45,.78,1.0])*a
+for s,a in((10,.5),(40,1.0),(120,1.4)):n+=cv2.GaussianBlur(warm,(0,0),s)[...,None]*np.array([.12,.4,.8])*a
+ab('abend',np.clip(n*255,0,255).astype(np.uint8),45,False)
+for p,n in(('A','grund'),('B','offen'),('C','zu'),('H','haus'),('L','licht'),('decke','decke'),('loeffel','loeffel'),('walze','walze'),('schacht','schacht'),('wasser','wasser'),('glas','glas'),('erdkante','erdkante'),('sandkante','sandkante')):
+    i=cv2.imread(f'q-{p}.png',-1);c=i[...,:3].astype(np.float32)/255;c=np.clip(c**.92*1.1,0,1);c=c*c*(3-2*c)*.3+c*.7;i[...,:3]=(c*255).astype(np.uint8);print(n,i.shape);ab(n,i,38 if n in('grund','zu','offen') else 58)
+# Baustelle auf der Strasse, an das Abendlicht im Foto angeglichen
+i=cv2.imread('q-bau.png',-1);c=i[...,:3].astype(np.float32)/255;c=np.clip(c**1.12*np.array([.76,.76,.80]),0,1);gr=np.clip((c[...,1:2]-np.maximum(c[...,0:1],c[...,2:3]))*30,0,1);c=np.clip(c*(1+gr*np.array([.35,.75,.6])),0,1);i[...,:3]=(c*255).astype(np.uint8);ab('bau',i,62)
+# Himmel ueber dem Strassenfoto
+import hinten;hinten.ZO=11.5;s_=hinten.hinten(110,cv2.imread('../ph/tex/stuttgart.jpg'))[:int(6.12*110)];ab('himmel',s_,45,False)
+# Weiterer Boden unter der Sohle: unterste Schicht gespiegelt gestapelt, nach unten dunkler
+a=cv2.imread('q-A.png',-1)[...,:3];h=cv2.imread('q-H.png',-1)[...,:3];h=cv2.resize(h,None,fx=230/190,fy=230/190)
+u=int(.62*230);r=int(.08*230);A=a[-u-r:-r,:int(12.4*230)];B=h[-u-r:-r];Hm=np.hstack([A,B]);Hm=cv2.resize(Hm,(1750,62),interpolation=cv2.INTER_AREA)
+st=np.vstack([Hm[::-1] if i%2==0 else Hm for i in range(9)]).astype(np.float32)[:540];st*=np.linspace(1,.25,st.shape[0])[:,None,None];ab('tief',st.astype(np.uint8),35,False)

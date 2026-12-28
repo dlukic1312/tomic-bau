@@ -1,0 +1,72 @@
+/* Gemeinsames Fundament: Verhalten und Barrierefreiheit. Aussehen kommt aus den Variablen der jeweiligen Richtung. */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--kopf,72px) + 12px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--grund);color:var(--tinte);font:400 1.0625rem/1.6 var(--schrift);overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,figure,fieldset{margin:0}h1,h2,h3{text-wrap:balance;hyphens:manual;overflow-wrap:break-word}
+a{color:inherit}:focus-visible{outline:3px solid var(--fokus);outline-offset:3px}
+.sprung{position:absolute;left:-999px}.sprung:focus{left:12px;top:12px;z-index:99;background:#fff;color:#000;padding:12px}
+.breite{width:min(100% - 2*var(--rand),var(--max,1320px));margin-inline:auto}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border:0;background:var(--akzent);color:var(--auf-akzent);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.klein,small{font-size:.875rem;line-height:1.5}
+/* Kopf */
+.kopf{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:28px;min-height:var(--kopf,72px);padding:0 var(--rand);background:var(--kopf-grund);color:var(--kopf-tinte)}
+.logo img{width:clamp(164px,17vw,216px)}
+.menue{display:flex;align-items:center;gap:26px;flex:1;margin-left:12px}.menue a{text-decoration:none;font-weight:600;font-size:1rem}
+.menue>a{padding:12px 0;border-bottom:3px solid transparent}.menue>a:hover,.menue>a[aria-current]{border-color:var(--gold)}
+.sprachen{display:flex;margin-left:auto}.sprachen a{display:grid;place-items:center;min-width:40px;min-height:44px}.sprachen span{display:none}
+.sprachen a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.kopf-tel{font-weight:700;text-decoration:none;white-space:nowrap}.menueknopf{display:none}
+/* Formular */
+.formular{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;scroll-margin-top:calc(var(--kopf) + 20px)}.breit{grid-column:1/-1}
+.formular label{display:grid;gap:6px;font-weight:600;align-content:start}
+.formular :is(input,select,textarea){width:100%;min-height:52px;padding:12px;border:1.5px solid var(--feld-rand);border-radius:0;background:#fff;color:#16181a;font:400 1rem/1.4 var(--schrift)}
+.formular ::placeholder{color:#62676b;opacity:1}.formular [aria-invalid=true]{border-color:#b3170b;box-shadow:inset 0 0 0 1.5px #b3170b}
+.meldung:empty{display:none}.meldung{padding:14px 16px;background:#fff;color:#16181a;border-left:6px solid var(--akzent)}
+.formular small{font-weight:400}
+/* Bewerbung */
+.bewerbung{display:grid;gap:24px;justify-items:start}.bewerbung fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.bewerbung legend{padding:0 0 10px;font-weight:700}
+.bewerbung label{position:relative;cursor:pointer}.bewerbung input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.bewerbung span{display:flex;align-items:center;min-height:46px;padding:8px 16px;border:1.5px solid currentColor}.bewerbung :checked+span{background:var(--wahl);color:var(--auf-wahl);border-color:var(--wahl)}
+.bewerbung :focus-visible+span{outline:3px solid var(--fokus);outline-offset:3px}.bewerbung output:empty{display:none}.bewerbung output{white-space:pre-line;padding:16px;background:#fff;color:#16181a}
+/* Galerie */
+.filter{display:flex;gap:8px;flex-wrap:wrap}.filter button{min-height:46px;padding:8px 18px;border:1.5px solid currentColor;background:none;color:inherit;font:600 1rem var(--schrift);cursor:pointer}
+.filter [aria-pressed=true]{background:var(--wahl);color:var(--auf-wahl);border-color:var(--wahl)}
+.projekt strong{hyphens:auto}
+.projekt[hidden]{display:none}.foto{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden}.foto img{width:100%}
+.projekt figcaption{display:grid;gap:2px;padding-top:12px}.projekt span{font-size:.9375rem;line-height:1.45}
+.lupe{border:0;padding:0;margin:auto;max-width:min(94vw,1100px);background:#101213;color:#fff}.lupe::backdrop{background:#000c}.lupe img{max-height:74vh;width:auto;margin:auto}.lupe p{padding:14px 18px 0}
+.lupe div{display:flex;flex-wrap:wrap;gap:8px;padding:14px 18px 18px}.lupe button{min-height:46px;padding:8px 16px;border:1.5px solid #fff8;background:none;color:#fff;font:600 1rem var(--schrift);cursor:pointer}
+.mehr{display:none}
+/* FAQ */
+.faq details{border-top:1.5px solid var(--linie)}.faq details:last-child{border-bottom:1.5px solid var(--linie)}
+.faq summary{display:flex;justify-content:space-between;gap:20px;padding:18px 0;font-weight:700;font-size:1.125rem;line-height:1.35;cursor:pointer;list-style:none}.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:18px;height:18px;margin-top:3px;background:linear-gradient(currentColor,currentColor) center/100% 2.5px no-repeat,linear-gradient(currentColor,currentColor) center/2.5px 100% no-repeat}.faq [open] summary::after{background-size:100% 2.5px,0 0}
+.faq p{padding:0 0 22px;max-width:68ch}
+.wege{display:grid;gap:4px;justify-items:start}.wege a{display:inline-flex;align-items:center;min-height:48px;font-weight:700;font-size:clamp(1.25rem,2.2vw,1.625rem);text-decoration-thickness:2px;text-underline-offset:6px}
+.fuss{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;padding:26px var(--rand);background:var(--fuss-grund);color:var(--fuss-tinte);font-size:.9375rem}.fuss a{display:inline-flex;align-items:center;min-height:44px}
+.leiste{display:none}
+@media(max-width:1080px){
+ .menueknopf{display:block;margin-left:auto;min-height:46px;padding:8px 18px;border:1.5px solid currentColor;background:none;color:inherit;font:700 1rem var(--schrift);cursor:pointer}.kopf-tel{display:none}
+ .menue{position:absolute;top:100%;left:0;right:0;margin:0;display:none;gap:0;padding:4px var(--rand) 24px;background:var(--kopf-grund);max-height:calc(100dvh - var(--kopf));overflow:auto}.offen .menue{display:grid}
+ .menue>a{padding:14px 0;font-size:1.5rem;line-height:1.3;border-bottom:1.5px solid #ffffff2e}
+ .sprachen{margin:18px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.sprachen a{border:1.5px solid #ffffff59;min-height:52px}.sprachen a[aria-current]{background:var(--gold);color:#16181a;text-decoration:none;border-color:var(--gold)}
+}
+@media(max-width:700px){
+ .formular{grid-template-columns:minmax(0,1fr)}
+ body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+ .leiste{position:fixed;z-index:19;inset:auto 0 0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--kopf-grund);color:var(--kopf-tinte);padding-bottom:env(safe-area-inset-bottom,0px)}
+ .leiste a{display:grid;place-items:center;min-height:60px;font-weight:700;text-decoration:none}.leiste a+a{border-left:1.5px solid #ffffff2e}.leiste a:last-child{background:var(--akzent);color:var(--auf-akzent)}
+ .kurz:not(.gefiltert) .projekt:nth-child(n+9){display:none}.kurz:not(.gefiltert)+.mehr{display:flex;width:100%;margin-top:24px}
+ .filter{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*var(--rand));padding:4px var(--rand);scrollbar-width:none}.filter button{flex:none}
+}
+@media(prefers-reduced-motion:reduce){*:not(.wisch *),*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* Wisch-Hinweis (gleiches Prinzip wie bei PINA) */
+.wisch{position:absolute;z-index:3;right:max(2.4vw,8px);top:46%;translate:0 -50%;display:none;flex-direction:column;align-items:center;gap:2px;padding:8px;border:0;background:none;color:#fff;font:700 .9375rem var(--schrift);text-shadow:0 1px 8px #000;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.faehrt .wisch{display:flex}.wisch.da{opacity:1;visibility:visible}.wisch svg{filter:drop-shadow(0 2px 6px #000a)}
+.wisch .hand{animation:hand 2.4s cubic-bezier(.5,0,.2,1) infinite}.wisch .spur{animation:spur 2.4s linear infinite}.wisch .pfeile path{animation:pfeil 2.4s linear infinite}.wisch .pfeile path:first-child{animation-delay:.18s}
+@keyframes hand{0%{transform:translateY(16px);opacity:0}14%{transform:translateY(16px);opacity:1}62%{transform:translateY(-26px);opacity:1}80%,100%{transform:translateY(-26px);opacity:0}}
+@keyframes spur{0%,22%{opacity:0}42%{opacity:.8}66%,100%{opacity:0}}@keyframes pfeil{0%,25%{opacity:.25}50%{opacity:1}85%,100%{opacity:.25}}
+.wisch .finger{display:none}@media(pointer:coarse){.wisch .maus{display:none}.wisch .finger{display:block}}
+@media(max-width:800px),(max-width:1100px) and (orientation:portrait){.wisch{top:34%}.wisch:not(.erste) svg{width:50px;height:104px}}
+.hinweis-ebene{display:none}.faehrt .hinweis-ebene{display:block;position:sticky;z-index:2;top:var(--kopf);height:calc(100svh - var(--kopf));margin-top:calc(-100svh + var(--kopf));pointer-events:none}.hinweis-ebene .wisch{pointer-events:auto}

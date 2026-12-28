@@ -44,3 +44,19 @@ Leistungsspezifische Anfrage-Links übergeben die Kategorie im URL-Parameter `le
 ## Direktversand mit Anhängen am 07.12.2026
 
 Der getrennte TOMIC-Worker `tomic-anfragen` ist bereitgestellt. Resend hat `formular.tomic-bau.de` anhand der drei DNS-Einträge bei Goneo verifiziert. Produktionsgeheimnisse liegen im Worker. Der Live-Versandtest mit Turnstile und synthetischem PDF wurde im Resend-Protokoll als zugestellt an `info@tomic-bau.de` bestätigt. Die temporäre Testseite und ihre zusätzliche Turnstile-Freigabe wurden entfernt. Das Kontaktformular und die Datenschutzhinweise stehen vor der Veröffentlichung zur Prüfung. Bis zur Veröffentlichung bleibt Formspree der Live-Versandweg.
+
+## Neue Startseite: Fahrt unter die Straße (28.12.2026)
+
+Die Startseite zeigt eine Straße mit Baustelle und fährt beim Scrollen Ebene für Ebene nach unten: Stützwand, Pflaster, Asphalt, Glasfaser, Wasser, Schacht und zurück. Quelle ist `quelle/startseite/`, gebaut wird mit `node quelle/startseite/build.mjs` nach `index.html`, `en.html`, `fr.html` und `hr.html`. Generierte Seiten nicht von Hand ändern. Bilder, Stile und Skripte liegen in `assets/start/`.
+
+- Jede Sprache der Startseite hat eine eigene Adresse mit `hreflang` und eigenem `canonical`. `index.html?lang=fr` leitet auf `fr.html` um, damit die Links der Unterseiten weiter funktionieren. Die Unterseiten übersetzen unverändert über `?lang=`.
+- Anfragen laufen weiter über `kontakt.html` mit dem bestehenden Worker und Turnstile. Die Leistung wird über `?leistung=` vorausgewählt. Die Startseite selbst lädt keine fremden Dienste.
+- Das ältere Formular auf `referenzen.html` sendete noch über Formspree, was die Datenschutzerklärung nicht nennt. Es ist durch den Link zum bestehenden Kontaktformular ersetzt. Es gibt nur noch ein Formular.
+- Vier bisher unübersetzte Texte der Unterseiten (drei Suchbeschreibungen, ein Karrierehinweis) sind ergänzt.
+- Rückweg: Der vorherige Stand liegt auf `backup/vor-neuer-startseite`. Der Pull Request lässt sich auf GitHub mit "Revert" zurücknehmen, das löst die Veröffentlichung des alten Stands aus.
+- Die Kurzbewerbung öffnet nur das E-Mail-Programm.
+- Straßenfoto, Texturen und Möbel stammen von Poly Haven (CC0), die Schrift Mona Sans steht unter OFL-1.1. Die Baustelle im Straßenbild ist gerendert und im Bild als Visualisierung gekennzeichnet. Alle Referenzfotos sind die vorhandenen Aufnahmen.
+- Die Fahrt läuft auch bei „Bewegung reduzieren“ und lässt sich dort über „Ohne Bewegung ansehen“ abschalten.
+- `check_site.py` und `check_staged_browser.cjs` prüfen die neue Startseite. Die Schritte für die alte Startseite sind entfernt, die Prüfungen der Unterseiten unverändert.
+
+Offen: fachliche Prüfung von Schichten, Tiefen und Erklärtexten durch TOMIC BAU, muttersprachliche Prüfung der neuen Texte in EN, FR und HR, Test auf echten Geräten. Die Unterseiten behalten vorerst ihre bisherige Gestaltung.

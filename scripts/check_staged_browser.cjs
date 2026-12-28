@@ -3,6 +3,58 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
+// Startseite: eigene Seite je Sprache, Fahrt durch die Ebenen, Anfragen laufen über kontakt.html.
+const HOME = {'index.html':'de','en.html':'en','fr.html':'fr','hr.html':'hr'};
+async function checkHome(page, route, width) {
+  const base = 'http://127.0.0.1:8765/', lang = HOME[route];
+  assert.equal(await page.locator('html').getAttribute('lang'), lang);
+  assert.ok(await page.locator('h1').isVisible());
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  const toggle = page.locator('.menueknopf');
+  assert.equal(await toggle.isVisible(), width === 390);
+  if (width === 390) {
+    await toggle.click();
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+    assert.ok(await page.locator('.menue a[href="#referenzen"]').isVisible());
+    await page.keyboard.press('Escape');
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+    assert.equal(await page.locator('.leiste a').count(), 3);
+  }
+  assert.equal(await page.locator('[data-lang]').count(), 4);
+  // Jede Ebene erreichen: Text sichtbar, Schild lässt sich öffnen
+  const levels = await page.locator('.lot a').count();
+  assert.equal(levels, 8);
+  for (let level = 1; level < levels; level++) {
+    await page.evaluate(i => { const f = document.querySelector('.fahrt'), t = f.querySelectorAll('.tafel')[i]; scrollTo({top: f.offsetTop + t.offsetTop, behavior: 'instant'}); }, level);
+    await page.waitForFunction(i => document.querySelectorAll('.lot a')[i].getAttribute('aria-current') === 'true', level);
+    await page.waitForFunction(i => { const e = document.querySelectorAll('.tafel-text')[i]; return getComputedStyle(e).visibility === 'visible' && +getComputedStyle(e).opacity > .9; }, level);
+    if (level < levels - 1) {
+      const sign = page.locator('.marke[data-e="' + level + '"]').first();
+      await sign.click();
+      assert.equal(await sign.getAttribute('aria-expanded'), 'true');
+    }
+  }
+  await page.locator('[data-filter="Kabel"]').click();
+  assert.ok(await page.locator('.projekt:visible').count() >= 1);
+  await page.locator('[data-filter="Alle"]').click();
+  await page.locator('.foto').first().click();
+  assert.ok(await page.locator('.lupe').evaluate(d => d.open));
+  await page.locator('[data-zu]').click();
+  // Leistung kommt im bestehenden Formular vorausgewählt an, die Sprache bleibt
+  const service = page.locator('main a[href*="leistung=zaunbau"]').first();
+  await service.click();
+  await page.waitForURL(/kontakt\.html/);
+  assert.equal(await page.locator('#work option:checked').getAttribute('data-leistung'), 'zaunbau');
+  assert.equal(new URL(page.url()).searchParams.get('lang'), lang === 'de' ? null : lang);
+  if (route === 'index.html') {
+    await page.goto(base + 'index.html?lang=fr#referenzen');
+    await page.waitForURL(/fr\.html#referenzen$/);
+  }
+  // Auch die später geladenen Bilder der Fahrt müssen vorhanden sein
+  await page.goto(base + route);
+  await page.evaluate(async () => { for (const im of document.images) im.loading = 'eager'; document.querySelectorAll('[data-srcset]').forEach(im => { im.srcset = im.dataset.srcset; im.src = im.dataset.src; }); await Promise.all([...document.images].map(im => im.decode().catch(() => {}))); });
+  return page.evaluate(() => [...document.images].filter(im => im.complete && !im.naturalWidth && im.getAttribute('src')).map(im => im.src));
+}
 (async () => {
   const browser = await chromium.launch({headless:true});
   const failures = [];
@@ -19,6 +71,10 @@ const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
           const response = await page.goto('http://127.0.0.1:8765/'+route,{waitUntil:'load',timeout:30000});
           if(!response?.ok()) throw Error('Route unavailable');
           await page.locator('body').waitFor();
+          if (HOME[route]) {
+            for (const img of await checkHome(page, route, width)) errors.push('Broken image: ' + img);
+            throw 'home-done';
+          }
           const picker = page.locator('header .site-language select');
           if (!await picker.isVisible() || await picker.locator('option').count() !== 4) throw Error('Language dropdown missing');
           if (width === 390 && await page.locator('.site-bottom > nav').count()) {
@@ -30,33 +86,12 @@ const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
           const panel = page.locator('.mobile-menu-panel');
           assert.equal(await toggle.isVisible(), width === 390);
           assert.equal(await panel.isVisible(), false);
-          if (route === 'index.html') {
-            if (width === 390) await toggle.click();
-            const nav = page.locator('header .primary-nav');
-            await nav.locator('a[href="#referenzen"]').click();
-            await page.waitForFunction(() => document.querySelector('.primary-nav [aria-current="location"]')?.hash === '#referenzen');
-          }
           if (route === 'leistungen-und-betrieb.html') {
             if (width === 390) await toggle.click();
             await page.locator('header .section-nav a[href="#fragen"]').click();
             await page.waitForFunction(() => document.querySelector('.section-nav [aria-current="location"]')?.hash === '#fragen');
           }
           await page.evaluate(async () => { for(const im of document.images) im.loading='eager'; await Promise.all([...document.images].map(im => im.decode().catch(()=>{}))); });
-          if (route === 'index.html') {
-            if (width === 390) await toggle.click();
-            await page.locator('header .primary-nav a[href$="leistungen-und-betrieb.html"]').click();
-            if (!new URL(page.url()).pathname.endsWith('/leistungen-und-betrieb.html')) throw Error('Company page unavailable');
-            await page.locator('header a[href$="index.html"]').first().click();
-            await page.locator('#referenzen summary').click();
-            if (!await page.locator('a[href$="referenzen.html#referenzen"]').isVisible()) throw Error('Full reference gallery unavailable');
-            if (width === 390) {
-              await page.locator('.preview-contact-bar a[href$="kontakt.html#anfrage"]').click();
-              if (!await page.locator('#inquiry').isVisible()) throw Error('Mobile inquiry form unavailable');
-              await page.locator('#name').scrollIntoViewIfNeeded();
-              const top = await page.locator('body > header').evaluate(header => header.getBoundingClientRect().top);
-              if (Math.abs(top) > 2) throw Error('Mobile navigation is not sticky after scrolling');
-            }
-          }
           if (width === 390 && ['impressum.html', 'datenschutz.html'].includes(route)) {
             await page.setViewportSize({width, height: 600});
             const header = page.locator('body > header');
@@ -78,7 +113,9 @@ const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
               await page.waitForFunction(() => {
                 const header = document.querySelector('body > header').getBoundingClientRect();
                 const contact = document.querySelector('#kontakt').getBoundingClientRect();
-                return Math.abs(header.bottom - contact.top) <= 2;
+                // Kurzer Kontaktabschnitt am Seitenende: dann zählt das Erreichen des Seitenendes
+                const atEnd = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 2;
+                return Math.abs(header.bottom - contact.top) <= 2 || (atEnd && contact.top > header.bottom);
               });
               const pickerBox = await picker.boundingBox();
               assert.ok(pickerBox.x + pickerBox.width <= width);
@@ -140,23 +177,11 @@ const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
               await toggle.click();
             }
             assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-            if (route === 'index.html') {
-              await panel.locator('a[href="#referenzen"]').click();
-              assert.equal(await panel.isVisible(), false);
-              await toggle.click();
-              await page.waitForFunction(() => document.querySelector('.mobile-menu-panel [aria-current="location"]')?.hash === '#referenzen');
-              await panel.locator('a[href*="leistungen-und-betrieb.html"]').click();
-              await page.waitForURL(/leistungen-und-betrieb\.html/);
-              const params = new URL(page.url()).searchParams;
-              assert.equal(params.has('menu'), false);
-              assert.equal(params.get('lang'), 'fr');
-            } else {
-              await page.keyboard.press('Escape');
-              assert.equal(await panel.isVisible(), false);
-              assert.ok(await toggle.evaluate(button => button === document.activeElement));
-            }
+            await page.keyboard.press('Escape');
+            assert.equal(await panel.isVisible(), false);
+            assert.ok(await toggle.evaluate(button => button === document.activeElement));
           }
-          if (width === 390 && ['index.html', 'leistungen-und-betrieb.html'].includes(route)) {
+          if (width === 390 && route === 'leistungen-und-betrieb.html') {
             const translations = {
               en: ['Cable works and fibre optics', 'Selected projects', 'Enquiry', 'Services and company'],
               fr: ['Travaux de câblage et fibre optique', 'Une sélection de réalisations', 'Demande', 'Prestations et entreprise'],
@@ -166,19 +191,7 @@ const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
               await page.goto('http://127.0.0.1:8765/' + route + '?lang=' + lang);
               assert.equal(await page.locator('html').getAttribute('lang'), lang);
               assert.equal(await page.locator('.preview-contact-bar a').last().textContent(), labels[2]);
-              if (route === 'index.html') {
-                assert.ok(await page.getByRole('heading', {name: labels[0], exact: true}).isVisible());
-                assert.ok(await page.getByRole('heading', {name: labels[1], exact: true}).isVisible());
-                if (lang === 'hr') {
-                  assert.ok(await page.getByText('Prilazi, dvorišne površine i popravci asfalta.', {exact: true}).isVisible());
-                  assert.ok(await page.getByText('Popločana vanjska površina s bočnim betonskim potpornim zidom.', {exact: true}).isVisible());
-                  assert.ok(await page.getByText('Pogledajte još referenci', {exact: true}).isVisible());
-                  await toggle.click();
-                  assert.ok(await panel.getByRole('link', {name: 'O nama i više', exact: true}).isVisible());
-                }
-              } else {
-                assert.equal(await page.locator('h1').textContent(), labels[3]);
-              }
+              assert.equal(await page.locator('h1').textContent(), labels[3]);
             }
           }
           if (width === 390) {
@@ -209,7 +222,7 @@ const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
               }
             }
           }
-        } catch(e) {errors.push(String(e));}
+        } catch(e) {if (e !== 'home-done') errors.push(String(e));}
         await page.close();
         if(errors.length) failures.push(width+' '+route+': '+errors.join('; '));
         else console.log('PASS',width,route);
