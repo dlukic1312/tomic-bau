@@ -205,7 +205,7 @@ def stab(m,a,b,r,n=10):
 def stein_(m,x,y,z,l,b,h,rot=0):
     o=kasten(m,-l/2,l/2,-b/2,b/2,-h/2,h/2,.006);o.location=(x,y,z);o.rotation_euler=(0,0,rot);return o
 def bau():
-    holz=glatt('holz',(.36,.23,.12),.75,0,.35);eisen=glatt('eisen',(.17,.075,.035),.7,.35,.5);band=glatt('band',(.02,.02,.022),.4,0,.05)
+    holz=glatt('holz',(.36,.23,.12),.75,0,.35);band=glatt('band',(.02,.02,.022),.4,0,.05)
     pf=[glatt(f'pf{i}',c,.88,0,.35) for i,c in enumerate(((.30,.295,.28),(.24,.235,.225),(.34,.33,.31),(.19,.19,.19)))]
     # Schattenfaenger = Asphalt im Foto
     bpy.ops.mesh.primitive_plane_add(size=1,location=(3,6,0));p=bpy.context.object;p.scale=(30,24,1);p.is_shadow_catcher=True
@@ -233,17 +233,6 @@ def bau():
                 if l==7 and (i+j)>4+R.random()*2:continue
                 stein_(R.choice(pf),X+.09+.205*i+.1*(0),Y+.05+.105*j,.165+.082*l,.198,.1,.078,R.uniform(-.012,.012))
     for xx in(X+.3,X+.75):kasten(band,xx,xx+.016,Y-.006,Y-.002,.12,.70,0)
-    # Bewehrungskorb auf Kanthoelzern, daneben Stabbuendel und Matten
-    bx,by=1.45,3.0;L_=2.45
-    for xx in(bx+.4,bx+2.2):kasten(holz,xx,xx+.1,by-.25,by+1.0,0,.09,.006)
-    B_,H2=.5,.62;z=.1
-    for yy in(by,by+B_/2,by+B_):
-        for zz in(z,z+H2):stab(eisen,(bx-.1,yy,zz+.01),(bx+L_+.12,yy,zz+.01),.0125)
-    for yy in(by,by+B_):stab(eisen,(bx-.05,yy,z+H2/2),(bx+L_+.05,yy,z+H2/2),.01)
-    for i in range(15):
-        xx=bx+.04+i*(L_-.08)/14;e=[(xx,by-.015,z-.005),(xx,by+B_+.015,z-.005),(xx,by+B_+.015,z+H2+.025),(xx,by-.015,z+H2+.025)]
-        for a in range(4):stab(eisen,e[a],e[(a+1)%4],.0085)
-    for i in range(16):stab(eisen,(bx-.35+R.uniform(-.08,.08),by-.52+.034*(i%6)+R.uniform(-.006,.006),.105+.026*(i//6)),(bx+2.55+R.uniform(-.1,.1),by-.52+.034*(i%6),.105+.026*(i//6)),.0115)
     # Stuetzwand aus Winkelsteinen, dahinter aufgefuellte Boeschung
     wy=2.15;wh=1.0;xr=.72;wb=[glatt(f'wb{i}',(c,c*.985,c*.95),.9,0,.22) for i,c in enumerate((.36,.40,.34,.38))]
     for i in range(4):

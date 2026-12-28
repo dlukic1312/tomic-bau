@@ -16,8 +16,6 @@ export default {
 "Liegt oben eben und bleibt nutzbar.":["Level at the top and still usable.", "Plat en haut, il reste utilisable.", "Gore je ravan i može se koristiti."],
 "Auf der Straße":["On the road", "Sur la rue", "Na ulici"],
 "Pflaster":["Paving", "Pavage", "Opločenje"],
-"Bewehrung":["Reinforcement", "Armature", "Armatura"],
-"Stahl, der den Beton zusammenhält.":["Steel that holds the concrete together.", "L’acier qui tient le béton.", "Čelik koji drži beton."],
 "Pflastersteine":["Paving stones", "Pavés", "Opločnici"],
 "Liegen auf der Palette zum Verlegen bereit.":["Ready on the pallet for laying.", "Prêts à être posés, sur palette.", "Na paleti, spremni za polaganje."],
 "Pflasterfläche":["Paved area", "Surface pavée", "Opločena površina"],

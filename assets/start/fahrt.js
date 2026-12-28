@@ -44,8 +44,9 @@ const male=()=>{rahmen=0;if(!an)return;const H=b.clientHeight,B=b.clientWidth,hk
  // Texte, Marken und Tiefenleiste
  const n=Math.round(K),grenze=hk&&n>0&&n<7?tx[n].offsetTop+76:H-10,nah=m=>weich(1-Math.abs(K-m)/.17);
  tx.forEach((e,m)=>{const o=nah(m);zeig(e,o);e.style.translate=`0 ${((m-K)*90).toFixed(1)}px`});
+ const rand=hk?46:B-lot[0].parentElement.offsetLeft+10; // Platz für die Tiefenleiste, je nach Sprache verschieden breit
  for(const m of mk){const o=nah(m.i),X=(m.p[0]-xl)/br*B,Y=(zo-m.p[1])/br*B,[dx,dy]=hk?m.p.slice(4):m.p.slice(2),ok=o>.01&&X>4&&X<B-4&&(dx||dy);zeig(m.e,ok?o:0);if(!ok)continue;
-  const bw=m.e.offsetWidth,bh=m.e.offsetHeight,l=kl(X+dx,12,B-bw-(hk?46:150)),o0=kl(Y+dy-(dy<0?bh:0),hk?30:10,grenze-bh),ax=kl(X,l+8,l+bw-8),ay=dy<0?o0+bh:o0,len=Math.hypot(X-ax,Y-ay);if(Y>grenze-6||dy>0&&o0<Y+12||dy<0&&o0+bh>Y-8){zeig(m.e,0);continue}
+  const bw=m.e.offsetWidth,bh=m.e.offsetHeight,l=kl(X+dx,12,B-bw-rand),o0=kl(Y+dy-(dy<0?bh:0),hk?30:10,grenze-bh),ax=kl(X,l+8,l+bw-8),ay=dy<0?o0+bh:o0,len=Math.hypot(X-ax,Y-ay);if(Y>grenze-6||dy>0&&o0<Y+12||dy<0&&o0+bh>Y-8){zeig(m.e,0);continue}
   if(!hk&&B<1300&&m.i!==1&&l<B*.4){zeig(m.e,0);continue}
   m.e.style.transform=`translate(${l.toFixed(1)}px,${o0.toFixed(1)}px)`;m.e.style.setProperty('--ax',(ax-l).toFixed(1)+'px');m.e.style.setProperty('--ay',(ay-o0).toFixed(1)+'px');m.e.style.setProperty('--len',len.toFixed(1)+'px');m.e.style.setProperty('--dreh',Math.atan2(Y-ay,X-ax).toFixed(4)+'rad')}
  if(n!==jetzt){jetzt=n;ueber.classList.toggle('start',n===0);lot.forEach((e,m)=>m===n?e.setAttribute('aria-current','true'):e.removeAttribute('aria-current'));klappZu()}};
