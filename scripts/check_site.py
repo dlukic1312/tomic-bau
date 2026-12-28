@@ -10,10 +10,14 @@ import sys
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ["index.html", "asphaltbau.html", "kabelbau.html", "leistungen-und-betrieb.html", "kontakt.html", "referenzen.html", "karriere.html", "impressum.html", "datenschutz.html"]
+HOME = {"index.html": "de", "en.html": "en", "fr.html": "fr", "hr.html": "hr"}
+PAGES = [*HOME, "asphaltbau.html", "kabelbau.html", "leistungen-und-betrieb.html", "kontakt.html", "referenzen.html", "karriere.html", "impressum.html", "datenschutz.html"]
 ORIGIN = "https://tomic-bau.de"
 CANONICALS = {
     "index.html": ORIGIN + "/",
+    "en.html": ORIGIN + "/en.html",
+    "fr.html": ORIGIN + "/fr.html",
+    "hr.html": ORIGIN + "/hr.html",
     "asphaltbau.html": ORIGIN + "/asphaltbau.html",
     "kabelbau.html": ORIGIN + "/kabelbau.html",
     "leistungen-und-betrieb.html": ORIGIN + "/leistungen-und-betrieb.html",
@@ -31,12 +35,13 @@ class PageParser(HTMLParser):
         self.in_head = False
         self.has_description = False
         self.has_title = False
-        self.has_lang = False
+        self.lang = None
+        self.alternates = {}
         self.canonicals, self.robots = [], []
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag == "html":
-            self.has_lang = a.get("lang") == "de"
+            self.lang = a.get("lang")
         if tag == "head":
             self.in_head = True
         if self.in_head and tag == "title":
@@ -45,6 +50,8 @@ class PageParser(HTMLParser):
             self.has_description = bool(a.get("content"))
         if self.in_head and tag == "link" and a.get("rel") == "canonical":
             self.canonicals.append(a.get("href"))
+        if self.in_head and tag == "link" and a.get("rel") == "alternate":
+            self.alternates[a.get("hreflang")] = a.get("href")
         if self.in_head and tag == "meta" and a.get("name", "").lower() in {"robots", "googlebot"}:
             self.robots.extend(a.get("content", "").lower().replace(",", " ").split())
         if "id" in a:
@@ -74,8 +81,9 @@ for filename in PAGES:
     src = path.read_text(encoding="utf-8")
     parser = PageParser()
     parser.feed(src)
-    if not parser.has_lang:
-        errors.append(f"{filename}: missing html lang=de")
+    language = HOME.get(filename, "de")
+    if parser.lang != language:
+        errors.append(f"{filename}: missing html lang={language}")
     if not parser.has_title:
         errors.append(f"{filename}: missing title")
     if not parser.has_description:
@@ -109,6 +117,10 @@ for filename in PAGES:
             errors.append(f"{filename}: public page restricts search indexing or crawling")
         if not parser.has_description:
             errors.append(f"{filename}: missing search description")
+    if filename in HOME:
+        expected = {lang: CANONICALS[page] for page, lang in HOME.items()} | {"x-default": CANONICALS["index.html"]}
+        if parser.alternates != expected:
+            errors.append(f"{filename}: incomplete hreflang alternates")
     if filename == "index.html":
         for text in ("Asphalt- und Kabelbau aus Kirchzarten", "leistungen-und-betrieb.html", "kontakt.html#anfrage", "referenzen.html#referenzen", "impressum.html", "datenschutz.html", "tel:+4915730993989"):
             if text not in src:

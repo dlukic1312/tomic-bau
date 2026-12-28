@@ -16,3 +16,6 @@ Unter `Settings > Pages` die Quelle `GitHub Actions` verwenden. Der Workflow `.g
 Die Vorschau wird dann unter https://dlukic1312.github.io/tomic-bau/ abrufbar.
 
 Achtung: GitHub Pages ist öffentlich. Fotos mit erkennbaren Personen, Kennzeichen oder fremden Logos vor Freigabe prüfen.
+
+## Startseite ändern
+Texte und Aufbau liegen in `quelle/startseite/`. Danach `node quelle/startseite/build.mjs` ausführen (nur Node nötig). Details stehen in `PROJECT_STATUS.md`.
