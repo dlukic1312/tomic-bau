@@ -10,7 +10,7 @@ $$('.menue>a').forEach(a=>a.addEventListener('click',()=>menue(false)));
 const ziele=$$('.menue>a').map(a=>[a,$(a.getAttribute('href'))]).filter(z=>z[1]);
 const sicht=new IntersectionObserver(es=>es.forEach(e=>{const z=ziele.find(z=>z[1]===e.target);if(e.isIntersecting)z[0].setAttribute('aria-current','location');else z[0].removeAttribute('aria-current')}),{rootMargin:'-45% 0px -54% 0px'});
 ziele.forEach(z=>sicht.observe(z[1]));
-$$('[data-filter]').forEach(b=>b.addEventListener('click',()=>{$$('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('.projekte').classList.toggle('gefiltert',b.dataset.filter!=='Alle');$$('.projekt').forEach(p=>p.hidden=b.dataset.filter!=='Alle'&&p.dataset.kat!==b.dataset.filter)}));
+$$('[data-filter]').forEach(b=>b.addEventListener('click',()=>{$$('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('.projekte').classList.toggle('gefiltert',b.dataset.filter!=='Alle');$$('.projekt,.vergleich').forEach(p=>p.hidden=b.dataset.filter!=='Alle'&&p.dataset.kat!==b.dataset.filter)}));
 const pr=$('.projekte');pr.classList.add('kurz');$('.mehr').addEventListener('click',()=>{pr.classList.remove('kurz');$('.mehr').remove();$$('.projekt .foto')[8].focus()});
 const d=$('.lupe');let liste=[],i=0;
 const zeig=()=>{const [src,alt]=liste[i];$('img',d).src=src;$('img',d).alt=alt;$('p',d).textContent=alt+(liste.length>1?` (${i+1}/${liste.length})`:'')};
