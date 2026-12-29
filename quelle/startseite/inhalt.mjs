@@ -35,6 +35,7 @@ export const PROJEKTE=[
  ['bord','Pflaster','Neue Randeinfassung','Bordsteinarbeiten als Vorbereitung der Oberflächenwiederherstellung.'],
  ['referenz-graben-absperrung','Kabel','Grabenherstellung','Erdarbeiten mit Kompaktbagger im Straßenbereich.'],
 ];
+export const VERGLEICH=["Vorher und nachher: Rampe neben den Stufen","Neben den Stufen haben wir eine gepflasterte Rampe mit seitlicher Einfassung gebaut. So kommt man auch mit Kinderwagen oder Fahrrad nach oben.",["rampe-vorher","Vorher: Stufen über die ganze Breite. Die ersten Pflastersteine sind hier schon entfernt."],["rampe-nachher","Nachher: links die neue Rampe, rechts die Stufen."]];
 export const KATEGORIEN=['Alle','Asphalt','Kabel','Pflaster','Tiefbau','Gabionen'];
 export const MASCHINEN=[['Asphalt-Thermobox','Hält Heißasphalt auf dem Weg zur Baustelle warm.'],['Minibagger','Für Gräben, Baugruben und Arbeiten auf engem Raum.'],['Lkw mit Kippaufbau','Bringt Material hin und nimmt Aushub mit.']];
 export const ZIELGRUPPEN=[['Privatkunden','Einfahrt, Hof oder Glasfaseranschluss?','Ob Asphaltierung, Pflasterarbeiten, Erdarbeiten oder Glasfaser-Hausanschluss: Beschreiben Sie Ihr Vorhaben und fragen Sie direkt an.','Privatperson'],['Öffentliche Auftraggeber','Kleine und mittlere Baumaßnahmen.','Asphaltinstandsetzung, Kabelgräben und Wiederherstellung von Gehwegen und Oberflächen – Leistungen für kommunale Bau- und Unterhaltungsmaßnahmen.','Kommune / öffentliche Stelle']];

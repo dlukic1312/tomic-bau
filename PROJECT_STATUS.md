@@ -96,3 +96,7 @@ Die Pflasterfläche lag mitten auf der Fahrbahn und auf dem Asphalt. Jetzt ist d
 ## Bilder laden bei schwachem Netz erneut (29.12.2026)
 
 `assets/start/bilder.js` läuft auf allen Seiten und lädt ein fehlgeschlagenes Bild nach 2, 6 und 15 Sekunden erneut, außerdem sobald das Gerät wieder Netz hat. Danach hört es auf. Ohne Fehler gibt es keinen zusätzlichen Abruf.
+
+## Vorher und nachher: Rampe (29.12.2026)
+
+Bildpaar vom Auftraggeber, Text von ihm bestätigt. Steht auf der Startseite und auf `referenzen.html` vor den übrigen Projekten, in vier Sprachen. Ausschnitte ohne Wohnhäuser, Metadaten entfernt. Bewusst nicht „barrierefrei“ genannt, weil die Steigung nicht geprüft ist.
