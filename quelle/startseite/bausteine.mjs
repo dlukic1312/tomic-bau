@@ -27,6 +27,7 @@ export function bausteine(lang,masse){
  const filter=()=>`<div class="filter" role="group" aria-label="${t('Referenzen filtern')}">${I.KATEGORIEN.map((k,i)=>`<button type="button" data-filter="${k}" aria-pressed="${!i}">${t(k)}</button>`).join('')}</div>`;
  // Trennstellen für lange Wörter in schmalen Spalten
  const weich=s=>s.replace('Asphaltinstandsetzung','Asphalt&shy;instandsetzung').replace('Leitungsinfrastruktur','Leitungs&shy;infrastruktur');
+ const vergleich=()=>{const [ti,tx,...bilder]=I.VERGLEICH;return `<div class="vergleich"><h3>${t(ti)}</h3><p>${t(tx)}</p><div>${bilder.map(([n,b])=>`<figure><button type="button" class="foto" aria-label="${t('Bild vergrößern')}: ${t(b)}">${bild(n,b,{sizes:'(max-width:700px) 100vw, 45vw'})}</button><figcaption>${t(b)}</figcaption></figure>`).join('')}</div></div>`};
  const projekte=(sizes)=>`<div class="projekte">${I.PROJEKTE.map(([n,k,ti,tx,mehr])=>`<figure class="projekt" data-kat="${k}"><button type="button" class="foto" aria-label="${t('Bild vergrößern')}: ${t(ti)}"${mehr?` data-mehr="${mehr.join(',')}"`:''}>${bild(n,ti,{sizes})}</button><figcaption><strong>${weich(t(ti))}</strong><span>${t(tx)}</span></figcaption></figure>`).join('')}</div><button type="button" class="knopf mehr">${t('Alle 15 Projekte')}</button>`;
  const lupe=()=>`<dialog class="lupe" aria-label="${t('Referenzen')}"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><p></p><div><button type="button" data-z="-1">${t('Vorheriges Bild')}</button><button type="button" data-z="1">${t('Nächstes Bild')}</button><button type="button" data-zu>${t('Schließen')}</button></div></dialog>`;
  const faq=()=>`<div class="faq">${I.FAQ.map(([f,a])=>`<details><summary>${t(f)}</summary><p>${t(a)}</p></details>`).join('')}</div>`;
@@ -52,5 +53,5 @@ ${Object.keys(SEITEN).map(l=>`<link rel="alternate" hreflang="${l}" href="${adre
 <link rel="stylesheet" href="assets/start/basis.css"><link rel="stylesheet" href="assets/start/stil.css"></head>
 <body id="start" class="desktop-home">${kopf()}<main id="inhalt">${inhalt}</main>${fuss()}<script src="assets/start/bilder.js" defer></script><script src="assets/start/seite.js" defer></script><script src="assets/start/fahrt.js" defer></script><script src="assets/start/wisch.js" defer></script></body></html>
 `;
- return {t,roh,bild,anfrage,seite,filter,projekte,faq,wege,aufgaben,bewerbung,dokument,I,lang};
+ return {t,roh,bild,anfrage,seite,filter,vergleich,projekte,faq,wege,aufgaben,bewerbung,dokument,I,lang};
 }
