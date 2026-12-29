@@ -41,6 +41,19 @@ async function checkHome(page, route, width) {
       const sign = page.locator('.marke[data-e="' + level + '"]').first();
       await sign.click();
       assert.equal(await sign.getAttribute('aria-expanded'), 'true');
+      // Every visible sign must stay visible once expanded.
+      const hidden = await page.evaluate(async i => {
+        const wait = () => new Promise(done => setTimeout(done, 90)), shown = e => getComputedStyle(e).visibility === 'visible' && +getComputedStyle(e).opacity > .5, lost = [];
+        for (const e of [...document.querySelectorAll('.marke[data-e="' + i + '"]')].filter(shown)) {
+          if (e.getAttribute('aria-expanded') !== 'true') e.click();
+          await wait();
+          if (e.getAttribute('aria-expanded') !== 'true' || !shown(e)) lost.push(e.textContent);
+          e.click();
+          await wait();
+        }
+        return lost;
+      }, level);
+      assert.deepEqual(hidden, []);
     }
   }
   await page.locator('[data-filter="Kabel"]').click();
