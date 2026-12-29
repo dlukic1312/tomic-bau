@@ -92,3 +92,7 @@ Die Pflasterfläche lag mitten auf der Fahrbahn und auf dem Asphalt. Jetzt ist d
 
 - Station 1 heißt „Stützwandbau“, Station 2 „Pflaster- und Wegebau“, damit Überschrift und Bild zusammenpassen.
 - Der Bordstein im Straßenfoto ist so ausgerichtet, dass er auf den Bordstein im Schnitt trifft. Der neue Asphalt endet an seiner Außenkante.
+
+## Bilder laden bei schwachem Netz erneut (29.12.2026)
+
+`assets/start/bilder.js` läuft auf allen Seiten und lädt ein fehlgeschlagenes Bild nach 2, 6 und 15 Sekunden erneut, außerdem sobald das Gerät wieder Netz hat. Danach hört es auf. Ohne Fehler gibt es keinen zusätzlichen Abruf.
