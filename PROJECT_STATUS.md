@@ -99,4 +99,4 @@ Die Pflasterfläche lag mitten auf der Fahrbahn und auf dem Asphalt. Jetzt ist d
 
 ## Vorher und nachher: Rampe (29.12.2026)
 
-Bildpaar vom Auftraggeber, Text von ihm bestätigt. Steht auf der Startseite und auf `referenzen.html` vor den übrigen Projekten, in vier Sprachen. Ausschnitte ohne Wohnhäuser, Metadaten entfernt. Bewusst nicht „barrierefrei“ genannt, weil die Steigung nicht geprüft ist.
+Bildpaar vom Auftraggeber, Text von ihm bestätigt. Steht auf der Startseite und auf `referenzen.html` vor den übrigen Projekten, in vier Sprachen. Es gehört zur Kategorie „Pflaster“ und folgt den Filterknöpfen. Ausschnitte ohne Wohnhäuser, Metadaten entfernt. Bewusst nicht „barrierefrei“ genannt, weil die Steigung nicht geprüft ist.
