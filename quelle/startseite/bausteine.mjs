@@ -50,7 +50,7 @@ ${Object.keys(SEITEN).map(l=>`<link rel="alternate" hreflang="${l}" href="${adre
 <script>${lang==='de'?"{const l=new URLSearchParams(location.search).get('lang');if(['en','fr','hr'].includes(l))location.replace(l+'.html'+location.hash)}":''}document.documentElement.classList.add('faehrt')</script>
 <link rel="preload" href="assets/start/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/start/basis.css"><link rel="stylesheet" href="assets/start/stil.css"></head>
-<body id="start" class="desktop-home">${kopf()}<main id="inhalt">${inhalt}</main>${fuss()}<script src="assets/start/seite.js" defer></script><script src="assets/start/fahrt.js" defer></script><script src="assets/start/wisch.js" defer></script></body></html>
+<body id="start" class="desktop-home">${kopf()}<main id="inhalt">${inhalt}</main>${fuss()}<script src="assets/start/bilder.js" defer></script><script src="assets/start/seite.js" defer></script><script src="assets/start/fahrt.js" defer></script><script src="assets/start/wisch.js" defer></script></body></html>
 `;
  return {t,roh,bild,anfrage,seite,filter,projekte,faq,wege,aufgaben,bewerbung,dokument,I,lang};
 }
