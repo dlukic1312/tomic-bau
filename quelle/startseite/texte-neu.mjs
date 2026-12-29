@@ -99,8 +99,8 @@ export default {
 "Hält Heißasphalt auf dem Weg zur Baustelle warm.":["Keeps hot asphalt warm on the way to site.","Garde l’enrobé chaud jusqu’au chantier.","Održava vrući asfalt toplim na putu do gradilišta."],
 "Minibagger":["Mini excavators","Mini-pelles","Mini bageri"],
 "Für Gräben, Baugruben und Arbeiten auf engem Raum.":["For trenches, pits and work in tight spaces.","Pour tranchées, fouilles et espaces restreints.","Za rovove, građevinske jame i rad u skučenom prostoru."],
-"Lkw mit Kippaufbau":["Tipper truck","Camion à benne basculante","Kamion kiper"],
-"Bringt Material hin und nimmt Aushub mit.":["Brings material in and takes spoil away.","Livre les matériaux et évacue les déblais.","Dovozi materijal i odvozi iskop."],
+"Lkw mit Kippaufbau":["Tipper trucks","Camions à benne basculante","Kamioni kiperi"],
+"Bringen Material hin und nehmen Aushub mit.":["Bring material in and take spoil away.","Apportent les matériaux et évacuent les déblais.","Dovoze materijal i odvoze iskop."],
 // Richtung B
 "Wählen Sie im Plan, was gebaut werden soll.":["Choose on the plan what you want built.","Choisissez sur le plan ce qui doit être construit.","Odaberite na planu što treba graditi."],
 "Schematischer Lageplan, nicht maßstäblich.":["Schematic site plan, not to scale.","Plan de situation schématique, sans échelle.","Shematski plan, nije u mjerilu."],
