@@ -1,6 +1,13 @@
 // Neue Texte der Prototypen: Deutsch -> [Englisch, Französisch, Kroatisch].
 // Alles andere kommt unverändert aus den bestehenden Übersetzungslisten der Website.
 export default {
+"Leistungen im Überblick":["Services at a glance","Toutes nos prestations","Pregled usluga"],
+"Tiefbau entdecken":["Explore civil works","Explorer les travaux","Istražite niskogradnju"],
+"Glasfaser-Hausanschluss":["Fibre-optic home connection","Raccordement fibre au domicile","Kućni priključak optičke mreže"],
+"Glasfaser anfragen":["Request a fibre connection","Demander un raccordement fibre","Zatražite optički priključak"],
+"Anfragen":["Request a quote","Demander un devis","Pošaljite upit"],
+"Referenzen ansehen":["View projects","Voir les réalisations","Pogledajte reference"],
+"TOMIC BAU | Tiefbau, Asphalt- und Kabelbau in Kirchzarten und Freiburg":["TOMIC BAU | Civil, asphalt and cable works in Kirchzarten and Freiburg","TOMIC BAU | Génie civil, asphaltage et câblage à Kirchzarten et Fribourg","TOMIC BAU | Niskogradnja, asfalterski i kabelski radovi u Kirchzartenu i Freiburgu"],
 "Jetzt wird die Grube Schicht für Schicht verfüllt.":["Now the pit is backfilled layer by layer.", "La fouille est maintenant remblayée couche par couche.", "Sada se jama zatrpava sloj po sloj."],
 "Die Walze verdichtet den neuen Asphalt.":["The roller compacts the new asphalt.", "Le rouleau compacte le nouvel enrobé.", "Valjak zbija novi asfalt."],
 "Weitere Seiten":["More pages", "Autres pages", "Ostale stranice"],

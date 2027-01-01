@@ -30,6 +30,26 @@ async function checkHome(page, route, width) {
     assert.equal(await page.locator('html').getAttribute('lang'), 'hr');
     await page.goto(base + route);
   }
+  // Direkter Kundenzugang: Übersicht ohne die Fahrt zu durchlaufen, gezielte Referenzen,
+  // alle sechs Leistungsvorauswahlen und Sprachwahl am selben Abschnitt.
+  await page.locator('#einstieg .einstieg-wege [data-direkt], .hinweis-ebene .einstieg-wege [data-direkt]').click();
+  await page.waitForURL(/#leistungsuebersicht$/);
+  assert.equal(await page.locator('.leistungskarte').count(), 6);
+  assert.ok(await page.locator('#uebersicht-titel').evaluate(e => e.getBoundingClientRect().top < innerHeight));
+  const options = ['asphaltierung','kabelbau','glasfaser','pflasterbau','tiefbau','zaunbau'];
+  for (const [i, option] of options.entries()) {
+    assert.equal(new URL(await page.locator('.leistungskarte .knopf').nth(i).evaluate(e=>e.href)).searchParams.get('leistung'), option);
+  }
+  await page.locator('.leistungskarte [data-ref-filter="Asphalt"]').click();
+  await page.waitForURL(/#referenzen$/);
+  assert.equal(await page.locator('[data-filter="Asphalt"]').getAttribute('aria-pressed'),'true');
+  assert.equal(await page.locator('.projekt:visible:not([data-kat="Asphalt"])').count(),0);
+  await page.goto(base + route + '#leistungsuebersicht');
+  await page.locator('.leistungskarte .knopf[href*="leistung=glasfaser"]').click();
+  await page.waitForURL(/kontakt\.html/);
+  assert.equal(await page.locator('#work option:checked').getAttribute('data-leistung'),'glasfaser');
+  assert.equal(new URL(page.url()).searchParams.get('lang'),lang==='de'?null:lang);
+  await page.goto(base + route);
   // Jede Ebene erreichen: Text sichtbar, Schild lässt sich öffnen
   const levels = await page.locator('.lot a').count();
   assert.equal(levels, 8);
