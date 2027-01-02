@@ -100,3 +100,6 @@ dl{margin:26px 0 32px}dl div{padding:14px 0;border-top:2px solid currentColor}dt
 
 /* Direkte Referenznavigation, getrennt vom optionalen Aufklappen der Leistungsdetails. */
 .ref-knopf{background:#fff;color:#16181a;border:2px solid #fff}.ref-knopf:hover,.ref-knopf:focus-visible{background:#e8e7e2;color:#16181a}
+
+/* Kroatisch: das lange Wort „zatvoreno“ bleibt auch auf schmalen Bildschirmen ungeteilt. */
+html[lang=hr] .tafel-text .riesig{max-width:min(100%,8em);font-size:clamp(2.5rem,min(8.4vw,14vh),8rem);overflow-wrap:normal;word-break:normal}
