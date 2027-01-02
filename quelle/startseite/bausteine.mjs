@@ -48,7 +48,7 @@ export function bausteine(lang,masse){
 ${Object.keys(SEITEN).map(l=>`<link rel="alternate" hreflang="${l}" href="${adresse(l)}">`).join('')}<link rel="alternate" hreflang="x-default" href="${WEB}">
 <meta property="og:type" content="website"><meta property="og:locale" content="${{de:'de_DE',en:'en_GB',fr:'fr_FR',hr:'hr_HR'}[lang]}"><meta property="og:title" content="${titel}"><meta property="og:description" content="${besch}"><meta property="og:url" content="${adresse(lang)}"><meta property="og:image" content="${WEB}assets/start/kabeltrasse.webp">
 <script type="application/ld+json">${JSON.stringify(betrieb).replace(/</g,'\\u003c')}</script>
-<script>${lang==='de'?"{const l=new URLSearchParams(location.search).get('lang');if(['en','fr','hr'].includes(l))location.replace(l+'.html'+location.hash)}":''}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('faehrt')</script>
+<script>${lang==='de'?"{const l=new URLSearchParams(location.search).get('lang');if(['en','fr','hr'].includes(l))location.replace(l+'.html'+location.hash)}":''}document.documentElement.classList.add('faehrt')</script>
 <link rel="preload" href="assets/start/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/start/basis.css"><link rel="stylesheet" href="assets/start/stil.css"></head>
 <body id="start" class="desktop-home">${kopf()}<main id="inhalt">${inhalt}</main>${fuss()}<script src="assets/start/bilder.js" defer></script><script src="assets/start/seite.js" defer></script><script src="assets/start/fahrt.js" defer></script><script src="assets/start/wisch.js" defer></script></body></html>

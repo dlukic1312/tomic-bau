@@ -57,10 +57,10 @@ const male=()=>{rahmen=0;if(!an)return;const H=b.clientHeight,B=b.clientWidth,hk
 const klappZu=()=>f.querySelectorAll('.marke[aria-expanded=true],.auf[aria-expanded=true]').forEach(e=>{e.setAttribute('aria-expanded','false');ueber.classList.remove('text-auf')});
 const plane=()=>{rahmen||=requestAnimationFrame(male)};
 f.addEventListener('click',e=>{const m=e.target.closest('.marke,.auf');if(m){const auf=m.getAttribute('aria-expanded')!=='true';klappZu();m.setAttribute('aria-expanded',auf);ueber.classList.toggle('text-auf',auf&&m.matches('.auf'));plane();return}
- const a=e.target.closest('.lot a,[data-ebenensprung]');if(a&&an&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.button===0){e.preventDefault();const z=f.querySelector(a.hash);history.pushState(null,'',a.hash);scrollTo({top:f.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(b).top||0)+z.offsetTop,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}});
+ const a=e.target.closest('.lot a,[data-ebenensprung]');if(a&&an&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.button===0){e.preventDefault();const z=f.querySelector(a.hash);history.pushState(null,'',a.hash);scrollTo({top:f.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(b).top||0)+z.offsetTop,behavior:'smooth'})}});
 const messe=()=>{leiste=document.querySelector('.leiste')?.offsetHeight||0;plane()};
-// Wer am Gerät "Bewegung reduzieren" eingestellt hat, kann die Fahrt gegen das Standbild tauschen.
+// Die Fahrt startet immer vollständig; nur die Besucherentscheidung wechselt zum Standbild.
 const ruhe=f.querySelector('.ruhe'),schalte=ein=>{an=ein;document.documentElement.classList.toggle('faehrt',an);tx.forEach((e,i)=>{(an?ueber:tf[i]).append(e);if(!an)e.removeAttribute('style')});ruhe.textContent=an?ruhe.dataset.aus:ruhe.dataset.an;if(an){messe();male()}else{f.querySelectorAll('.buehne [style]').forEach(e=>{for(const p of ['transform','clip-path','opacity','visibility'])e.style.removeProperty(p)});w.style.width=w.style.height='';alle()}};
-ruhe.addEventListener('click',()=>{schalte(!an);(an?f:tf[0]).scrollIntoView({behavior:'instant'})});const bewegung=matchMedia('(prefers-reduced-motion: reduce)');schalte(!bewegung.matches);bewegung.addEventListener('change',e=>schalte(!e.matches));
+ruhe.addEventListener('click',()=>{schalte(!an);(an?f:tf[0]).scrollIntoView({behavior:'instant'})});schalte(true);
 addEventListener('scroll',plane,{passive:true});new ResizeObserver(messe).observe(b);
 }

@@ -8,6 +8,21 @@ const HOME = {'index.html':'de','en.html':'en','fr.html':'fr','hr.html':'hr'};
 async function checkHome(page, route, width) {
   const base = 'http://127.0.0.1:8765/', lang = HOME[route];
   assert.equal(await page.locator('html').getAttribute('lang'), lang);
+  // Geräte-Voreinstellung wirkt nicht auf die vollständige Tiefbau-Fahrt.
+  if (route === 'index.html' && width === 390) {
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.reload();
+    assert.ok(await page.locator('html').evaluate(e=>e.classList.contains('faehrt')));
+    assert.equal(await page.locator('.entdecken span').evaluate(e=>getComputedStyle(e).animationName),'entdecken-pfeil');
+    assert.equal(await page.locator('.wisch').evaluate(e=>getComputedStyle(e).display),'flex');
+    await page.locator('.ruhe').click();
+    assert.ok(await page.locator('html').evaluate(e=>!e.classList.contains('faehrt')));
+    await page.reload();
+    assert.ok(await page.locator('html').evaluate(e=>e.classList.contains('faehrt')));
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+  }
+
   assert.ok(await page.locator('h1').isVisible());
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   const toggle = page.locator('.menueknopf');
