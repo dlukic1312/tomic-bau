@@ -16,6 +16,9 @@ async function checkRamp(page, projectSelector) {
     return { sideBySide: Math.abs(a.top-b.top)<2 && b.left>=a.right, sameWidth: Math.abs(a.width-b.width)<2 && a.width<=first.width+2, afterOther: first.top<a.top, count: e.querySelectorAll('img').length };
   }, projectSelector);
   assert.deepEqual(layout,{sideBySide:true,sameWidth:true,afterOther:true,count:2});
+  assert.equal(await comparison.locator('.vergleich-label').count(),2);
+  assert.equal(await comparison.locator('div + h3 + p').count(),1);
+  assert.equal(await comparison.locator('figcaption').count(),0);
   await page.locator('[data-filter="Asphalt"]').click();
   assert.equal(await comparison.isVisible(),false);
   await page.locator('[data-filter="Alle"]').click();
@@ -105,6 +108,23 @@ async function checkHome(page, route, width) {
         return lost;
       }, level);
       assert.deepEqual(hidden, []);
+      // Each station provides a direct route to the relevant gallery category.
+      const expected = ['Pflaster','Pflaster','Asphalt','Kabel','Tiefbau','Tiefbau'][level-1];
+      const ref = page.locator('.fahrt .ref-knopf').nth(level-1);
+      assert.equal(await ref.getAttribute('data-ref-filter'),expected);
+      if (width === 390 && level === 2) {
+        const details = page.locator('.fahrt .auf').nth(level-1);
+        await details.click();
+        assert.ok(await page.locator('#mehr-2').isVisible());
+        await details.click();
+        assert.equal(await page.locator('#mehr-2').isVisible(),false);
+      }
+      await ref.click();
+      await page.waitForURL(/#referenzen$/);
+      assert.equal(await page.locator('[data-filter="'+expected+'"]').getAttribute('aria-pressed'),'true');
+      assert.ok(await page.locator('.projekt:visible').count()>0);
+      assert.equal(await page.locator('.projekt:visible:not([data-kat="'+expected+'"])').count(),0);
+      assert.ok(await page.locator('#referenzen h2').evaluate(e=>e.getBoundingClientRect().top<innerHeight));
     }
   }
   await checkRamp(page, '.projekt');

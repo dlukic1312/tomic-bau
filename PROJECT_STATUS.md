@@ -111,3 +111,8 @@ Bildpaar vom Auftraggeber, Text von ihm bestätigt. Steht auf der Startseite und
 ## Referenzgalerie: Rampe kompakt (02.01.2027)
 
 - Auf Wunsch des Auftraggebers ist die Rampe ein kleineres Beispiel im normalen Referenzraster nach acht anderen Projekten statt einer hervorgehobenen Einleitung. Vorher und Nachher stehen in zwei gleich großen quadratischen Bildern nebeneinander, auch mobil. Die Bildbreite entspricht maximal einer regulären Rasterspalte; Überschrift und Bildtexte sind kompakt. Filter, Vergrößerung und vier Sprachfassungen bleiben erhalten.
+
+## Direkte Referenzen aus der Tiefbaufahrt und Bildpaar-Hierarchie (02.01.2027)
+
+- Jede Leistungsstation verlinkt direkt zu den passenden, bereits gefilterten Referenzen; die Anfrage bleibt separat. Die bisherige Textklappe ist mobil als dezente „Leistungsdetails“-Schaltfläche weiterhin verfügbar. Der Fahrtabschluss öffnet alle Projekte.
+- Das Rampenpaar trägt kurze Bildkennzeichnungen „Vorher“ und „Nachher“; direkt nach den Fotos folgen die fettgedruckte Projektüberschrift und der Beschreibungstext. Die vollständigen Bildbeschreibungen bleiben als Alternativtexte und in der Vergrößerung erhalten.
