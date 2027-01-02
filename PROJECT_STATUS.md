@@ -120,3 +120,8 @@ Bildpaar vom Auftraggeber, Text von ihm bestätigt. Steht auf der Startseite und
 ## Animation jederzeit umschaltbar (02.01.2027)
 
 - Der bisherige Visualisierungshinweis entfällt auf ausdrücklichen Kundenwunsch. „Ohne Animation“ ist während der gesamten Fahrt oben rechts erreichbar. Der Umschalter erhält die aktuelle Station in der statischen Ansicht; über „Mit Animation“ lässt sich dort auch die Fahrt am gleichen Punkt wieder aufnehmen. Standard bleibt die vollständige animierte Fahrt. Vier Sprachfassungen.
+
+## Freigabe und Veröffentlichung (02.01.2027)
+
+- Auftraggeber hat die Veröffentlichung freigegeben. PR #48 mit erfolgreichen Vorabprüfungen in main übernommen. Erster Produktionslauf stoppte vor Veröffentlichung, da die mobile Überschrift nach dem Wechsel der Bewegungsvoreinstellung und anschließendem Scrollen unmittelbar, noch vor dem nächsten Animationsframe, geprüft wurde. Die Prüfung wartet nun auf den vollständig sichtbaren ersten Stationsinhalt; die bestehende Sichtbarkeitsassertion und alle übrigen Prüfschranken bleiben erhalten. Kein Eingriff in öffentliche Inhalte, DNS, Worker oder Formularzustellung.
+- Veröffentlichung erst nach erfolgreichem erneutem Produktionslauf einschließlich Abgleich der veröffentlichten Dateien bestätigt.
