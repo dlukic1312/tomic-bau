@@ -116,3 +116,7 @@ Bildpaar vom Auftraggeber, Text von ihm bestätigt. Steht auf der Startseite und
 
 - Jede Leistungsstation verlinkt direkt zu den passenden, bereits gefilterten Referenzen; die Anfrage bleibt separat. Die bisherige Textklappe ist mobil als dezente „Leistungsdetails“-Schaltfläche weiterhin verfügbar. Der Fahrtabschluss öffnet alle Projekte.
 - Das Rampenpaar trägt kurze Bildkennzeichnungen „Vorher“ und „Nachher“; direkt nach den Fotos folgen die fettgedruckte Projektüberschrift und der Beschreibungstext. Die vollständigen Bildbeschreibungen bleiben als Alternativtexte und in der Vergrößerung erhalten.
+
+## Animation jederzeit umschaltbar (02.01.2027)
+
+- Der bisherige Visualisierungshinweis entfällt auf ausdrücklichen Kundenwunsch. „Ohne Animation“ ist während der gesamten Fahrt oben rechts erreichbar. Der Umschalter erhält die aktuelle Station in der statischen Ansicht; über „Mit Animation“ lässt sich dort auch die Fahrt am gleichen Punkt wieder aufnehmen. Standard bleibt die vollständige animierte Fahrt. Vier Sprachfassungen.

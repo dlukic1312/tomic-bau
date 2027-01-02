@@ -34,7 +34,7 @@ async function checkHome(page, route, width) {
     assert.ok(await page.locator('html').evaluate(e=>e.classList.contains('faehrt')));
     assert.equal(await page.locator('.entdecken span').evaluate(e=>getComputedStyle(e).animationName),'entdecken-pfeil');
     assert.equal(await page.locator('.wisch').evaluate(e=>getComputedStyle(e).display),'flex');
-    await page.locator('.ruhe').click();
+    await page.locator('.animation-ruhe').click();
     assert.ok(await page.locator('html').evaluate(e=>!e.classList.contains('faehrt')));
     await page.reload();
     assert.ok(await page.locator('html').evaluate(e=>e.classList.contains('faehrt')));
@@ -91,6 +91,18 @@ async function checkHome(page, route, width) {
     await page.evaluate(i => { const f = document.querySelector('.fahrt'), t = f.querySelectorAll('.tafel')[i]; scrollTo({top: f.offsetTop + t.offsetTop, behavior: 'instant'}); }, level);
     await page.waitForFunction(i => document.querySelectorAll('.lot a')[i].getAttribute('aria-current') === 'true', level);
     await page.waitForFunction(i => { const e = document.querySelectorAll('.tafel-text')[i]; return getComputedStyle(e).visibility === 'visible' && +getComputedStyle(e).opacity > .9; }, level);
+    // The animation can be left at every stop. Switching back retains the same stop.
+    assert.ok(await page.locator('.animation-ruhe').isVisible());
+    if (level === 2) {
+      await page.locator('.animation-ruhe').click();
+      assert.equal(await page.locator('html').evaluate(e=>e.classList.contains('faehrt')),false);
+      const station = page.locator('#ebene-pflaster');
+      assert.ok(await station.locator('.statik-ruhe').isVisible());
+      assert.ok(await station.evaluate(e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.top<innerHeight/2}));
+      await station.locator('.statik-ruhe').click();
+      await page.waitForFunction(()=>document.querySelector('.lot a[href="#ebene-pflaster"]').getAttribute('aria-current')==='true');
+      assert.ok(await page.locator('html').evaluate(e=>e.classList.contains('faehrt')));
+    }
     if (level < levels - 1) {
       const sign = page.locator('.marke[data-e="' + level + '"]').first();
       await sign.click();
