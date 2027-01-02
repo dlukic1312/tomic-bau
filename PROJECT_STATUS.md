@@ -107,3 +107,7 @@ Bildpaar vom Auftraggeber, Text von ihm bestätigt. Steht auf der Startseite und
 - Einstieg mit sekundärer Übersicht-Schaltfläche und anklickbarem Pfeil; direkte Sprünge erfolgen ohne langes Abscrollen. Sprachwechsel orientiert sich am betrachteten Abschnitt bzw. der Station. Kompakte Menüschaltfläche und Rechtslinks auch auf der Startseite. Die Tiefbau-Fahrt startet auf ausdrücklichen Kundenwunsch immer mit allen Bewegungseffekten, unabhängig von der Betriebssystem-Einstellung. Die statische Ansicht bleibt freiwillig auswählbar.
 - Test: Build der vier Startseiten, statische Prüfung und exakt freigegebenes Staging erfolgreich. Zusätzliche Browser-Assertions für Schnellzugang, Referenzfilter, Anfragevorauswahl. Keine Anfrage abgesendet; keine Änderung an DNS, Worker, Formularzustellung oder Produktion.
 - Offen: CI-Browserprüfung und tatsächliche Mobil-/Desktop-Sichtprüfung des Kandidaten, muttersprachliche Prüfung, fachliche Abnahme sowie Freigabe zur Veröffentlichung. Keine subjektive 10/10-Abnahme ohne diese Prüfungen.
+
+## Referenzgalerie: Rampe kompakt (02.01.2027)
+
+- Auf Wunsch des Auftraggebers ist die Rampe ein kleineres Beispiel im normalen Referenzraster nach acht anderen Projekten statt einer hervorgehobenen Einleitung. Vorher und Nachher stehen in zwei gleich großen quadratischen Bildern nebeneinander, auch mobil. Die Bildbreite entspricht maximal einer regulären Rasterspalte; Überschrift und Bildtexte sind kompakt. Filter, Vergrößerung und vier Sprachfassungen bleiben erhalten.

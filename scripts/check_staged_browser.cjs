@@ -5,6 +5,22 @@ const fs = require('node:fs');
 const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
 // Startseite: eigene Seite je Sprache, Fahrt durch die Ebenen, Anfragen laufen über kontakt.html.
 const HOME = {'index.html':'de','en.html':'en','fr.html':'fr','hr.html':'hr'};
+async function checkRamp(page, projectSelector) {
+  await page.locator('[data-filter="Pflaster"]').click();
+  const comparison = page.locator('.vergleich');
+  assert.ok(await comparison.isVisible());
+  const layout = await comparison.evaluate((e, selector) => {
+    const [a,b] = [...e.querySelectorAll('img')].map(img=>img.getBoundingClientRect());
+    const ordinary = [...e.parentElement.querySelectorAll(selector)].filter(p=>p.getBoundingClientRect().width>0);
+    const first = ordinary[0].querySelector('img').getBoundingClientRect();
+    return { sideBySide: Math.abs(a.top-b.top)<2 && b.left>=a.right, sameWidth: Math.abs(a.width-b.width)<2 && a.width<=first.width+2, afterOther: first.top<a.top, count: e.querySelectorAll('img').length };
+  }, projectSelector);
+  assert.deepEqual(layout,{sideBySide:true,sameWidth:true,afterOther:true,count:2});
+  await page.locator('[data-filter="Asphalt"]').click();
+  assert.equal(await comparison.isVisible(),false);
+  await page.locator('[data-filter="Alle"]').click();
+  assert.ok(await comparison.isVisible());
+}
 async function checkHome(page, route, width) {
   const base = 'http://127.0.0.1:8765/', lang = HOME[route];
   assert.equal(await page.locator('html').getAttribute('lang'), lang);
@@ -91,6 +107,7 @@ async function checkHome(page, route, width) {
       assert.deepEqual(hidden, []);
     }
   }
+  await checkRamp(page, '.projekt');
   await page.locator('[data-filter="Kabel"]').click();
   assert.ok(await page.locator('.projekt:visible').count() >= 1);
   await page.locator('[data-filter="Alle"]').click();
@@ -163,6 +180,7 @@ async function checkHome(page, route, width) {
             await page.setViewportSize({width, height: 900});
           }
           if (route === 'referenzen.html') {
+            await checkRamp(page, '.project');
             assert.equal(await page.locator('.mobile-section-contact').count(), 0);
             if (width === 390) {
               await toggle.click();
