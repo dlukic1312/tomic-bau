@@ -96,6 +96,19 @@ async function checkHome(page, route, width) {
     await page.evaluate(i => { const f = document.querySelector('.fahrt'), t = f.querySelectorAll('.tafel')[i]; scrollTo({top: f.offsetTop + t.offsetTop, behavior: 'instant'}); }, level);
     await page.waitForFunction(i => document.querySelectorAll('.lot a')[i].getAttribute('aria-current') === 'true', level);
     await page.waitForFunction(i => { const e = document.querySelectorAll('.tafel-text')[i]; return getComputedStyle(e).visibility === 'visible' && +getComputedStyle(e).opacity > .9; }, level);
+    // Croatian closing headline: the full word must occupy one line and fit the text area.
+    if (lang === 'hr' && level === levels - 1) {
+      await page.evaluate(() => document.fonts.ready);
+      const closing = await page.locator('.riesig').evaluate(e => {
+        const node = e.firstChild, word = 'zatvoreno.', start = node.textContent.indexOf(word);
+        if (start < 0) return {found:false};
+        const range = document.createRange();
+        range.setStart(node,start); range.setEnd(node,start+word.length);
+        const rects = [...range.getClientRects()], heading = e.getBoundingClientRect();
+        return {found:true,lines:rects.length,fits:rects.every(r=>r.left>=heading.left-1&&r.right<=heading.right+1&&r.right<=innerWidth+1)};
+      });
+      assert.deepEqual(closing,{found:true,lines:1,fits:true},'Croatian closing word wraps or overflows');
+    }
     // The animation can be left at every stop. Switching back retains the same stop.
     assert.ok(await page.locator('.animation-ruhe').isVisible());
     if (level === 2) {
