@@ -1,5 +1,5 @@
 /* Fahrt durch den Strassenschnitt: Das Bild füllt den Bildschirm, Scrollen bewegt die Kamera Ebene für Ebene nach unten und am Ende wieder hoch.
-   Texte und Marken liegen fest über dem Bild und blenden je Ebene ein. Das Scrollen selbst bleibt unberührt. Die Fahrt folgt nur dem Finger. Bei "Bewegung reduzieren" lässt sie sich abschalten; ohne JavaScript steht ein Standbild. */
+   Texte und Marken liegen fest über dem Bild und blenden je Ebene ein. Das Scrollen selbst bleibt unberührt. Die Fahrt folgt nur dem Finger. Über die jederzeit sichtbare Ansichtssteuerung lässt sie sich abschalten; ohne JavaScript steht ein Standbild. */
 {
 const f=document.querySelector('.fahrt'),b=f.querySelector('.buehne'),w=f.querySelector('.welt'),vl=f.querySelector('.verlauf'),nacht=f.querySelector('.nacht'),ueber=f.querySelector('.hinweis-ebene'),tf=[...f.querySelectorAll('.tafel')],tx=tf.map(e=>e.firstElementChild),mk=[...f.querySelectorAll('.marke')].map(e=>({e,i:+e.dataset.e,p:e.dataset.p.split(',').map(Number)})),lot=[...f.querySelectorAll('.lot a')],ansagen=[...f.querySelectorAll('.ansage')];
 const L=Object.fromEntries([...f.querySelectorAll('[data-l]')].map(e=>[e.dataset.l,e])),XL=-2.5,ZO=5.4,BM=17.5,HM=9.4;
@@ -54,13 +54,15 @@ const male=()=>{rahmen=0;if(!an)return;const H=b.clientHeight,B=b.clientWidth,hk
   if(!hk&&B<1300&&m.i!==1&&l<B*.4){zeig(m.e,0);continue}
   m.e.style.transform=`translate(${l.toFixed(1)}px,${o0.toFixed(1)}px)`;m.e.style.setProperty('--ax',(ax-l).toFixed(1)+'px');m.e.style.setProperty('--ay',(ay-o0).toFixed(1)+'px');m.e.style.setProperty('--len',len.toFixed(1)+'px');m.e.style.setProperty('--dreh',Math.atan2(Y-ay,X-ax).toFixed(4)+'rad')}
  if(n!==jetzt){jetzt=n;ueber.classList.toggle('start',n===0);lot.forEach((e,m)=>m===n?e.setAttribute('aria-current','true'):e.removeAttribute('aria-current'));klappZu()}};
-const klappZu=()=>f.querySelectorAll('.marke[aria-expanded=true],.auf[aria-expanded=true]').forEach(e=>{e.setAttribute('aria-expanded','false');ueber.classList.remove('text-auf')});
+const klappZu=()=>{f.querySelectorAll('.marke[aria-expanded=true],.auf[aria-expanded=true]').forEach(e=>e.setAttribute('aria-expanded','false'));ueber.classList.remove('text-auf')};
 const plane=()=>{rahmen||=requestAnimationFrame(male)};
 f.addEventListener('click',e=>{const m=e.target.closest('.marke,.auf');if(m){const auf=m.getAttribute('aria-expanded')!=='true';klappZu();m.setAttribute('aria-expanded',auf);ueber.classList.toggle('text-auf',auf&&m.matches('.auf'));plane();return}
- const a=e.target.closest('.lot a');if(a){e.preventDefault();const z=f.querySelector(a.hash);scrollTo({top:f.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(b).top||0)+z.offsetTop,behavior:'smooth'})}});
+ const a=e.target.closest('.lot a,[data-ebenensprung]');if(a&&an&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.button===0){e.preventDefault();const z=f.querySelector(a.hash);history.pushState(null,'',a.hash);scrollTo({top:f.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(b).top||0)+z.offsetTop,behavior:'smooth'})}});
 const messe=()=>{leiste=document.querySelector('.leiste')?.offsetHeight||0;plane()};
-// Wer am Gerät "Bewegung reduzieren" eingestellt hat, kann die Fahrt gegen das Standbild tauschen.
-const ruhe=f.querySelector('.ruhe'),schalte=ein=>{an=ein;document.documentElement.classList.toggle('faehrt',an);tx.forEach((e,i)=>{(an?ueber:tf[i]).append(e);if(!an)e.removeAttribute('style')});ruhe.textContent=an?ruhe.dataset.aus:ruhe.dataset.an;if(an){messe();male()}else{f.querySelectorAll('.buehne [style]').forEach(e=>{for(const p of ['transform','clip-path','opacity','visibility'])e.style.removeProperty(p)});w.style.width=w.style.height='';alle()}};
-ruhe.addEventListener('click',()=>{schalte(!an);f.scrollIntoView({behavior:'instant'})});schalte(true);
+// Die Fahrt startet immer vollständig; nur die Besucherentscheidung wechselt zum Standbild.
+const ruhe=f.querySelector('.animation-ruhe'),statik=tx.map(e=>e.querySelector('.statik-ruhe'));
+const schalte=ein=>{an=ein;jetzt=-1;klappZu();document.documentElement.classList.toggle('faehrt',an);tx.forEach((e,i)=>{(an?ueber:tf[i]).append(e);if(!an)e.removeAttribute('style')});if(an){messe();male()}else{f.querySelectorAll('.buehne [style]').forEach(e=>{for(const p of ['transform','clip-path','opacity','visibility'])e.style.removeProperty(p)});w.style.width=w.style.height='';alle()}};
+const wechsel=(ein,i)=>{i=Math.max(0,Math.min(tf.length-1,i));schalte(ein);if(ein){scrollTo({top:f.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(b).top||0)+tf[i].offsetTop,behavior:'instant'});plane();ruhe.focus({preventScroll:true})}else{tf[i].scrollIntoView({behavior:'instant'});statik[i].focus({preventScroll:true})}};
+ruhe.addEventListener('click',()=>wechsel(false,jetzt));statik.forEach((e,i)=>e.addEventListener('click',()=>wechsel(true,i)));document.documentElement.classList.add('bewegungswahl');schalte(true);
 addEventListener('scroll',plane,{passive:true});new ResizeObserver(messe).observe(b);
 }

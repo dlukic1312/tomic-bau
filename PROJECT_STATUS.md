@@ -100,3 +100,23 @@ Die Pflasterfläche lag mitten auf der Fahrbahn und auf dem Asphalt. Jetzt ist d
 ## Vorher und nachher: Rampe (29.12.2026)
 
 Bildpaar vom Auftraggeber, Text von ihm bestätigt. Steht auf der Startseite und auf `referenzen.html` vor den übrigen Projekten, in vier Sprachen. Es gehört zur Kategorie „Pflaster“ und folgt den Filterknöpfen. Ausschnitte ohne Wohnhäuser, Metadaten entfernt. Bewusst nicht „barrierefrei“ genannt, weil die Steigung nicht geprüft ist.
+
+## UX-Überarbeitung: direkter Weg und Tiefbau-Erlebnis (01.01.2027, Review-Kandidat)
+
+- Die animierte Fahrt, Originalbilder, die Kontaktanfrage über den bestehenden Worker und alle Altanker bleiben erhalten. Zusätzlich sechs direkt erreichbare Leistungskarten (Kabelbau und Glasfaser getrennt), gefilterte Referenzen und korrekte Anfrageparameter. Navigation der Unterseiten führt ebenfalls zur Übersicht. Die Startseiten bleiben statisch erzeugt, vier Sprachen, kanonische URLs und hreflang unverändert.
+- Einstieg mit sekundärer Übersicht-Schaltfläche und anklickbarem Pfeil; direkte Sprünge erfolgen ohne langes Abscrollen. Sprachwechsel orientiert sich am betrachteten Abschnitt bzw. der Station. Kompakte Menüschaltfläche und Rechtslinks auch auf der Startseite. Die Tiefbau-Fahrt startet auf ausdrücklichen Kundenwunsch immer mit allen Bewegungseffekten, unabhängig von der Betriebssystem-Einstellung. Die statische Ansicht bleibt freiwillig auswählbar.
+- Test: Build der vier Startseiten, statische Prüfung und exakt freigegebenes Staging erfolgreich. Zusätzliche Browser-Assertions für Schnellzugang, Referenzfilter, Anfragevorauswahl. Keine Anfrage abgesendet; keine Änderung an DNS, Worker, Formularzustellung oder Produktion.
+- Offen: CI-Browserprüfung und tatsächliche Mobil-/Desktop-Sichtprüfung des Kandidaten, muttersprachliche Prüfung, fachliche Abnahme sowie Freigabe zur Veröffentlichung. Keine subjektive 10/10-Abnahme ohne diese Prüfungen.
+
+## Referenzgalerie: Rampe kompakt (02.01.2027)
+
+- Auf Wunsch des Auftraggebers ist die Rampe ein kleineres Beispiel im normalen Referenzraster nach acht anderen Projekten statt einer hervorgehobenen Einleitung. Vorher und Nachher stehen in zwei gleich großen quadratischen Bildern nebeneinander, auch mobil. Die Bildbreite entspricht maximal einer regulären Rasterspalte; Überschrift und Bildtexte sind kompakt. Filter, Vergrößerung und vier Sprachfassungen bleiben erhalten.
+
+## Direkte Referenzen aus der Tiefbaufahrt und Bildpaar-Hierarchie (02.01.2027)
+
+- Jede Leistungsstation verlinkt direkt zu den passenden, bereits gefilterten Referenzen; die Anfrage bleibt separat. Die bisherige Textklappe ist mobil als dezente „Leistungsdetails“-Schaltfläche weiterhin verfügbar. Der Fahrtabschluss öffnet alle Projekte.
+- Das Rampenpaar trägt kurze Bildkennzeichnungen „Vorher“ und „Nachher“; direkt nach den Fotos folgen die fettgedruckte Projektüberschrift und der Beschreibungstext. Die vollständigen Bildbeschreibungen bleiben als Alternativtexte und in der Vergrößerung erhalten.
+
+## Animation jederzeit umschaltbar (02.01.2027)
+
+- Der bisherige Visualisierungshinweis entfällt auf ausdrücklichen Kundenwunsch. „Ohne Animation“ ist während der gesamten Fahrt oben rechts erreichbar. Der Umschalter erhält die aktuelle Station in der statischen Ansicht; über „Mit Animation“ lässt sich dort auch die Fahrt am gleichen Punkt wieder aufnehmen. Standard bleibt die vollständige animierte Fahrt. Vier Sprachfassungen.

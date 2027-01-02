@@ -5,9 +5,43 @@ const fs = require('node:fs');
 const manifest = JSON.parse(fs.readFileSync('publish-manifest.json','utf8'));
 // Startseite: eigene Seite je Sprache, Fahrt durch die Ebenen, Anfragen laufen über kontakt.html.
 const HOME = {'index.html':'de','en.html':'en','fr.html':'fr','hr.html':'hr'};
+async function checkRamp(page, projectSelector) {
+  await page.locator('[data-filter="Pflaster"]').click();
+  const comparison = page.locator('.vergleich');
+  assert.ok(await comparison.isVisible());
+  const layout = await comparison.evaluate((e, selector) => {
+    const [a,b] = [...e.querySelectorAll('img')].map(img=>img.getBoundingClientRect());
+    const ordinary = [...e.parentElement.querySelectorAll(selector)].filter(p=>p.getBoundingClientRect().width>0);
+    const first = ordinary[0].querySelector('img').getBoundingClientRect();
+    return { sideBySide: Math.abs(a.top-b.top)<2 && b.left>=a.right, sameWidth: Math.abs(a.width-b.width)<2 && a.width<=first.width+2, afterOther: first.top<a.top, count: e.querySelectorAll('img').length };
+  }, projectSelector);
+  assert.deepEqual(layout,{sideBySide:true,sameWidth:true,afterOther:true,count:2});
+  assert.equal(await comparison.locator('.vergleich-label').count(),2);
+  assert.equal(await comparison.locator('div + h3 + p').count(),1);
+  assert.equal(await comparison.locator('figcaption').count(),0);
+  await page.locator('[data-filter="Asphalt"]').click();
+  assert.equal(await comparison.isVisible(),false);
+  await page.locator('[data-filter="Alle"]').click();
+  assert.ok(await comparison.isVisible());
+}
 async function checkHome(page, route, width) {
   const base = 'http://127.0.0.1:8765/', lang = HOME[route];
   assert.equal(await page.locator('html').getAttribute('lang'), lang);
+  // Geräte-Voreinstellung wirkt nicht auf die vollständige Tiefbau-Fahrt.
+  if (route === 'index.html' && width === 390) {
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.reload();
+    assert.ok(await page.locator('html').evaluate(e=>e.classList.contains('faehrt')));
+    assert.equal(await page.locator('.entdecken span').evaluate(e=>getComputedStyle(e).animationName),'entdecken-pfeil');
+    assert.equal(await page.locator('.wisch').evaluate(e=>getComputedStyle(e).display),'flex');
+    await page.locator('.animation-ruhe').click();
+    assert.ok(await page.locator('html').evaluate(e=>!e.classList.contains('faehrt')));
+    await page.reload();
+    assert.ok(await page.locator('html').evaluate(e=>e.classList.contains('faehrt')));
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+  }
+
   assert.ok(await page.locator('h1').isVisible());
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   const toggle = page.locator('.menueknopf');
@@ -30,6 +64,26 @@ async function checkHome(page, route, width) {
     assert.equal(await page.locator('html').getAttribute('lang'), 'hr');
     await page.goto(base + route);
   }
+  // Direkter Kundenzugang: Übersicht ohne die Fahrt zu durchlaufen, gezielte Referenzen,
+  // alle sechs Leistungsvorauswahlen und Sprachwahl am selben Abschnitt.
+  await page.locator('#einstieg .einstieg-wege [data-direkt], .hinweis-ebene .einstieg-wege [data-direkt]').click();
+  await page.waitForURL(/#leistungsuebersicht$/);
+  assert.equal(await page.locator('.leistungskarte').count(), 6);
+  assert.ok(await page.locator('#uebersicht-titel').evaluate(e => e.getBoundingClientRect().top < innerHeight));
+  const options = ['asphaltierung','kabelbau','glasfaser','pflasterbau','tiefbau','zaunbau'];
+  for (const [i, option] of options.entries()) {
+    assert.equal(new URL(await page.locator('.leistungskarte .knopf').nth(i).evaluate(e=>e.href)).searchParams.get('leistung'), option);
+  }
+  await page.locator('.leistungskarte [data-ref-filter="Asphalt"]').click();
+  await page.waitForURL(/#referenzen$/);
+  assert.equal(await page.locator('[data-filter="Asphalt"]').getAttribute('aria-pressed'),'true');
+  assert.equal(await page.locator('.projekt:visible:not([data-kat="Asphalt"])').count(),0);
+  await page.goto(base + route + '#leistungsuebersicht');
+  await page.locator('.leistungskarte .knopf[href*="leistung=glasfaser"]').click();
+  await page.waitForURL(/kontakt\.html/);
+  assert.equal(await page.locator('#work option:checked').getAttribute('data-leistung'),'glasfaser');
+  assert.equal(new URL(page.url()).searchParams.get('lang'),lang==='de'?null:lang);
+  await page.goto(base + route);
   // Jede Ebene erreichen: Text sichtbar, Schild lässt sich öffnen
   const levels = await page.locator('.lot a').count();
   assert.equal(levels, 8);
@@ -37,6 +91,18 @@ async function checkHome(page, route, width) {
     await page.evaluate(i => { const f = document.querySelector('.fahrt'), t = f.querySelectorAll('.tafel')[i]; scrollTo({top: f.offsetTop + t.offsetTop, behavior: 'instant'}); }, level);
     await page.waitForFunction(i => document.querySelectorAll('.lot a')[i].getAttribute('aria-current') === 'true', level);
     await page.waitForFunction(i => { const e = document.querySelectorAll('.tafel-text')[i]; return getComputedStyle(e).visibility === 'visible' && +getComputedStyle(e).opacity > .9; }, level);
+    // The animation can be left at every stop. Switching back retains the same stop.
+    assert.ok(await page.locator('.animation-ruhe').isVisible());
+    if (level === 2) {
+      await page.locator('.animation-ruhe').click();
+      assert.equal(await page.locator('html').evaluate(e=>e.classList.contains('faehrt')),false);
+      const station = page.locator('#ebene-pflaster');
+      assert.ok(await station.locator('.statik-ruhe').isVisible());
+      assert.ok(await station.evaluate(e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.top<innerHeight/2}));
+      await station.locator('.statik-ruhe').click();
+      await page.waitForFunction(()=>document.querySelector('.lot a[href="#ebene-pflaster"]').getAttribute('aria-current')==='true');
+      assert.ok(await page.locator('html').evaluate(e=>e.classList.contains('faehrt')));
+    }
     if (level < levels - 1) {
       const sign = page.locator('.marke[data-e="' + level + '"]').first();
       await sign.click();
@@ -54,8 +120,26 @@ async function checkHome(page, route, width) {
         return lost;
       }, level);
       assert.deepEqual(hidden, []);
+      // Each station provides a direct route to the relevant gallery category.
+      const expected = ['Pflaster','Pflaster','Asphalt','Kabel','Tiefbau','Tiefbau'][level-1];
+      const ref = page.locator('.fahrt .ref-knopf').nth(level-1);
+      assert.equal(await ref.getAttribute('data-ref-filter'),expected);
+      if (width === 390 && level === 2) {
+        const details = page.locator('.fahrt .auf').nth(level-1);
+        await details.click();
+        assert.ok(await page.locator('#mehr-2').isVisible());
+        await details.click();
+        assert.equal(await page.locator('#mehr-2').isVisible(),false);
+      }
+      await ref.click();
+      await page.waitForURL(/#referenzen$/);
+      assert.equal(await page.locator('[data-filter="'+expected+'"]').getAttribute('aria-pressed'),'true');
+      assert.ok(await page.locator('.projekt:visible').count()>0);
+      assert.equal(await page.locator('.projekt:visible:not([data-kat="'+expected+'"])').count(),0);
+      assert.ok(await page.locator('#referenzen h2').evaluate(e=>e.getBoundingClientRect().top<innerHeight));
     }
   }
+  await checkRamp(page, '.projekt');
   await page.locator('[data-filter="Kabel"]').click();
   assert.ok(await page.locator('.projekt:visible').count() >= 1);
   await page.locator('[data-filter="Alle"]').click();
@@ -128,6 +212,7 @@ async function checkHome(page, route, width) {
             await page.setViewportSize({width, height: 900});
           }
           if (route === 'referenzen.html') {
+            await checkRamp(page, '.project');
             assert.equal(await page.locator('.mobile-section-contact').count(), 0);
             if (width === 390) {
               await toggle.click();
