@@ -42,6 +42,11 @@ async function checkHome(page, route, width) {
     await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
   }
 
+  // Rendering is scheduled via requestAnimationFrame after reload/scroll; wait for the real first station.
+  await page.waitForFunction(() => {
+    const headline = document.querySelector('h1'), panel = headline?.closest('.tafel-text');
+    return panel && getComputedStyle(panel).visibility === 'visible' && Number(getComputedStyle(panel).opacity) > .9;
+  });
   assert.ok(await page.locator('h1').isVisible());
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   const toggle = page.locator('.menueknopf');
