@@ -125,3 +125,7 @@ Bildpaar vom Auftraggeber, Text von ihm bestätigt. Steht auf der Startseite und
 
 - Auftraggeber hat die Veröffentlichung freigegeben. PR #48 mit erfolgreichen Vorabprüfungen in main übernommen. Erster Produktionslauf stoppte vor Veröffentlichung, da die mobile Überschrift nach dem Wechsel der Bewegungsvoreinstellung und anschließendem Scrollen unmittelbar, noch vor dem nächsten Animationsframe, geprüft wurde. Die Prüfung wartet nun auf den vollständig sichtbaren ersten Stationsinhalt; die bestehende Sichtbarkeitsassertion und alle übrigen Prüfschranken bleiben erhalten. Kein Eingriff in öffentliche Inhalte, DNS, Worker oder Formularzustellung.
 - Veröffentlichung erst nach erfolgreichem erneutem Produktionslauf einschließlich Abgleich der veröffentlichten Dateien bestätigt.
+
+## Kroatische Abschlussüberschrift (02.01.2027)
+
+- Nutzer meldete unschönen Umbruch von „zatvoreno“ in der letzten Tiefbau-Station. Ausschließlich für Kroatisch breitere Überschrift, angepasste responsive Schriftgröße und keine Trennung innerhalb des Wortes; Text und übrige Sprachversionen unverändert. Browser-Test prüft die tatsächliche Wortgeometrie auf Mobilgerät und Desktop.
